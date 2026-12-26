@@ -2,6 +2,8 @@
 
 #import <Carbon/Carbon.h>
 
+NSString * const NSProcessInfoThermalStateDidChangeNotification = @"NSProcessInfoThermalStateDidChangeNotification";
+
 static BOOL ATGetOperatingSystemVersion(NSOperatingSystemVersion *version)
 {
     SInt32 majorVersion = 0;
@@ -49,6 +51,11 @@ static BOOL ATGetOperatingSystemVersion(NSOperatingSystemVersion *version)
         return currentVersion.minorVersion > version.minorVersion;
     }
     return currentVersion.patchVersion >= version.patchVersion;
+}
+
+- (NSProcessInfoThermalState)thermalState
+{
+    return NSProcessInfoThermalStateNominal;
 }
 
 @end

@@ -19,25 +19,38 @@ behavior, tests, and remaining gaps.
   `.copilot/uploads/2026-12-26-463a0d5e/differences_between_osx10.9_and_osx10.10_system_library_frameworks.txt`.
 - [x] Identify the `NSProcessInfo` version declarations in
   `Foundation.framework/Headers/NSProcessInfo.h`.
+- [x] Identify `NSProcessInfo` thermal-state declarations and
+  `NSFileManager` relationship APIs from their 10.10 SDK headers.
 - [x] Record framework-level change counts in `Docs/SDKDiff.md`.
 - [ ] Deduplicate SDK version aliases and extract a reviewed per-API candidate
   inventory before treating raw diff lines as implementation work.
 
-## Stage 2: Implement `NSProcessInfo` version support
+## Stage 2: Implement Foundation compatibility APIs
 
 - [x] Implement `-isOperatingSystemAtLeastVersion:`.
 - [x] Implement `-operatingSystemVersion`.
-- [x] Add tests for current-version reporting and major/minor/patch comparisons.
-- [x] Add a dedicated document for each implemented selector.
+- [x] Implement thermal-state enums, property, and notification name with
+  the documented nominal behavior on unsupported 10.9 systems.
+- [x] Implement `NSURLRelationship` and both `NSFileManager` relationship
+  selectors.
+- [x] Implement `NSString` substring predicates and the `NSEdgeInsets` /
+  `NSValue` geometry surface.
+- [x] Export the 10.10 Islamic calendar identifier and URL session task
+  priority constants, without claiming to backport their associated engines.
+- [x] Implement `NSDateFormatter -setLocalizedDateFormatFromTemplate:` using
+  the exact equivalent operation given by its 10.10 SDK documentation.
+- [x] Add focused XCTest coverage and a dedicated page for each selector,
+  enum, or notification symbol.
 - [ ] Build and execute the XCTest suite with Xcode 5 and the OS X 10.9 SDK.
   This session runs on Linux and has no `xcodebuild` or Apple SDK.
 
 ## Stage 3: Prioritize the next compatibility APIs
 
-- [ ] Review Foundation additions from the SDK diff and select one with a
-  behavior that can be faithfully implemented using APIs available on 10.9.
-- [ ] Implement the selected API, add focused tests, and add its individual
-  documentation page.
+- [x] Review and implement version, thermal-state, file-relationship,
+  substring, edge-insets, date-formatting, and low-risk constant APIs grounded
+  in 10.9 primitives.
+- [ ] Continue extracting a deduplicated, reviewed per-API candidate inventory
+  from the SDK diff.
 - [ ] Repeat the review for AppKit and other frameworks, recording APIs that
   cannot be implemented safely as unsupported rather than adding stubs.
 
@@ -53,8 +66,10 @@ behavior, tests, and remaining gaps.
 
 ## Current checkpoint
 
-Stage 2 is implemented in source and has focused XCTest coverage, but the
-tests have not run because Xcode is unavailable in the Linux environment.
-Stage 1 has initial framework-level counts and a first reviewed Foundation
-candidate; API-level deduplication and prioritization remain in progress. This
+The Foundation APIs reviewed so far are implemented in source and have focused
+XCTest coverage, but the tests have not run because Xcode is unavailable in
+the Linux environment. The SDK diff has preliminary framework-level counts,
+134 lines with explicit 10.10 availability/deprecation annotations in
+canonical Foundation header paths, and a reviewed subset. API-level
+deduplication and broader framework prioritization remain in progress. This
 project is a starting point, not a complete 10.10 compatibility layer.

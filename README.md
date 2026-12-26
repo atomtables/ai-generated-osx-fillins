@@ -5,9 +5,11 @@ that use APIs introduced after OS X 10.9 Mavericks. It adds implementations
 where a 10.9 API can support the same behavior; it does not provide no-op
 stubs or claim complete Yosemite compatibility.
 
-The initial implementation supplies the `NSProcessInfo` version property and
-`-[NSProcessInfo isOperatingSystemAtLeastVersion:]`. The API catalog, behavior,
-known limitations, and current Swift/C support status are in
+The current Foundation fill-ins include `NSProcessInfo` version and thermal
+state selectors, `NSFileManager` file-relationship APIs, `NSString` substring
+searches, `NSEdgeInsets`/`NSValue` support, and localized date-formatting
+support. Their behavior, known limitations, and current Swift/C support status
+are in
 [`Docs/Compatibility.md`](Docs/Compatibility.md).
 The SDK-diff review is in [`Docs/SDKDiff.md`](Docs/SDKDiff.md), and
 [`PROGRESS.md`](PROGRESS.md) tracks implementation stages and remaining work.

@@ -12,6 +12,11 @@ documented separately in
 [`Foundation/NSProcessInfo-operatingSystemVersion.md`](Foundation/NSProcessInfo-operatingSystemVersion.md)
 and
 [`Foundation/NSProcessInfo-isOperatingSystemAtLeastVersion.md`](Foundation/NSProcessInfo-isOperatingSystemAtLeastVersion.md).
+The diff also identifies the thermal-state enum, property, and notification
+constant introduced in 10.10.3. The property returns nominal on 10.9, as the
+10.10 declaration specifies for unknown or unsupported thermal state. The
+notification symbol is defined, but no change events are posted without a
+thermal-state monitor.
 
 ### `NSProcessInfo -isOperatingSystemAtLeastVersion:`
 
@@ -24,9 +29,9 @@ version using the 10.9-available Gestalt selectors and compares the components
 in order. If version retrieval fails, it logs the Gestalt error and does not
 claim that the requested version is supported.
 
-**Known gaps:** The related `operatingSystemVersion` property and other APIs
-introduced in 10.10 are not implemented by this category. Gestalt is deprecated
-by newer SDKs; this implementation intentionally targets the 10.9 runtime.
+**Known gaps:** This implementation only supplies version queries. Other
+10.10 Foundation APIs are tracked separately. Gestalt is deprecated by newer
+SDKs; this implementation intentionally targets the 10.9 runtime.
 
 **Mission summary:** This category supplies the 10.10 availability-check
 selector on Mavericks without altering other `NSProcessInfo` behavior.
@@ -45,13 +50,96 @@ retrieval failure cannot be mistaken for a successful version check.
 **Mission summary:** This category supplies the 10.10 version property using
 the system-version API already present on Mavericks.
 
+### `NSProcessInfo -thermalState`
+
+The 10.10.3 thermal-state enum and property are added. Because 10.9 does not
+provide a compatible thermal-state source and the SDK specifies nominal for
+unknown or unsupported state, the property returns
+`NSProcessInfoThermalStateNominal`. See
+[`Foundation/NSProcessInfo-thermalState.md`](Foundation/NSProcessInfo-thermalState.md).
+
+**Mission summary:** Return the defined unsupported-system thermal state
+without fabricating thermal measurements.
+
+### `NSProcessInfoThermalStateDidChangeNotification`
+
+The notification constant is exported, but thermal-state change notifications
+are not posted because this implementation does not monitor thermal state. See
+[`Foundation/NSProcessInfoThermalStateDidChangeNotification.md`](Foundation/NSProcessInfoThermalStateDidChangeNotification.md).
+
+**Mission summary:** Provide the notification symbol while explicitly marking
+delivery as unsupported.
+
+### `NSURLRelationship` and `NSFileManager` relationship selectors
+
+The 10.10 SDK diff adds `NSURLRelationship` and two
+`NSFileManager -getRelationship:` selectors. The enum and both selectors are
+implemented using file resource and volume identifiers available on 10.9. See
+[`Foundation/NSURLRelationship.md`](Foundation/NSURLRelationship.md),
+[`Foundation/NSFileManager-getRelationship-ofDirectoryAtURL.md`](Foundation/NSFileManager-getRelationship-ofDirectoryAtURL.md),
+and
+[`Foundation/NSFileManager-getRelationship-ofDirectory-inDomain.md`](Foundation/NSFileManager-getRelationship-ofDirectory-inDomain.md).
+
+**Mission summary:** Reuse 10.9 resource-value lookup and search-path
+resolution to implement the Foundation file relationship APIs.
+
+### `NSString` substring selectors
+
+`-containsString:` uses the 10.9 case-sensitive range search, and
+`-localizedCaseInsensitiveContainsString:` uses the 10.9 localized,
+case-insensitive range search. Each selector has a separate implementation
+record in
+[`Foundation/NSString-containsString.md`](Foundation/NSString-containsString.md)
+and
+[`Foundation/NSString-localizedCaseInsensitiveContainsString.md`](Foundation/NSString-localizedCaseInsensitiveContainsString.md).
+
+**Mission summary:** Provide the two 10.10 substring predicates using existing
+Foundation search operations.
+
+### `NSEdgeInsets` and `NSValue`
+
+The `NSEdgeInsets` structure, zero constant, constructor, equality function,
+and `NSValue` boxing methods are implemented for the 10.9 SDK build. See
+[`Foundation/NSEdgeInsets.md`](Foundation/NSEdgeInsets.md) and
+[`Foundation/NSValue-edgeInsets.md`](Foundation/NSValue-edgeInsets.md).
+
+**Mission summary:** Supply the edge-insets data type, C helpers, and `NSValue`
+conversions introduced in 10.10.
+
+### Foundation constants
+
+The new tabular Islamic and Umm al-Qura calendar identifier constants and the
+three URL-session task priority constants are exported. The calendar strings
+do not add calendar-engine support, and the priority values do not change
+10.9 URL-session scheduling. See the individual pages for
+[`NSCalendarIdentifierIslamicTabular`](Foundation/NSCalendarIdentifierIslamicTabular.md),
+[`NSCalendarIdentifierIslamicUmmAlQura`](Foundation/NSCalendarIdentifierIslamicUmmAlQura.md),
+and
+[`NSURLSessionTaskPriority`](Foundation/NSURLSessionTaskPriority.md).
+
+**Mission summary:** Fill newly introduced Foundation constant symbols while
+documenting where their underlying services are not backported.
+
+### `NSDateFormatter -setLocalizedDateFormatFromTemplate:`
+
+Implemented as the 10.10 header's documented equivalent: call
+`dateFormatFromTemplate:options:locale:` using the formatter's current locale,
+then assign `dateFormat`. See
+[`Foundation/NSDateFormatter-setLocalizedDateFormatFromTemplate.md`](Foundation/NSDateFormatter-setLocalizedDateFormatFromTemplate.md).
+
+**Mission summary:** Backport the localized date-template convenience method
+without duplicating Foundation's locale-specific format generation.
+
 ## C and non-Objective-C APIs
 
-No 10.10-only C functions are implemented yet. The first implementation uses
-the older Gestalt C API that is already present on the 10.9 system.
+`NSEdgeInsetsEqual` is implemented using direct component comparisons. The
+initial version-query implementation also relies on the older Gestalt C API,
+which is present on the 10.9 system. Additional 10.10-only C functions remain
+under review.
 
-**Mission summary:** This section tracks non-Objective-C compatibility work;
-its current scope is documentation only.
+**Mission summary:** This section tracks C-level compatibility symbols,
+including the implemented edge-insets equality function, separately from
+Objective-C selectors.
 
 ## Swift
 
@@ -67,14 +155,18 @@ compatibility solution.
 
 ## Tests
 
-`ATNSProcessInfoCompatibilityTests` verifies the method against the host OS
-version and confirms that higher major, minor, and patch requests are rejected.
-The tests require XCTest and must be run on macOS with the project’s Xcode 5
-toolchain.
+`ATNSProcessInfoCompatibilityTests` verifies version reporting and comparison
+and the nominal thermal state. `ATNSFileManagerCompatibilityTests` exercises
+file identity and containment using temporary files. `ATNSStringCompatibilityTests`
+checks both substring behaviors, and `ATNSGeometryCompatibilityTests` checks
+edge-insets construction, equality, and `NSValue` round-tripping.
+`ATNSFoundationConstantsTests` checks the exported string and task-priority
+values. `ATNSDateFormatterCompatibilityTests` checks localized template
+formatting against the documented Foundation equivalent. The tests require
+XCTest and must be run on macOS with the project’s Xcode 5 toolchain.
 
-**Mission summary:** This test class checks the functional version-comparison
-contract against the operating system rather than relying on hard-coded
-Mavericks version numbers.
+**Mission summary:** These test classes check version compatibility against
+the running OS and file relationships against the actual file system.
 
 ## General limitations
 

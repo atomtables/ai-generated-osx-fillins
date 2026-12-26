@@ -57,11 +57,59 @@ from OS X 10.10:
   the version property and compared component-by-component. See
   [`Foundation/NSProcessInfo-isOperatingSystemAtLeastVersion.md`](Foundation/NSProcessInfo-isOperatingSystemAtLeastVersion.md).
 
-The same header includes additional changes, such as thermal-state APIs marked
-for OS X 10.10.3; these are not implemented. `operatingSystemVersionString`
-also appears in the header, but the supplied diff alone does not establish that
-it is absent at runtime on 10.9, so it remains unimplemented until its
-availability and native behavior are verified.
+`operatingSystemVersionString` also appears in the header diff as a property
+instead of a method declaration. Since the 10.9 header already declares the
+method, this is a source-level property modernization, not a missing runtime
+selector; it remains provided by the 10.9 system.
+
+## Additional Foundation APIs reviewed
+
+`Foundation.framework/Headers/NSProcessInfo.h` adds the thermal-state enum,
+`thermalState` property, and
+`NSProcessInfoThermalStateDidChangeNotification` for OS X 10.10.3. The enum,
+property, and exported constant are implemented. Since 10.9 provides no
+thermal-state source, `thermalState` reports nominal as specified for unknown
+or unsupported systems, and the change notification is not posted.
+
+`Foundation.framework/Headers/NSFileManager.h` adds `NSURLRelationship` and
+two relationship methods. All three API items are implemented using
+10.9-available URL resource identifiers and `URLForDirectory:`. The new code
+propagates resource lookup errors rather than guessing a relationship.
+
+Individual documentation is available in
+[`Foundation/NSProcessInfo-thermalState.md`](Foundation/NSProcessInfo-thermalState.md),
+[`Foundation/NSProcessInfoThermalStateDidChangeNotification.md`](Foundation/NSProcessInfoThermalStateDidChangeNotification.md),
+[`Foundation/NSURLRelationship.md`](Foundation/NSURLRelationship.md),
+[`Foundation/NSFileManager-getRelationship-ofDirectoryAtURL.md`](Foundation/NSFileManager-getRelationship-ofDirectoryAtURL.md),
+and
+[`Foundation/NSFileManager-getRelationship-ofDirectory-inDomain.md`](Foundation/NSFileManager-getRelationship-ofDirectory-inDomain.md).
+
+The 10.10 diff also adds string containment selectors and the `NSEdgeInsets`
+structure, constant, equality helper, and `NSValue` conversions. These are
+implemented using existing Foundation search and value-boxing behavior and
+component-wise geometry operations. See
+[`Foundation/NSString-containsString.md`](Foundation/NSString-containsString.md),
+[`Foundation/NSString-localizedCaseInsensitiveContainsString.md`](Foundation/NSString-localizedCaseInsensitiveContainsString.md),
+[`Foundation/NSEdgeInsets.md`](Foundation/NSEdgeInsets.md), and
+[`Foundation/NSValue-edgeInsets.md`](Foundation/NSValue-edgeInsets.md).
+
+The Islamic tabular and Umm al-Qura calendar identifiers and the three
+`NSURLSessionTaskPriority` numeric constants are exported. These fill symbol
+gaps only: they do not retrofit ICU calendar algorithms or URL session
+scheduling into 10.9. Their values are documented in the individual
+Foundation pages.
+
+The 10.10 `NSDateFormatter -setLocalizedDateFormatFromTemplate:` addition is
+implemented using the method the SDK itself documents as equivalent:
+`dateFormatFromTemplate:options:locale:` followed by setting `dateFormat`.
+
+A first-pass scan of canonical Foundation header paths found 134 added lines
+with explicit 10.10 availability or deprecation annotations. This is a line
+count rather than a unique API count: enum endings, multi-line declarations,
+and multiple declarations on a line need semantic deduplication. Other
+identified candidates include `NSBackgroundActivityScheduler`,
+`NSFileCoordinator`, `NSFileVersion`, and task-specific NSURLSession methods;
+these need individual behavioral and dependency review before implementation.
 
 ## Next audit steps
 

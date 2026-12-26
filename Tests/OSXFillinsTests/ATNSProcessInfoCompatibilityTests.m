@@ -50,4 +50,10 @@
     XCTAssertFalse([processInfo isOperatingSystemAtLeastVersion:futurePatchVersion]);
 }
 
+- (void)testUnsupportedThermalStateIsNominal
+{
+    XCTAssertEqual(NSProcessInfoThermalStateNominal, [[NSProcessInfo processInfo] thermalState]);
+    XCTAssertNotNil(NSProcessInfoThermalStateDidChangeNotification);
+}
+
 @end
