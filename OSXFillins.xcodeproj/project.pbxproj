@@ -23,6 +23,9 @@
 		100000000000000000000042 /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000007 /* SpriteKit.framework */; };
 		100000000000000000000043 /* CoreWLAN.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000008 /* CoreWLAN.framework */; };
 		100000000000000000000044 /* ATFrameworkCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000064 /* ATFrameworkCompatibilityTests.m */; };
+		100000000000000000000045 /* ATCoreLocationCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000066 /* ATCoreLocationCompatibility.m */; };
+		100000000000000000000046 /* ATCoreLocationCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000067 /* ATCoreLocationCompatibilityTests.m */; };
+		100000000000000000000047 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000009 /* CoreLocation.framework */; };
 		100000000000000000000007 /* ATNSFileManagerCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000008 /* ATNSFileManagerCompatibility.m */; };
 		100000000000000000000008 /* ATNSFileManagerCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000009 /* ATNSFileManagerCompatibilityTests.m */; };
 		100000000000000000000009 /* ATNSStringCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000011 /* ATNSStringCompatibility.m */; };
@@ -129,6 +132,9 @@
 		200000000000000000000061 /* ATSpriteKitCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATSpriteKitCompatibility.h; sourceTree = "<group>"; };
 		200000000000000000000062 /* ATSpriteKitCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATSpriteKitCompatibility.m; sourceTree = "<group>"; };
 		200000000000000000000064 /* ATFrameworkCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATFrameworkCompatibilityTests.m; sourceTree = "<group>"; };
+		200000000000000000000065 /* ATCoreLocationCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATCoreLocationCompatibility.h; sourceTree = "<group>"; };
+		200000000000000000000066 /* ATCoreLocationCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATCoreLocationCompatibility.m; sourceTree = "<group>"; };
+		200000000000000000000067 /* ATCoreLocationCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATCoreLocationCompatibilityTests.m; sourceTree = "<group>"; };
 		200000000000000000000025 /* ATNSStreamCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSStreamCompatibility.h; sourceTree = "<group>"; };
 		200000000000000000000026 /* ATNSStreamCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSStreamCompatibility.m; sourceTree = "<group>"; };
 		200000000000000000000027 /* ATNSStreamCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSStreamCompatibilityTests.m; sourceTree = "<group>"; };
@@ -140,6 +146,7 @@
 		300000000000000000000006 /* SceneKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SceneKit.framework; path = System/Library/Frameworks/SceneKit.framework; sourceTree = SDKROOT; };
 		300000000000000000000007 /* SpriteKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SpriteKit.framework; path = System/Library/Frameworks/SpriteKit.framework; sourceTree = SDKROOT; };
 		300000000000000000000008 /* CoreWLAN.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreWLAN.framework; path = System/Library/Frameworks/CoreWLAN.framework; sourceTree = SDKROOT; };
+		300000000000000000000009 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -154,6 +161,7 @@
 				100000000000000000000041 /* SceneKit.framework in Frameworks */,
 				100000000000000000000042 /* SpriteKit.framework in Frameworks */,
 				100000000000000000000043 /* CoreWLAN.framework in Frameworks */,
+				100000000000000000000047 /* CoreLocation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -170,6 +178,7 @@
 				100000000000000000000041 /* SceneKit.framework in Frameworks */,
 				100000000000000000000042 /* SpriteKit.framework in Frameworks */,
 				100000000000000000000043 /* CoreWLAN.framework in Frameworks */,
+				100000000000000000000047 /* CoreLocation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -209,6 +218,7 @@
 				200000000000000000000035 /* ATNSFormatterCompatibilityTests.m */,
 				200000000000000000000039 /* ATNSAppKitCompatibilityTests.m */,
 				200000000000000000000064 /* ATFrameworkCompatibilityTests.m */,
+				200000000000000000000067 /* ATCoreLocationCompatibilityTests.m */,
 			);
 			path = Tests/OSXFillinsTests;
 			sourceTree = "<group>";
@@ -233,6 +243,7 @@
 				300000000000000000000006 /* SceneKit.framework */,
 				300000000000000000000007 /* SpriteKit.framework */,
 				300000000000000000000008 /* CoreWLAN.framework */,
+				300000000000000000000009 /* CoreLocation.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -282,6 +293,8 @@
 				200000000000000000000060 /* ATSceneKitCompatibility.m */,
 				200000000000000000000061 /* ATSpriteKitCompatibility.h */,
 				200000000000000000000062 /* ATSpriteKitCompatibility.m */,
+				200000000000000000000065 /* ATCoreLocationCompatibility.h */,
+				200000000000000000000066 /* ATCoreLocationCompatibility.m */,
 			);
 			path = OSXFillins;
 			sourceTree = "<group>";
@@ -376,6 +389,7 @@
 				100000000000000000000037 /* ATAVFoundationCompatibility.m in Sources */,
 				100000000000000000000038 /* ATSceneKitCompatibility.m in Sources */,
 				100000000000000000000039 /* ATSpriteKitCompatibility.m in Sources */,
+				100000000000000000000045 /* ATCoreLocationCompatibility.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -395,6 +409,7 @@
 				100000000000000000000033 /* ATNSFormatterCompatibilityTests.m in Sources */,
 				100000000000000000000034 /* ATNSAppKitCompatibilityTests.m in Sources */,
 				100000000000000000000044 /* ATFrameworkCompatibilityTests.m in Sources */,
+				100000000000000000000046 /* ATCoreLocationCompatibilityTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

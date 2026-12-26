@@ -7,6 +7,7 @@
 - (void)presentViewController:(NSViewController *)viewController;
 - (void)dismissViewController:(NSViewController *)viewController;
 - (IBAction)dismissController:(id)sender;
+- (void)presentViewControllerInWidget:(NSViewController *)viewController;
 @end
 
 @interface NSWindow (ATOSXFillins)

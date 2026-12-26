@@ -49,6 +49,8 @@ behavior, tests, and remaining gaps.
 - [x] Add SpriteKit shape-size and keyed-child adapters.
 - [x] Add a 10.9 CoreWLAN `CWWiFiClient` interface discovery adapter; event
   monitoring remains explicitly unsupported.
+- [x] Add CoreLocation region contains/request-state compatibility and
+  Notification Center view-controller presentation using 10.9 primitives.
 - [x] Add focused XCTest coverage and a dedicated page for each selector,
   enum, or notification symbol.
 - [ ] Build and execute the XCTest suite with Xcode 5 and the OS X 10.9 SDK.

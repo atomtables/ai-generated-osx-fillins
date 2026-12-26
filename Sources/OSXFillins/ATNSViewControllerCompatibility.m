@@ -65,6 +65,11 @@ static char ATNSWindowViewControllerKey;
 {
     [self dismissViewController:self];
 }
+- (void)presentViewControllerInWidget:(NSViewController *)viewController
+{
+    if (viewController == nil) return;
+    [self.view addSubview:viewController.view positioned:NSWindowAbove relativeTo:nil];
+}
 @end
 
 @implementation NSWindow (ATOSXFillins)
