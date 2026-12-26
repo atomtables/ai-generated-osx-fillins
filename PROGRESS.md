@@ -44,6 +44,11 @@ behavior, tests, and remaining gaps.
   factory retained in the SDK diff.
 - [x] Implement the bound-stream factory using 10.9
   `CFStreamCreateBoundPair` and test bidirectional stream data transfer.
+- [x] Add AVFoundation metadata/filter and asset-reader state adapters.
+- [x] Add SceneKit action-key and child enumeration adapters.
+- [x] Add SpriteKit shape-size and keyed-child adapters.
+- [x] Add a 10.9 CoreWLAN `CWWiFiClient` interface discovery adapter; event
+  monitoring remains explicitly unsupported.
 - [x] Add focused XCTest coverage and a dedicated page for each selector,
   enum, or notification symbol.
 - [ ] Build and execute the XCTest suite with Xcode 5 and the OS X 10.9 SDK.
