@@ -143,8 +143,11 @@ existing `NSOperation` execution behavior.
 
 Implemented as an adapter over the 10.9 `NSHost`-based stream factory. The
 10.10 SDK diff retains that factory and marks it deprecated in favor of the
-hostname variant. See
-[`Foundation/NSStream-getStreamsToHostWithName.md`](Foundation/NSStream-getStreamsToHostWithName.md).
+hostname variant. The bound-stream pair selector is implemented with
+`CFStreamCreateBoundPair`. See
+[`Foundation/NSStream-getStreamsToHostWithName.md`](Foundation/NSStream-getStreamsToHostWithName.md)
+and
+[`Foundation/NSStream-getBoundStreamsWithBufferSize.md`](Foundation/NSStream-getBoundStreamsWithBufferSize.md).
 
 **Mission summary:** Supply hostname-based stream construction through the
 equivalent 10.9 Foundation socket-stream API.
@@ -184,7 +187,8 @@ values. `ATNSDateFormatterCompatibilityTests` checks localized template
 formatting against the documented Foundation equivalent.
 `ATNSOperationCompatibilityTests` verifies copied name storage. The tests
 require XCTest and must be run on macOS with the project’s Xcode 5 toolchain.
-`ATNSStreamCompatibilityTests` checks stream object creation for loopback.
+`ATNSStreamCompatibilityTests` checks hostname stream creation and bound-pair
+data transfer.
 
 **Mission summary:** These test classes check version compatibility against
 the running OS and file relationships against the actual file system.

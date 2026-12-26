@@ -42,6 +42,8 @@ behavior, tests, and remaining gaps.
 - [x] Implement `NSOperation.name` as copied diagnostic metadata.
 - [x] Implement the hostname-based `NSStream` factory using the 10.9 host-based
   factory retained in the SDK diff.
+- [x] Implement the bound-stream factory using 10.9
+  `CFStreamCreateBoundPair` and test bidirectional stream data transfer.
 - [x] Add focused XCTest coverage and a dedicated page for each selector,
   enum, or notification symbol.
 - [ ] Build and execute the XCTest suite with Xcode 5 and the OS X 10.9 SDK.

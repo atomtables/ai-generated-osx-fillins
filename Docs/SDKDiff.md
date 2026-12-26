@@ -109,7 +109,8 @@ See [`Foundation/NSOperation-name.md`](Foundation/NSOperation-name.md).
 
 The new hostname-based `NSStream` factory is implemented by delegating to the
 10.9 `NSHost` factory, which the 10.10 header retains as a deprecated
-equivalent. The bound-stream factory remains unsupported.
+equivalent. The 10.10 bound-stream factory is implemented with
+`CFStreamCreateBoundPair`.
 
 A first-pass scan of canonical Foundation header paths found 134 added lines
 with explicit 10.10 availability or deprecation annotations. This is a line

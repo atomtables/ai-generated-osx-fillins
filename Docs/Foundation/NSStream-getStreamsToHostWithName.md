@@ -16,8 +16,9 @@ resolved, any supplied output pointers are set to `nil`.
 numeric loopback address without opening a network connection.
 
 **Known gaps:** DNS resolution and stream construction inherit the behavior of
-the 10.9 `NSHost` and `NSStream` implementations. The 10.10 bound-stream pair
-factory is not implemented.
+the 10.9 `NSHost` and `NSStream` implementations. The separate bound-stream
+pair method is documented in
+[`NSStream-getBoundStreamsWithBufferSize.md`](NSStream-getBoundStreamsWithBufferSize.md).
 
 **Mission summary:** Implement the hostname convenience method by adapting to
 the 10.9 stream factory that the 10.10 SDK itself deprecates in favor of it.
