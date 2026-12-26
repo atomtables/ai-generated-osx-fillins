@@ -103,6 +103,14 @@ The 10.10 `NSDateFormatter -setLocalizedDateFormatFromTemplate:` addition is
 implemented using the method the SDK itself documents as equivalent:
 `dateFormatFromTemplate:options:locale:` followed by setting `dateFormat`.
 
+`NSOperation.name` is implemented with copied associated-object storage.
+The value is diagnostic metadata; no 10.10 scheduling behavior is implied.
+See [`Foundation/NSOperation-name.md`](Foundation/NSOperation-name.md).
+
+The new hostname-based `NSStream` factory is implemented by delegating to the
+10.9 `NSHost` factory, which the 10.10 header retains as a deprecated
+equivalent. The bound-stream factory remains unsupported.
+
 A first-pass scan of canonical Foundation header paths found 134 added lines
 with explicit 10.10 availability or deprecation annotations. This is a line
 count rather than a unique API count: enum endings, multi-line declarations,

@@ -8,8 +8,9 @@ stubs or claim complete Yosemite compatibility.
 The current Foundation fill-ins include `NSProcessInfo` version and thermal
 state selectors, `NSFileManager` file-relationship APIs, `NSString` substring
 searches, `NSEdgeInsets`/`NSValue` support, and localized date-formatting
-support. Their behavior, known limitations, and current Swift/C support status
-are in
+support, plus the diagnostic `NSOperation.name` property. Their behavior,
+the hostname-based stream factory, known limitations, and current Swift/C
+support status are in
 [`Docs/Compatibility.md`](Docs/Compatibility.md).
 The SDK-diff review is in [`Docs/SDKDiff.md`](Docs/SDKDiff.md), and
 [`PROGRESS.md`](PROGRESS.md) tracks implementation stages and remaining work.

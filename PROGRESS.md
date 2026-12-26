@@ -39,6 +39,9 @@ behavior, tests, and remaining gaps.
   priority constants, without claiming to backport their associated engines.
 - [x] Implement `NSDateFormatter -setLocalizedDateFormatFromTemplate:` using
   the exact equivalent operation given by its 10.10 SDK documentation.
+- [x] Implement `NSOperation.name` as copied diagnostic metadata.
+- [x] Implement the hostname-based `NSStream` factory using the 10.9 host-based
+  factory retained in the SDK diff.
 - [x] Add focused XCTest coverage and a dedicated page for each selector,
   enum, or notification symbol.
 - [ ] Build and execute the XCTest suite with Xcode 5 and the OS X 10.9 SDK.

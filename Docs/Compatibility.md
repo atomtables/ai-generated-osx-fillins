@@ -130,6 +130,25 @@ then assign `dateFormat`. See
 **Mission summary:** Backport the localized date-template convenience method
 without duplicating Foundation's locale-specific format generation.
 
+### `NSOperation -name`
+
+Implemented as a copied, atomic associated-object property. It supplies
+diagnostic metadata only and does not change operation scheduling. See
+[`Foundation/NSOperation-name.md`](Foundation/NSOperation-name.md).
+
+**Mission summary:** Fill in the operation name selector while preserving
+existing `NSOperation` execution behavior.
+
+### `NSStream +getStreamsToHostWithName:port:inputStream:outputStream:`
+
+Implemented as an adapter over the 10.9 `NSHost`-based stream factory. The
+10.10 SDK diff retains that factory and marks it deprecated in favor of the
+hostname variant. See
+[`Foundation/NSStream-getStreamsToHostWithName.md`](Foundation/NSStream-getStreamsToHostWithName.md).
+
+**Mission summary:** Supply hostname-based stream construction through the
+equivalent 10.9 Foundation socket-stream API.
+
 ## C and non-Objective-C APIs
 
 `NSEdgeInsetsEqual` is implemented using direct component comparisons. The
@@ -162,8 +181,10 @@ checks both substring behaviors, and `ATNSGeometryCompatibilityTests` checks
 edge-insets construction, equality, and `NSValue` round-tripping.
 `ATNSFoundationConstantsTests` checks the exported string and task-priority
 values. `ATNSDateFormatterCompatibilityTests` checks localized template
-formatting against the documented Foundation equivalent. The tests require
-XCTest and must be run on macOS with the project’s Xcode 5 toolchain.
+formatting against the documented Foundation equivalent.
+`ATNSOperationCompatibilityTests` verifies copied name storage. The tests
+require XCTest and must be run on macOS with the project’s Xcode 5 toolchain.
+`ATNSStreamCompatibilityTests` checks stream object creation for loopback.
 
 **Mission summary:** These test classes check version compatibility against
 the running OS and file relationships against the actual file system.
