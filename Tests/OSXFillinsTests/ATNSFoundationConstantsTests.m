@@ -20,4 +20,12 @@
     XCTAssertEqual(0.75f, NSURLSessionTaskPriorityHigh);
 }
 
+- (void)testNewFoundationResourceKeys
+{
+    XCTAssertEqualObjects(@"NSStringEncodingDetectionSuggestedEncodingsKey",
+                          NSStringEncodingDetectionSuggestedEncodingsKey);
+    XCTAssertEqualObjects(@"NSURLGenerationIdentifierKey", NSURLGenerationIdentifierKey);
+    XCTAssertEqualObjects(@"NSUserActivityTypeBrowsingWeb", NSUserActivityTypeBrowsingWeb);
+}
+
 @end

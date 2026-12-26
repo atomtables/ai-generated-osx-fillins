@@ -49,7 +49,7 @@ behavior, tests, and remaining gaps.
 - [ ] Build and execute the XCTest suite with Xcode 5 and the OS X 10.9 SDK.
   This session runs on Linux and has no `xcodebuild` or Apple SDK.
 
-## Stage 3: Prioritize the next compatibility APIs
+## Stage 3: Framework compatibility implementation
 
 - [x] Review and implement version, thermal-state, file-relationship,
   substring, edge-insets, date-formatting, and low-risk constant APIs grounded
@@ -71,10 +71,10 @@ behavior, tests, and remaining gaps.
 
 ## Current checkpoint
 
-The Foundation APIs reviewed so far are implemented in source and have focused
-XCTest coverage, but the tests have not run because Xcode is unavailable in
-the Linux environment. The SDK diff has preliminary framework-level counts,
-134 lines with explicit 10.10 availability/deprecation annotations in
-canonical Foundation header paths, and a reviewed subset. API-level
-deduplication and broader framework prioritization remain in progress. This
-project is a starting point, not a complete 10.10 compatibility layer.
+The Foundation and initial AppKit batches are implemented in source and have
+focused XCTest coverage, but the tests have not run because Xcode is
+unavailable in the Linux environment. The deduplicated inventory identifies
+2,828 method declarations, 433 constants, and 322 enums across public headers.
+This is a raw declaration inventory, not a completed implementation count.
+Framework-by-framework implementation and status documentation remain in
+progress.

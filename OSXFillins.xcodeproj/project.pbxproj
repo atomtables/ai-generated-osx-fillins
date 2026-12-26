@@ -13,6 +13,7 @@
 		100000000000000000000004 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000002 /* Carbon.framework */; };
 		100000000000000000000005 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000003 /* XCTest.framework */; };
 		100000000000000000000006 /* libOSXFillins.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000005 /* libOSXFillins.dylib */; };
+		100000000000000000000035 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000004 /* AppKit.framework */; };
 		100000000000000000000007 /* ATNSFileManagerCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000008 /* ATNSFileManagerCompatibility.m */; };
 		100000000000000000000008 /* ATNSFileManagerCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000009 /* ATNSFileManagerCompatibilityTests.m */; };
 		100000000000000000000009 /* ATNSStringCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000011 /* ATNSStringCompatibility.m */; };
@@ -27,6 +28,18 @@
 		100000000000000000000018 /* ATNSOperationCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000024 /* ATNSOperationCompatibilityTests.m */; };
 		100000000000000000000019 /* ATNSStreamCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000026 /* ATNSStreamCompatibility.m */; };
 		100000000000000000000020 /* ATNSStreamCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000027 /* ATNSStreamCompatibilityTests.m */; };
+		100000000000000000000022 /* ATNSURLCacheCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000030 /* ATNSURLCacheCompatibility.m */; };
+		100000000000000000000023 /* ATNSQualityOfService.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000032 /* ATNSQualityOfService.m */; };
+		100000000000000000000024 /* ATNSFormatterCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000034 /* ATNSFormatterCompatibility.m */; };
+		100000000000000000000025 /* ATNSURLSessionCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000036 /* ATNSURLSessionCompatibility.m */; };
+		100000000000000000000026 /* ATNSAppKitCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000038 /* ATNSAppKitCompatibility.m */; };
+		100000000000000000000027 /* ATNSViewControllerCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000040 /* ATNSViewControllerCompatibility.m */; };
+		100000000000000000000028 /* ATNSAppKitMoreCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000042 /* ATNSAppKitMoreCompatibility.m */; };
+		100000000000000000000029 /* ATNSURLCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000044 /* ATNSURLCompatibility.m */; };
+		100000000000000000000030 /* ATNSFileVersionCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000046 /* ATNSFileVersionCompatibility.m */; };
+		100000000000000000000032 /* ATNSQualityOfServiceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000033 /* ATNSQualityOfServiceTests.m */; };
+		100000000000000000000033 /* ATNSFormatterCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000035 /* ATNSFormatterCompatibilityTests.m */; };
+		100000000000000000000034 /* ATNSAppKitCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000039 /* ATNSAppKitCompatibilityTests.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -76,12 +89,35 @@
 		200000000000000000000022 /* ATNSOperationCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSOperationCompatibility.h; sourceTree = "<group>"; };
 		200000000000000000000023 /* ATNSOperationCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSOperationCompatibility.m; sourceTree = "<group>"; };
 		200000000000000000000024 /* ATNSOperationCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSOperationCompatibilityTests.m; sourceTree = "<group>"; };
+		200000000000000000000029 /* ATNSStringCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSStringCompatibilityTests.m; sourceTree = "<group>"; };
+		200000000000000000000030 /* ATNSURLCacheCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSURLCacheCompatibility.m; sourceTree = "<group>"; };
+		200000000000000000000031 /* ATNSURLCacheCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSURLCacheCompatibility.h; sourceTree = "<group>"; };
+		200000000000000000000032 /* ATNSQualityOfService.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSQualityOfService.m; sourceTree = "<group>"; };
+		200000000000000000000033 /* ATNSQualityOfServiceTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSQualityOfServiceTests.m; sourceTree = "<group>"; };
+		200000000000000000000034 /* ATNSFormatterCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSFormatterCompatibility.m; sourceTree = "<group>"; };
+		200000000000000000000035 /* ATNSFormatterCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSFormatterCompatibilityTests.m; sourceTree = "<group>"; };
+		200000000000000000000036 /* ATNSURLSessionCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSURLSessionCompatibility.m; sourceTree = "<group>"; };
+		200000000000000000000037 /* ATNSURLSessionCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSURLSessionCompatibility.h; sourceTree = "<group>"; };
+		200000000000000000000038 /* ATNSAppKitCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSAppKitCompatibility.m; sourceTree = "<group>"; };
+		200000000000000000000039 /* ATNSAppKitCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSAppKitCompatibilityTests.m; sourceTree = "<group>"; };
+		200000000000000000000040 /* ATNSViewControllerCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSViewControllerCompatibility.m; sourceTree = "<group>"; };
+		200000000000000000000041 /* ATNSViewControllerCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSViewControllerCompatibility.h; sourceTree = "<group>"; };
+		200000000000000000000042 /* ATNSAppKitMoreCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSAppKitMoreCompatibility.m; sourceTree = "<group>"; };
+		200000000000000000000043 /* ATNSAppKitMoreCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSAppKitMoreCompatibility.h; sourceTree = "<group>"; };
+		200000000000000000000044 /* ATNSURLCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSURLCompatibility.m; sourceTree = "<group>"; };
+		200000000000000000000045 /* ATNSURLCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSURLCompatibility.h; sourceTree = "<group>"; };
+		200000000000000000000046 /* ATNSFileVersionCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSFileVersionCompatibility.m; sourceTree = "<group>"; };
+		200000000000000000000047 /* ATNSFileVersionCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSFileVersionCompatibility.h; sourceTree = "<group>"; };
+		200000000000000000000048 /* ATNSQualityOfService.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSQualityOfService.h; sourceTree = "<group>"; };
+		200000000000000000000049 /* ATNSFormatterCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSFormatterCompatibility.h; sourceTree = "<group>"; };
+		200000000000000000000050 /* ATNSAppKitCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSAppKitCompatibility.h; sourceTree = "<group>"; };
 		200000000000000000000025 /* ATNSStreamCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSStreamCompatibility.h; sourceTree = "<group>"; };
 		200000000000000000000026 /* ATNSStreamCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSStreamCompatibility.m; sourceTree = "<group>"; };
 		200000000000000000000027 /* ATNSStreamCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSStreamCompatibilityTests.m; sourceTree = "<group>"; };
 		300000000000000000000001 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		300000000000000000000002 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
 		300000000000000000000003 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
+		300000000000000000000004 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -91,6 +127,7 @@
 			files = (
 				100000000000000000000003 /* Foundation.framework in Frameworks */,
 				100000000000000000000004 /* Carbon.framework in Frameworks */,
+				100000000000000000000035 /* AppKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -102,6 +139,7 @@
 				100000000000000000000004 /* Carbon.framework in Frameworks */,
 				100000000000000000000005 /* XCTest.framework in Frameworks */,
 				100000000000000000000006 /* libOSXFillins.dylib in Frameworks */,
+				100000000000000000000035 /* AppKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -137,6 +175,9 @@
 				200000000000000000000021 /* ATNSDateFormatterCompatibilityTests.m */,
 				200000000000000000000024 /* ATNSOperationCompatibilityTests.m */,
 				200000000000000000000027 /* ATNSStreamCompatibilityTests.m */,
+				200000000000000000000033 /* ATNSQualityOfServiceTests.m */,
+				200000000000000000000035 /* ATNSFormatterCompatibilityTests.m */,
+				200000000000000000000039 /* ATNSAppKitCompatibilityTests.m */,
 			);
 			path = Tests/OSXFillinsTests;
 			sourceTree = "<group>";
@@ -156,6 +197,7 @@
 				300000000000000000000001 /* Foundation.framework */,
 				300000000000000000000002 /* Carbon.framework */,
 				300000000000000000000003 /* XCTest.framework */,
+				300000000000000000000004 /* AppKit.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -179,6 +221,24 @@
 				200000000000000000000023 /* ATNSOperationCompatibility.m */,
 				200000000000000000000025 /* ATNSStreamCompatibility.h */,
 				200000000000000000000026 /* ATNSStreamCompatibility.m */,
+				200000000000000000000031 /* ATNSURLCacheCompatibility.h */,
+				200000000000000000000030 /* ATNSURLCacheCompatibility.m */,
+				200000000000000000000048 /* ATNSQualityOfService.h */,
+				200000000000000000000032 /* ATNSQualityOfService.m */,
+				200000000000000000000049 /* ATNSFormatterCompatibility.h */,
+				200000000000000000000034 /* ATNSFormatterCompatibility.m */,
+				200000000000000000000037 /* ATNSURLSessionCompatibility.h */,
+				200000000000000000000036 /* ATNSURLSessionCompatibility.m */,
+				200000000000000000000050 /* ATNSAppKitCompatibility.h */,
+				200000000000000000000038 /* ATNSAppKitCompatibility.m */,
+				200000000000000000000041 /* ATNSViewControllerCompatibility.h */,
+				200000000000000000000040 /* ATNSViewControllerCompatibility.m */,
+				200000000000000000000043 /* ATNSAppKitMoreCompatibility.h */,
+				200000000000000000000042 /* ATNSAppKitMoreCompatibility.m */,
+				200000000000000000000045 /* ATNSURLCompatibility.h */,
+				200000000000000000000044 /* ATNSURLCompatibility.m */,
+				200000000000000000000047 /* ATNSFileVersionCompatibility.h */,
+				200000000000000000000046 /* ATNSFileVersionCompatibility.m */,
 			);
 			path = OSXFillins;
 			sourceTree = "<group>";
@@ -260,6 +320,15 @@
 				100000000000000000000015 /* ATNSDateFormatterCompatibility.m in Sources */,
 				100000000000000000000017 /* ATNSOperationCompatibility.m in Sources */,
 				100000000000000000000019 /* ATNSStreamCompatibility.m in Sources */,
+				100000000000000000000022 /* ATNSURLCacheCompatibility.m in Sources */,
+				100000000000000000000023 /* ATNSQualityOfService.m in Sources */,
+				100000000000000000000024 /* ATNSFormatterCompatibility.m in Sources */,
+				100000000000000000000025 /* ATNSURLSessionCompatibility.m in Sources */,
+				100000000000000000000026 /* ATNSAppKitCompatibility.m in Sources */,
+				100000000000000000000027 /* ATNSViewControllerCompatibility.m in Sources */,
+				100000000000000000000028 /* ATNSAppKitMoreCompatibility.m in Sources */,
+				100000000000000000000029 /* ATNSURLCompatibility.m in Sources */,
+				100000000000000000000030 /* ATNSFileVersionCompatibility.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -275,6 +344,9 @@
 				100000000000000000000016 /* ATNSDateFormatterCompatibilityTests.m in Sources */,
 				100000000000000000000018 /* ATNSOperationCompatibilityTests.m in Sources */,
 				100000000000000000000020 /* ATNSStreamCompatibilityTests.m in Sources */,
+				100000000000000000000032 /* ATNSQualityOfServiceTests.m in Sources */,
+				100000000000000000000033 /* ATNSFormatterCompatibilityTests.m in Sources */,
+				100000000000000000000034 /* ATNSAppKitCompatibilityTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
