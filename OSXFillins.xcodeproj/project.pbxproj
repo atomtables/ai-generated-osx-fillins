@@ -1,0 +1,367 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		100000000000000000000001 /* ATNSProcessInfoCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000001 /* ATNSProcessInfoCompatibility.m */; };
+		100000000000000000000002 /* ATNSProcessInfoCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000002 /* ATNSProcessInfoCompatibilityTests.m */; };
+		100000000000000000000003 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000001 /* Foundation.framework */; };
+		100000000000000000000004 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000002 /* Carbon.framework */; };
+		100000000000000000000005 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000003 /* XCTest.framework */; };
+		100000000000000000000006 /* libOSXFillins.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000005 /* libOSXFillins.dylib */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		400000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 500000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B00000000000000000000001;
+			remoteInfo = OSXFillins;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		600000000000000000000001 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 1;
+			files = (
+			);
+			name = CopyFiles;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		200000000000000000000001 /* ATNSProcessInfoCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSProcessInfoCompatibility.m; sourceTree = "<group>"; };
+		200000000000000000000002 /* ATNSProcessInfoCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSProcessInfoCompatibilityTests.m; sourceTree = "<group>"; };
+		200000000000000000000003 /* ATNSProcessInfoCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSProcessInfoCompatibility.h; sourceTree = "<group>"; };
+		200000000000000000000004 /* OSXFillinsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OSXFillinsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		200000000000000000000005 /* libOSXFillins.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillins.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		300000000000000000000001 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		300000000000000000000002 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
+		300000000000000000000003 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		900000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000003 /* Foundation.framework in Frameworks */,
+				100000000000000000000004 /* Carbon.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		900000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000003 /* Foundation.framework in Frameworks */,
+				100000000000000000000004 /* Carbon.framework in Frameworks */,
+				100000000000000000000005 /* XCTest.framework in Frameworks */,
+				100000000000000000000006 /* libOSXFillins.dylib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A00000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000002 /* Sources */,
+				A00000000000000000000003 /* Tests */,
+				A00000000000000000000004 /* Products */,
+				A00000000000000000000005 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000002 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000006 /* OSXFillins */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000003 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000002 /* ATNSProcessInfoCompatibilityTests.m */,
+			);
+			path = Tests/OSXFillinsTests;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000004 /* OSXFillinsTests.xctest */,
+				200000000000000000000005 /* libOSXFillins.dylib */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000005 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				300000000000000000000001 /* Foundation.framework */,
+				300000000000000000000002 /* Carbon.framework */,
+				300000000000000000000003 /* XCTest.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000006 /* OSXFillins */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000003 /* ATNSProcessInfoCompatibility.h */,
+				200000000000000000000001 /* ATNSProcessInfoCompatibility.m */,
+			);
+			path = OSXFillins;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B00000000000000000000001 /* OSXFillins */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00000000000000000000001 /* Build configuration list for PBXNativeTarget "OSXFillins" */;
+			buildPhases = (
+				D00000000000000000000001 /* Sources */,
+				900000000000000000000001 /* Frameworks */,
+				600000000000000000000001 /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillins;
+			productName = OSXFillins;
+			productReference = 200000000000000000000005 /* libOSXFillins.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		B00000000000000000000002 /* OSXFillinsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00000000000000000000002 /* Build configuration list for PBXNativeTarget "OSXFillinsTests" */;
+			buildPhases = (
+				D00000000000000000000002 /* Sources */,
+				900000000000000000000002 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E00000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = OSXFillinsTests;
+			productName = OSXFillinsTests;
+			productReference = 200000000000000000000004 /* OSXFillinsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		500000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 0510;
+				ORGANIZATIONNAME = atomtables;
+			};
+			buildConfigurationList = C00000000000000000000003 /* Build configuration list for PBXProject "OSXFillins" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = A00000000000000000000001;
+			productRefGroup = A00000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B00000000000000000000001 /* OSXFillins */,
+				B00000000000000000000002 /* OSXFillinsTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D00000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000001 /* ATNSProcessInfoCompatibility.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D00000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000002 /* ATNSProcessInfoCompatibilityTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E00000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B00000000000000000000001 /* OSXFillins */;
+			targetProxy = 400000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		F00000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		F00000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		F00000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				INSTALL_PATH = "@rpath";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = com.atomtables.OSXFillins;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				MACH_O_TYPE = mh_dylib;
+				PRODUCT_NAME = OSXFillins;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		F00000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				INSTALL_PATH = "@rpath";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = com.atomtables.OSXFillins;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				MACH_O_TYPE = mh_dylib;
+				PRODUCT_NAME = OSXFillins;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		F00000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/../../..";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = com.atomtables.OSXFillinsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx10.9;
+				WRAPPER_EXTENSION = xctest;
+			};
+			name = Debug;
+		};
+		F00000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/../../..";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = com.atomtables.OSXFillinsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx10.9;
+				WRAPPER_EXTENSION = xctest;
+			};
+			name = Release;
+		};
+		F00000000000000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		F00000000000000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C00000000000000000000001 /* Build configuration list for PBXNativeTarget "OSXFillins" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F00000000000000000000003 /* Debug */,
+				F00000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00000000000000000000002 /* Build configuration list for PBXNativeTarget "OSXFillinsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F00000000000000000000005 /* Debug */,
+				F00000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00000000000000000000003 /* Build configuration list for PBXProject "OSXFillins" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F00000000000000000000001 /* Debug */,
+				F00000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 500000000000000000000001 /* Project object */;
+}
