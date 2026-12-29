@@ -2,7 +2,7 @@
 
 #import "ATCompatibilityMacros.h"
 
-#if !defined(NSEDGEINSETS_DEFINED)
+#if !defined(NSEDGEINSETS_DEFINED) && !defined(APPKIT_EXTERN)
 #define NSEDGEINSETS_DEFINED 1
 
 typedef struct NSEdgeInsets {
@@ -22,6 +22,8 @@ NS_INLINE NSEdgeInsets NSEdgeInsetsMake(CGFloat top, CGFloat left, CGFloat botto
     return insets;
 }
 
+#endif
+
 FOUNDATION_EXPORT const NSEdgeInsets NSEdgeInsetsZero;
 FOUNDATION_EXPORT BOOL NSEdgeInsetsEqual(NSEdgeInsets firstInsets, NSEdgeInsets secondInsets);
 
@@ -29,5 +31,3 @@ FOUNDATION_EXPORT BOOL NSEdgeInsetsEqual(NSEdgeInsets firstInsets, NSEdgeInsets 
 + (NSValue *)valueWithEdgeInsets:(NSEdgeInsets)insets;
 @property (readonly) NSEdgeInsets edgeInsetsValue;
 @end
-
-#endif

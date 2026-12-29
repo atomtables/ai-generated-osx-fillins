@@ -1,6 +1,7 @@
 #import "ATNSProcessInfoCompatibility.h"
 
 #import "ATRuntimeSupport.h"
+#import <sys/sysctl.h>
 
 NSString * const NSProcessInfoThermalStateDidChangeNotification =
     @"NSProcessInfoThermalStateDidChangeNotification";
@@ -31,6 +32,22 @@ static BOOL ATReadOperatingSystemVersion(NSOperatingSystemVersion *outVersion)
         outVersion->minorVersion = minor;
         outVersion->patchVersion = patch;
         return YES;
+    }
+
+    /* Sandbox fallback: map Darwin kern.osrelease (e.g. 13.4.0 -> 10.9.4). */
+    char release[64] = { 0 };
+    size_t releaseSize = sizeof(release);
+    if (sysctlbyname("kern.osrelease", release, &releaseSize, NULL, 0) == 0) {
+        long darwinMajor = 0;
+        long darwinMinor = 0;
+        long darwinPatch = 0;
+        if (ATParseOSVersionString(release, &darwinMajor, &darwinMinor, &darwinPatch) &&
+            darwinMajor >= 5) {
+            outVersion->majorVersion = 10;
+            outVersion->minorVersion = darwinMajor - 4;
+            outVersion->patchVersion = darwinMinor;
+            return YES;
+        }
     }
 
     outVersion->majorVersion = 0;
