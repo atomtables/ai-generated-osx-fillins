@@ -1,0 +1,21 @@
+# Build artifacts
+build/
+shims/
+*.o
+*.dylib
+*.a
+*.xctest/
+*.dSYM/
+
+# Xcode / macOS metadata
+.DS_Store
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+DerivedData/
+
+# Scratch / local tooling
+.cache/
+__pycache__/
+*.pyc
