@@ -7,7 +7,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#if defined(__APPLE__)
 #include <sys/attr.h>
+#endif
 #include <unistd.h>
 
 const char * const kOSThermalNotificationPressureLevelName =

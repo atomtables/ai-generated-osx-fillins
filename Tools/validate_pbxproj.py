@@ -62,12 +62,27 @@ def main():
                     if fn not in text:
                         errors.append(f"File not registered in project.pbxproj: {os.path.relpath(os.path.join(root, fn), ROOT)}")
 
+    # 6. Every xcscheme BlueprintIdentifier must exist as a PBXNativeTarget ID
+    target_ids = set(re.findall(r"^\s*([0-9A-F]{24})\s*/\*.*?\*/\s*=\s*\{\s*isa = PBXNativeTarget;", text, re.M))
+    schemes_dir = os.path.join(ROOT, "OSXFillins.xcodeproj", "xcshareddata", "xcschemes")
+    scheme_refs = 0
+    if os.path.isdir(schemes_dir):
+        for fn in sorted(os.listdir(schemes_dir)):
+            if not fn.endswith(".xcscheme"):
+                continue
+            scheme_path = os.path.join(schemes_dir, fn)
+            scheme_text = open(scheme_path, "r", encoding="utf-8").read()
+            for bid in re.findall(r'BlueprintIdentifier="([0-9A-F]{24})"', scheme_text):
+                scheme_refs += 1
+                if bid not in target_ids:
+                    errors.append(f"Scheme {fn} BlueprintIdentifier {bid} not found in PBXNativeTarget section")
+
     if errors:
         print(f"FAIL ({len(errors)} issues):")
         for e in errors:
             print(f"  - {e}")
         sys.exit(1)
-    print(f"PASS: project.pbxproj valid ({len(file_refs)} file refs, {len(build_refs)} build refs, Xcode 5 compatible)")
+    print(f"PASS: project.pbxproj valid ({len(file_refs)} file refs, {len(build_refs)} build refs, {len(target_ids)} targets, {scheme_refs} scheme refs, Xcode 5 compatible)")
 
 if __name__ == "__main__":
     main()

@@ -13,9 +13,12 @@
     SInt32 majorVersion = 0;
     SInt32 minorVersion = 0;
     SInt32 patchVersion = 0;
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
     XCTAssertEqual(noErr, Gestalt(gestaltSystemVersionMajor, &majorVersion));
     XCTAssertEqual(noErr, Gestalt(gestaltSystemVersionMinor, &minorVersion));
     XCTAssertEqual(noErr, Gestalt(gestaltSystemVersionBugFix, &patchVersion));
+#pragma clang diagnostic pop
 
     NSOperatingSystemVersion currentVersion = {
         majorVersion,
@@ -36,9 +39,12 @@
     SInt32 majorVersion = 0;
     SInt32 minorVersion = 0;
     SInt32 patchVersion = 0;
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
     XCTAssertEqual(noErr, Gestalt(gestaltSystemVersionMajor, &majorVersion));
     XCTAssertEqual(noErr, Gestalt(gestaltSystemVersionMinor, &minorVersion));
     XCTAssertEqual(noErr, Gestalt(gestaltSystemVersionBugFix, &patchVersion));
+#pragma clang diagnostic pop
 
     NSOperatingSystemVersion futureMajorVersion = { majorVersion + 1, 0, 0 };
     NSOperatingSystemVersion futureMinorVersion = { majorVersion, minorVersion + 1, 0 };
