@@ -154,4 +154,52 @@ fi
 
 python3 Tools/verify_exports.py
 python3 Tools/validate_pbxproj.py
+
+SDK1010="${SDK1010:-$SCRATCH/sdks/MacOSX10.10.sdk/MacOSX10.10.sdk}"
+if [ -d "$SDK1010/System/Library/Frameworks" ]; then
+    echo "[8/8] Building real-world OS X 10.10 apps (strictly MacOSX10.10.sdk) & verifying dyld bindings ..."
+    rm -rf build/realworld
+    mkdir -p build/realworld/YosemiteNotes.app/Contents/MacOS
+
+    RW_C="-target x86_64-apple-darwin14 -isysroot $SDK1010 -mmacosx-version-min=10.10 -std=gnu99 -Wall -Wextra"
+    RW_M="-target x86_64-apple-darwin14 -isysroot $SDK1010 -mmacosx-version-min=10.10 -fobjc-arc -Wall -Wextra"
+
+    clang $RW_C -c Tests/RealWorldApps/YosemiteCLI/main.c -o build/realworld/YosemiteCLI.o
+    "$LD64" -arch x86_64 -platform_version macos 10.10 10.10 -syslibroot "$SDK1010" \
+        build/realworld/YosemiteCLI.o -lSystem \
+        -framework CoreFoundation -framework CoreServices -framework CoreText \
+        -framework CoreGraphics -framework ImageIO -framework Security \
+        -o build/realworld/YosemiteCLI
+
+    clang $RW_M -c Tests/RealWorldApps/YosemiteFoundationCLI/main.m -o build/realworld/YosemiteFoundationCLI.o
+    "$LD64" -arch x86_64 -platform_version macos 10.10 10.10 -syslibroot "$SDK1010" \
+        build/realworld/YosemiteFoundationCLI.o -lSystem -lobjc \
+        -framework Foundation -framework CoreData -framework LocalAuthentication \
+        -o build/realworld/YosemiteFoundationCLI
+
+    cp Tests/RealWorldApps/YosemiteNotesApp/Info.plist build/realworld/YosemiteNotes.app/Contents/Info.plist
+    clang $RW_M -c Tests/RealWorldApps/YosemiteNotesApp/main.m -o build/realworld/YosemiteNotes.o
+    "$LD64" -arch x86_64 -platform_version macos 10.10 10.10 -syslibroot "$SDK1010" \
+        build/realworld/YosemiteNotes.o -lSystem -lobjc \
+        -framework Cocoa -framework QuartzCore -framework SceneKit \
+        -framework SpriteKit -framework NotificationCenter \
+        -o build/realworld/YosemiteNotes.app/Contents/MacOS/YosemiteNotes
+
+    clang $RW_C -c Tests/RealWorldApps/YosemiteCppTool/libcpp_abi_probe.c -o build/realworld/YosemiteCppProbe.o
+    "$LD64" -arch x86_64 -platform_version macos 10.10 10.10 -syslibroot "$SDK1010" \
+        build/realworld/YosemiteCppProbe.o -lSystem -lc++ \
+        -o build/realworld/YosemiteCppProbe
+
+    clang $RW_M -c Tests/RealWorldApps/YosemiteSwiftApp/swift_runtime_probe.m -o build/realworld/YosemiteSwiftRuntimeProbe.o
+    "$LD64" -arch x86_64 -platform_version macos 10.10 10.10 -syslibroot "$SDK1010" \
+        -rpath @executable_path/../Frameworks \
+        build/realworld/YosemiteSwiftRuntimeProbe.o -lSystem -lobjc -lc++ \
+        -framework Cocoa -framework CoreServices -framework Security -framework LocalAuthentication \
+        -o build/realworld/YosemiteSwiftRuntimeProbe
+
+    SCRATCH="$SCRATCH" SDK109="$SDK109" python3 Tools/verify_dyld_resolution.py
+else
+    echo "[8/8] SKIP real-world 10.10 app verification (MacOSX10.10.sdk not found at $SDK1010)"
+fi
+
 echo "BUILD & VERIFICATION COMPLETE."

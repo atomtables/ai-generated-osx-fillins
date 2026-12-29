@@ -19,7 +19,8 @@ REQUIRED_EXPORTS = {
         "_dispatch_block_cancel", "_dispatch_block_testcancel",
         "_dispatch_queue_attr_make_with_qos_class", "_dispatch_queue_get_qos_class",
         "_os_retain", "_os_release",
-        "_openat", "_fstatat", "_unlinkat", "_mkdirat", "_renameat", "_fdopendir",
+        "_openat", "_fstatat", "_fstatat$INODE64", "_unlinkat", "_mkdirat", "_renameat",
+        "_fdopendir", "_fdopendir$INODE64",
         "_getattrlistat", "_getattrlistbulk", "_kOSThermalNotificationPressureLevelName",
         "_CCRandomGenerateBytes", "_xattr_name_with_flags", "_xattr_flags_from_name",
         "_xattr_preserve_for_intent", "_notify_is_valid_token",
@@ -168,14 +169,25 @@ def main():
 
     # Verify key proxy shims if built
     if os.path.isdir(SHIM_DIR):
-        for shim_rel, expect in [
-            ("lib/libSystem.B.dylib", "reexport"),
-            ("lib/libsystem_coreservices.dylib", "/usr/lib/system/libsystem_c.dylib"),
-            ("Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth", "IOBluetooth.framework/Versions/A/Frameworks/CoreBluetooth"),
-            ("Frameworks/Foundation.framework/Versions/C/Foundation", "libOSXFillinsFoundation.dylib"),
-            ("Frameworks/AppKit.framework/Versions/C/AppKit", "libOSXFillinsAppKit.dylib"),
-            ("Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication", "libOSXFillinsLocalAuth.dylib"),
-        ]:
+        shim_checks = [
+            ("lib/libSystem.B.dylib", "@loader_path/../o/sys.d", "/usr/lib/libSystem.B.dylib"),
+            ("lib/libsystem_coreservices.dylib", "@loader_path/../o/c.d", "/usr/lib/system/libsystem_c.dylib"),
+            ("lib/libobjc.A.dylib", "@loader_path/../o/obj.d", "/usr/lib/libobjc.A.dylib"),
+            ("lib/libc++.1.dylib", "@loader_path/../o/cxx.d", "/usr/lib/libc++.1.dylib"),
+            ("lib/libextension.dylib", "libOSXFillinsFoundation.dylib", None),
+            ("Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation", "@loader_path/../../../../o/cf.d", "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"),
+            ("Frameworks/CoreServices.framework/Versions/A/CoreServices", "@loader_path/../../../../o/cs.d", "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices"),
+            ("Frameworks/CoreText.framework/Versions/A/CoreText", "@loader_path/../../../../o/ct.d", "/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"),
+            ("Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics", "@loader_path/../../../../o/cg.d", "/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics"),
+            ("Frameworks/ImageIO.framework/Versions/A/ImageIO", "@loader_path/../../../../o/iio.d", "/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO"),
+            ("Frameworks/QuartzCore.framework/Versions/A/QuartzCore", "@loader_path/../../../../o/qc.d", "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore"),
+            ("Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth", "@loader_path/../../../../o/cb.d", "/System/Library/Frameworks/IOBluetooth.framework/Versions/A/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth"),
+            ("Frameworks/Foundation.framework/Versions/C/Foundation", "@loader_path/../../../../o/fnd.d", "/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"),
+            ("Frameworks/AppKit.framework/Versions/C/AppKit", "@loader_path/../../../../o/ak.d", "/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"),
+            ("Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication", "libOSXFillinsLocalAuth.dylib", None),
+            ("Frameworks/NotificationCenter.framework/Versions/A/NotificationCenter", "libOSXFillinsNotificationCenter.dylib", None),
+        ]
+        for shim_rel, expect, forbidden_reexport in shim_checks:
             sp = os.path.join(SHIM_DIR, shim_rel)
             if not os.path.isfile(sp):
                 print(f"[FAIL] Missing shim: {sp}")
@@ -185,8 +197,16 @@ def main():
             if expect not in libs:
                 print(f"[FAIL] Shim {shim_rel} missing expected '{expect}' in otool -L")
                 failures += 1
-            else:
-                print(f"[PASS] Shim {shim_rel} verified")
+                continue
+            # Ensure LC_REEXPORT_DYLIB never self-recurses back to the real system path
+            if forbidden_reexport is not None:
+                load_lines = libs.splitlines()[2:]  # skip header + LC_ID_DYLIB
+                bad = [ln for ln in load_lines if ln.strip().startswith(forbidden_reexport + " ")]
+                if bad:
+                    print(f"[FAIL] Shim {shim_rel} self-recurses to {forbidden_reexport}: {bad}")
+                    failures += 1
+                    continue
+            print(f"[PASS] Shim {shim_rel} verified (non-recursive)")
 
     if failures:
         print(f"FAILED ({failures} checks failed)")

@@ -370,4 +370,25 @@ DIR *fdopendir(int fd)
     return dir;
 }
 
+/* OS X 10.10 headers apply __DARWIN_INODE64 / __DARWIN_ALIAS_I to fstatat and
+ * fdopendir, so real 10.10 x86_64 binaries bind to _fstatat$INODE64 and
+ * _fdopendir$INODE64 rather than the undecorated symbol names. On x86_64,
+ * MacOSX10.9.sdk already defaults to 64-bit inodes (__DARWIN_64_BIT_INO_T=1). */
+#if defined(__x86_64__)
+extern int at_fstatat_inode64(int fd, const char *path, struct stat *buf, int flag)
+    __asm__("_fstatat$INODE64");
+extern DIR *at_fdopendir_inode64(int fd)
+    __asm__("_fdopendir$INODE64");
+
+int at_fstatat_inode64(int fd, const char *path, struct stat *buf, int flag)
+{
+    return fstatat(fd, path, buf, flag);
+}
+
+DIR *at_fdopendir_inode64(int fd)
+{
+    return fdopendir(fd);
+}
+#endif
+
 #endif /* __APPLE__ */

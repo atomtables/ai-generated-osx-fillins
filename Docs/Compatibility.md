@@ -36,15 +36,23 @@ shims.
 
 ## Verification Status
 
-- All **14 Mach-O dynamic libraries**, **17 two-level namespace proxy shims**,
+- All **14 Mach-O dynamic libraries**, **23 two-level namespace proxy shims**
+  (non-self-recursive `@loader_path` re-exports via `Tools/patch_shim_paths.py`),
   and `osxfillins-run` (both Mach-O `x86_64` and native Linux) compile and link
   cleanly against real `MacOSX10.9.sdk` using `clang` 19 and `ld64.lld-19`.
-- `Tools/verify_exports.py` passes all symbol and `LC_REEXPORT_DYLIB` checks.
+- `Tools/verify_exports.py` passes all symbol, non-recursion, and
+  `LC_REEXPORT_DYLIB` checks.
+- Black-box OS X 10.10-only applications in
+  [`Tests/RealWorldApps/`](../Tests/RealWorldApps/) (zero `OSXFillins` headers)
+  compile strictly against `MacOSX10.10.sdk`, and
+  `Tools/verify_dyld_resolution.py` verifies every missing 10.10 symbol resolves
+  through the two-level namespace proxy shim graph with zero unresolved symbols.
 - Native Linux C unit tests (`Tests/NativeTests/`) pass 100%.
 - All 15 Xcode 5 `XCTest` files (`Tests/OSXFillinsTests/`) compile-verify
-  against `MacOSX10.9.sdk` with zero errors.
+  against `MacOSX10.9.sdk` with zero errors and zero warnings.
 - `Tools/validate_pbxproj.py` confirms `OSXFillins.xcodeproj/project.pbxproj`
-  is valid and Xcode 5 compatible (16 targets, 160 file refs, 122 build refs).
+  and `OSXFillins.xcscheme` are valid and Xcode 5 compatible (16 targets, 160
+  file refs, 122 build refs, 3 scheme refs).
 
 **Mission summary:** This catalog unifies every implemented, partial, and
 unsupported OS X 10.10 API into a verified, honest compatibility reference for

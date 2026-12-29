@@ -2,8 +2,21 @@
 set -euo pipefail
 
 # Builds two-level namespace Mach-O proxy framework and library shims for OS X 10.9.
-# Uses non-colliding symlinks under shims/orig/ to avoid DYLD_FRAMEWORK_PATH /
-# DYLD_LIBRARY_PATH self-recursion traps.
+#
+# To avoid DYLD_FRAMEWORK_PATH / DYLD_LIBRARY_PATH self-recursion traps on real
+# OS X 10.9 dyld:
+#   1. shims/o/<short_id>.d symlinks to the real OS X 10.9 system binary (e.g.
+#      /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation).
+#   2. Tools/patch_shim_paths.py rewrites each shim's LC_LOAD_DYLIB and
+#      LC_REEXPORT_DYLIB entries (never LC_ID_DYLIB) from the system install name
+#      to @loader_path/../o/<short_id>.d (lib shims) or
+#      @loader_path/../../../../o/<short_id>.d (framework shims).
+#   3. shims/lib/ contains symlinks to libOSXFillins*.dylib and shims embed
+#      LC_RPATH entries pointing to shims/lib/ so @rpath/libOSXFillins*.dylib
+#      resolves cleanly without manual DYLD_LIBRARY_PATH guesswork.
+#   4. shims/o/manifest.json maps each <short_id>.d to its relative 10.9 SDK path
+#      so Linux cross-verification (Tools/verify_dyld_resolution.py) can resolve
+#      the exact same shim graph against MacOSX10.9.sdk.
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -21,22 +34,52 @@ fi
 
 OUT_DIR="${OUT_DIR:-$ROOT_DIR/shims}"
 LIB_DIR="${LIB_DIR:-$ROOT_DIR/build/lib}"
+ORIG_ROOT="${ORIG_ROOT:-}"
 
 rm -rf "$OUT_DIR"
-mkdir -p "$OUT_DIR/orig" "$OUT_DIR/lib" "$OUT_DIR/Frameworks"
+mkdir -p "$OUT_DIR/o" "$OUT_DIR/lib" "$OUT_DIR/Frameworks"
 
-# Helper: link a non-colliding symlink to the real 10.9 binary path and build a
-# thin Mach-O re-export proxy shim combining the real 10.9 binary + our fillin dylib.
+MANIFEST_TMP="$OUT_DIR/o/.manifest_entries"
+: > "$MANIFEST_TMP"
+
+# Symlink all built libOSXFillins*.dylib files into shims/lib/ for @rpath resolution
+if [ -d "$LIB_DIR" ]; then
+    for dylib in "$LIB_DIR"/libOSXFillins*.dylib; do
+        [ -f "$dylib" ] || continue
+        ln -sf "$dylib" "$OUT_DIR/lib/$(basename "$dylib")"
+    done
+fi
+
+record_manifest() {
+    local short_id="$1"
+    local orig_rel="$2"
+    printf '%s\t%s\n' "$short_id" "$orig_rel" >> "$MANIFEST_TMP"
+}
+
+get_install_name() {
+    local sdk_bin="$1"
+    llvm-otool-19 -D "$sdk_bin" | awk 'NR==2 {print $1}'
+}
+
 make_lib_shim() {
     local shim_name="$1"
-    local orig_rel="$2"
-    local install_name="$3"
-    local fillin_dylib="$4"
-    local compat_ver="$5"
-    local curr_ver="$6"
-    local safe_orig="$OUT_DIR/orig/real_${shim_name}"
+    local short_id="$2"
+    local orig_rel="$3"
+    local install_name="$4"
+    local fillin_dylib="$5"
+    local compat_ver="$6"
+    local curr_ver="$7"
 
-    ln -sf "$SDKROOT/$orig_rel" "$safe_orig"
+    local link_target="/${orig_rel}"
+    if [ -n "$ORIG_ROOT" ]; then
+        link_target="${ORIG_ROOT}/${orig_rel}"
+    fi
+    ln -sf "$link_target" "$OUT_DIR/o/${short_id}.d"
+    record_manifest "${short_id}.d" "$orig_rel"
+
+    local orig_install_name
+    orig_install_name="$(get_install_name "$SDKROOT/$orig_rel")"
+
     local extra=()
     if [ -n "$fillin_dylib" ] && [ -f "$fillin_dylib" ]; then
         extra+=("-reexport_library" "$fillin_dylib")
@@ -44,27 +87,43 @@ make_lib_shim() {
 
     "$LD64" -dylib -arch x86_64 -platform_version macos 10.9 10.9 -syslibroot "$SDKROOT" \
         -install_name "$install_name" \
+        -rpath "@loader_path" \
         -compatibility_version "$compat_ver" -current_version "$curr_ver" \
-        -reexport_library "$safe_orig" \
+        -reexport_library "$SDKROOT/$orig_rel" \
         "${extra[@]}" \
         -o "$OUT_DIR/lib/$shim_name"
-    echo "  [lib shim] $shim_name -> $orig_rel"
+
+    python3 "$SCRIPT_DIR/patch_shim_paths.py" \
+        "$OUT_DIR/lib/$shim_name" \
+        "$orig_install_name" \
+        "@loader_path/../o/${short_id}.d"
+
+    echo "  [lib shim] $shim_name -> @loader_path/../o/${short_id}.d ($orig_rel)"
 }
 
 make_fw_shim() {
     local fw_name="$1"
-    local version_letter="$2"
-    local orig_rel="$3"
-    local fillin_dylib="$4"
-    local compat_ver="$5"
-    local curr_ver="$6"
+    local short_id="$2"
+    local version_letter="$3"
+    local orig_rel="$4"
+    local fillin_dylib="$5"
+    local compat_ver="$6"
+    local curr_ver="$7"
 
     local fw_dir="$OUT_DIR/Frameworks/${fw_name}.framework/Versions/${version_letter}"
-    local safe_orig="$OUT_DIR/orig/real_fw_${fw_name}.dylib"
     mkdir -p "$fw_dir"
     ln -sf "$version_letter" "$OUT_DIR/Frameworks/${fw_name}.framework/Versions/Current"
     ln -sf "Versions/Current/${fw_name}" "$OUT_DIR/Frameworks/${fw_name}.framework/${fw_name}"
-    ln -sf "$SDKROOT/$orig_rel" "$safe_orig"
+
+    local link_target="/${orig_rel}"
+    if [ -n "$ORIG_ROOT" ]; then
+        link_target="${ORIG_ROOT}/${orig_rel}"
+    fi
+    ln -sf "$link_target" "$OUT_DIR/o/${short_id}.d"
+    record_manifest "${short_id}.d" "$orig_rel"
+
+    local orig_install_name
+    orig_install_name="$(get_install_name "$SDKROOT/$orig_rel")"
 
     local extra=()
     if [ -n "$fillin_dylib" ] && [ -f "$fillin_dylib" ]; then
@@ -73,58 +132,77 @@ make_fw_shim() {
 
     "$LD64" -dylib -arch x86_64 -platform_version macos 10.9 10.9 -syslibroot "$SDKROOT" \
         -install_name "/System/Library/Frameworks/${fw_name}.framework/Versions/${version_letter}/${fw_name}" \
+        -rpath "@loader_path/../../../../lib" \
         -compatibility_version "$compat_ver" -current_version "$curr_ver" \
-        -reexport_library "$safe_orig" \
+        -reexport_library "$SDKROOT/$orig_rel" \
         "${extra[@]}" \
         -o "$fw_dir/${fw_name}"
-    echo "  [fw shim]  ${fw_name}.framework -> $orig_rel"
+
+    python3 "$SCRIPT_DIR/patch_shim_paths.py" \
+        "$fw_dir/${fw_name}" \
+        "$orig_install_name" \
+        "@loader_path/../../../../o/${short_id}.d"
+
+    echo "  [fw shim]  ${fw_name}.framework -> @loader_path/../../../../o/${short_id}.d ($orig_rel)"
 }
 
 echo "Building OSXFillins two-level namespace proxy shims in $OUT_DIR ..."
 
-# System / C / ObjC / relocated 10.10 libraries
-make_lib_shim "libSystem.B.dylib" \
+# System / C / C++ / ObjC / relocated 10.10 libraries
+make_lib_shim "libSystem.B.dylib" "sys" \
     "usr/lib/libSystem.B.dylib" \
     "/usr/lib/libSystem.B.dylib" \
     "$LIB_DIR/libOSXFillinsSystem.dylib" \
     "1.0.0" "1213.0.0"
 
-make_lib_shim "libsystem_coreservices.dylib" \
+make_lib_shim "libsystem_coreservices.dylib" "c" \
     "usr/lib/system/libsystem_c.dylib" \
     "/usr/lib/system/libsystem_coreservices.dylib" \
     "" \
     "1.0.0" "9.0.0"
 
-make_lib_shim "libobjc.A.dylib" \
+make_lib_shim "libobjc.A.dylib" "obj" \
     "usr/lib/libobjc.A.dylib" \
     "/usr/lib/libobjc.A.dylib" \
     "$LIB_DIR/libOSXFillinsSystem.dylib" \
     "1.0.0" "228.0.0"
 
+make_lib_shim "libc++.1.dylib" "cxx" \
+    "usr/lib/libc++.1.dylib" \
+    "/usr/lib/libc++.1.dylib" \
+    "$LIB_DIR/libOSXFillinsSwiftSupport.dylib" \
+    "1.0.0" "120.0.0"
+
 # libextension.dylib (new in 10.10; hosts NSExtensionItem / NSItemProvider)
 if [ -f "$LIB_DIR/libOSXFillinsFoundation.dylib" ]; then
     "$LD64" -dylib -arch x86_64 -platform_version macos 10.9 10.9 -syslibroot "$SDKROOT" \
         -install_name "/usr/lib/libextension.dylib" \
+        -rpath "@loader_path" \
         -compatibility_version 1.0.0 -current_version 1.0.0 \
         -reexport_library "$LIB_DIR/libOSXFillinsFoundation.dylib" \
         -o "$OUT_DIR/lib/libextension.dylib"
     echo "  [lib shim] libextension.dylib -> libOSXFillinsFoundation.dylib"
 fi
 
-# Framework shims
-make_fw_shim "CoreFoundation"     "A" "System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation" "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "150.0.0" "1151.16.0"
-make_fw_shim "Foundation"         "C" "System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"         "$LIB_DIR/libOSXFillinsFoundation.dylib"     "300.0.0" "1151.16.0"
-make_fw_shim "AppKit"             "C" "System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"                 "$LIB_DIR/libOSXFillinsAppKit.dylib"         "45.0.0"  "1343.16.0"
-make_fw_shim "CoreData"           "A" "System/Library/Frameworks/CoreData.framework/Versions/A/CoreData"             "$LIB_DIR/libOSXFillinsCoreData.dylib"       "1.0.0"   "509.0.0"
-make_fw_shim "AVFoundation"       "A" "System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation"     "$LIB_DIR/libOSXFillinsAVFoundation.dylib"   "1.0.0"   "2.0.0"
-make_fw_shim "CoreLocation"       "A" "System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation"     "$LIB_DIR/libOSXFillinsCoreLocation.dylib"   "1.0.0"   "1613.5.1"
-make_fw_shim "CoreWLAN"           "A" "System/Library/Frameworks/CoreWLAN.framework/Versions/A/CoreWLAN"             "$LIB_DIR/libOSXFillinsCoreWLAN.dylib"       "1.0.0"   "1.0.0"
-make_fw_shim "SpriteKit"          "A" "System/Library/Frameworks/SpriteKit.framework/Versions/A/SpriteKit"           "$LIB_DIR/libOSXFillinsSpriteKit.dylib"      "1.0.0"   "1.0.0"
-make_fw_shim "SceneKit"           "A" "System/Library/Frameworks/SceneKit.framework/Versions/A/SceneKit"             "$LIB_DIR/libOSXFillinsSceneKit.dylib"       "1.0.0"   "1.0.0"
-make_fw_shim "Security"           "A" "System/Library/Frameworks/Security.framework/Versions/A/Security"             "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "1.0.0"   "57031.1.35"
+# Framework shims (including CoreServices/CoreText/CoreGraphics/ImageIO/QuartzCore)
+make_fw_shim "CoreFoundation" "cf"   "A" "System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation" "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "150.0.0" "1151.16.0"
+make_fw_shim "CoreServices"   "cs"   "A" "System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices"     "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "1.0.0"   "62.0.0"
+make_fw_shim "CoreText"       "ct"   "A" "System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"             "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "1.0.0"   "1.0.0"
+make_fw_shim "CoreGraphics"   "cg"   "A" "System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics"     "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "64.0.0"  "600.0.0"
+make_fw_shim "ImageIO"        "iio"  "A" "System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO"               "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "1.0.0"   "1.0.0"
+make_fw_shim "QuartzCore"     "qc"   "A" "System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore"         "$LIB_DIR/libOSXFillinsAppKit.dylib"         "1.2.0"   "1.10.0"
+make_fw_shim "Foundation"     "fnd"  "C" "System/Library/Frameworks/Foundation.framework/Versions/C/Foundation"         "$LIB_DIR/libOSXFillinsFoundation.dylib"     "300.0.0" "1151.16.0"
+make_fw_shim "AppKit"         "ak"   "C" "System/Library/Frameworks/AppKit.framework/Versions/C/AppKit"                 "$LIB_DIR/libOSXFillinsAppKit.dylib"         "45.0.0"  "1343.16.0"
+make_fw_shim "CoreData"       "cd"   "A" "System/Library/Frameworks/CoreData.framework/Versions/A/CoreData"             "$LIB_DIR/libOSXFillinsCoreData.dylib"       "1.0.0"   "509.0.0"
+make_fw_shim "AVFoundation"   "avf"  "A" "System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation"     "$LIB_DIR/libOSXFillinsAVFoundation.dylib"   "1.0.0"   "2.0.0"
+make_fw_shim "CoreLocation"   "cl"   "A" "System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation"     "$LIB_DIR/libOSXFillinsCoreLocation.dylib"   "1.0.0"   "1613.5.1"
+make_fw_shim "CoreWLAN"       "cw"   "A" "System/Library/Frameworks/CoreWLAN.framework/Versions/A/CoreWLAN"             "$LIB_DIR/libOSXFillinsCoreWLAN.dylib"       "1.0.0"   "1.0.0"
+make_fw_shim "SpriteKit"      "sk"   "A" "System/Library/Frameworks/SpriteKit.framework/Versions/A/SpriteKit"           "$LIB_DIR/libOSXFillinsSpriteKit.dylib"      "1.0.0"   "1.0.0"
+make_fw_shim "SceneKit"       "scn"  "A" "System/Library/Frameworks/SceneKit.framework/Versions/A/SceneKit"             "$LIB_DIR/libOSXFillinsSceneKit.dylib"       "1.0.0"   "1.0.0"
+make_fw_shim "Security"       "sec"  "A" "System/Library/Frameworks/Security.framework/Versions/A/Security"             "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "1.0.0"   "57031.1.35"
 
-# CoreBluetooth relocated from IOBluetooth/Frameworks/CoreBluetooth in OS X 10.10!
-make_fw_shim "CoreBluetooth"      "A" "System/Library/Frameworks/IOBluetooth.framework/Versions/A/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth" "" "1.0.0" "1.0.0"
+# CoreBluetooth relocated from IOBluetooth/Frameworks/CoreBluetooth in OS X 10.10
+make_fw_shim "CoreBluetooth"  "cb"   "A" "System/Library/Frameworks/IOBluetooth.framework/Versions/A/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth" "" "1.0.0" "1.0.0"
 
 # New 10.10 frameworks with compatibility implementations
 for fw in LocalAuthentication NotificationCenter; do
@@ -137,10 +215,28 @@ for fw in LocalAuthentication NotificationCenter; do
     ln -sf "Versions/Current/${fw}" "$OUT_DIR/Frameworks/${fw}.framework/${fw}"
     "$LD64" -dylib -arch x86_64 -platform_version macos 10.9 10.9 -syslibroot "$SDKROOT" \
         -install_name "/System/Library/Frameworks/${fw}.framework/Versions/A/${fw}" \
+        -rpath "@loader_path/../../../../lib" \
         -compatibility_version 1.0.0 -current_version 1.0.0 \
         -reexport_library "$src_lib" \
         -o "$fw_dir/${fw}"
     echo "  [fw shim]  ${fw}.framework -> $(basename "$src_lib")"
 done
+
+# Emit JSON manifest mapping shims/o/<id>.d -> relative path inside MacOSX10.9.sdk
+python3 - "$MANIFEST_TMP" "$OUT_DIR/o/manifest.json" <<'PY'
+import json, sys
+mapping = {}
+with open(sys.argv[1], "r", encoding="utf-8") as f:
+    for line in f:
+        line = line.strip()
+        if not line:
+            continue
+        k, v = line.split("\t", 1)
+        mapping[k] = v
+with open(sys.argv[2], "w", encoding="utf-8") as f:
+    json.dump(mapping, f, indent=2, sort_keys=True)
+    f.write("\n")
+PY
+rm -f "$MANIFEST_TMP"
 
 echo "Done. Shims written to $OUT_DIR"
