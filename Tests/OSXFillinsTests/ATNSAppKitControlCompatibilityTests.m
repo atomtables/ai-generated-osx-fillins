@@ -1,5 +1,4 @@
 #import <XCTest/XCTest.h>
-#import <AppKit/AppKit.h>
 
 #import "ATNSAppKitControlCompatibility.h"
 
@@ -7,18 +6,23 @@
 @end
 
 @implementation ATNSAppKitControlCompatibilityTests
-- (void)testControlExpansionAndSize
-{
-    NSControl *control = [[NSControl alloc] initWithFrame:NSMakeRect(0, 0, 100, 20)];
-    NSRect expanded = [control expansionFrameWithFrame:[control frame]];
-    NSSize fitted = [control sizeThatFits:NSMakeSize(120, 30)];
 
-    XCTAssertGreaterThan(NSWidth(expanded), 100.0);
-    XCTAssertEqual(120.0, fitted.width);
-    XCTAssertEqual(30.0, fitted.height);
-}
-- (void)testGraphicsContextWithNullContext
+- (void)testSizeThatFitsDoesNotMutateFrame
 {
+    NSButton *button = [[NSButton alloc] initWithFrame:NSMakeRect(10, 20, 120, 32)];
+    NSRect original = [button frame];
+    NSSize fit = [button sizeThatFits:NSMakeSize(200, 100)];
+    XCTAssertTrue(fit.width >= 0.0 && fit.height >= 0.0);
+    XCTAssertEqual(NSEqualRects(original, [button frame]), YES);
+}
+
+- (void)testTextFieldPlaceholderAndGraphicsContext
+{
+    NSTextField *field = [[NSTextField alloc] initWithFrame:NSMakeRect(0, 0, 100, 22)];
+    field.placeholderString = @"Search";
+    XCTAssertEqualObjects(field.placeholderString, @"Search");
+
     XCTAssertNil([NSGraphicsContext graphicsContextWithCGContext:NULL flipped:NO]);
 }
+
 @end

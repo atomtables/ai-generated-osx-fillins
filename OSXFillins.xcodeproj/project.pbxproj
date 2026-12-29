@@ -7,316 +7,1009 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		100000000000000000000001 /* ATNSProcessInfoCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000001 /* ATNSProcessInfoCompatibility.m */; };
-		100000000000000000000002 /* ATNSProcessInfoCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000002 /* ATNSProcessInfoCompatibilityTests.m */; };
-		100000000000000000000003 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000001 /* Foundation.framework */; };
-		100000000000000000000004 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000002 /* Carbon.framework */; };
-		100000000000000000000005 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000003 /* XCTest.framework */; };
-		100000000000000000000006 /* libOSXFillins.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000005 /* libOSXFillins.dylib */; };
-		100000000000000000000035 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000004 /* AppKit.framework */; };
-		100000000000000000000036 /* ATCoreWLANCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000056 /* ATCoreWLANCompatibility.m */; };
-		100000000000000000000037 /* ATAVFoundationCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000058 /* ATAVFoundationCompatibility.m */; };
-		100000000000000000000038 /* ATSceneKitCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000060 /* ATSceneKitCompatibility.m */; };
-		100000000000000000000039 /* ATSpriteKitCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000062 /* ATSpriteKitCompatibility.m */; };
-		100000000000000000000040 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000005 /* AVFoundation.framework */; };
-		100000000000000000000041 /* SceneKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000006 /* SceneKit.framework */; };
-		100000000000000000000042 /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000007 /* SpriteKit.framework */; };
-		100000000000000000000043 /* CoreWLAN.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000008 /* CoreWLAN.framework */; };
-		100000000000000000000044 /* ATFrameworkCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000064 /* ATFrameworkCompatibilityTests.m */; };
-		100000000000000000000045 /* ATCoreLocationCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000066 /* ATCoreLocationCompatibility.m */; };
-		100000000000000000000046 /* ATCoreLocationCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000067 /* ATCoreLocationCompatibilityTests.m */; };
-		100000000000000000000048 /* ATNSAppKitControlCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000069 /* ATNSAppKitControlCompatibility.m */; };
-		100000000000000000000049 /* ATNSAppKitControlCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000070 /* ATNSAppKitControlCompatibilityTests.m */; };
-		100000000000000000000047 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 300000000000000000000009 /* CoreLocation.framework */; };
-		100000000000000000000007 /* ATNSFileManagerCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000008 /* ATNSFileManagerCompatibility.m */; };
-		100000000000000000000008 /* ATNSFileManagerCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000009 /* ATNSFileManagerCompatibilityTests.m */; };
-		100000000000000000000009 /* ATNSStringCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000011 /* ATNSStringCompatibility.m */; };
-		100000000000000000000010 /* ATNSGeometryCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000013 /* ATNSGeometryCompatibility.m */; };
-		100000000000000000000011 /* ATNSStringCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000014 /* ATNSStringCompatibilityTests.m */; };
-		100000000000000000000012 /* ATNSGeometryCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000015 /* ATNSGeometryCompatibilityTests.m */; };
-		100000000000000000000013 /* ATNSFoundationConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000017 /* ATNSFoundationConstants.m */; };
-		100000000000000000000014 /* ATNSFoundationConstantsTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000018 /* ATNSFoundationConstantsTests.m */; };
-		100000000000000000000015 /* ATNSDateFormatterCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000020 /* ATNSDateFormatterCompatibility.m */; };
-		100000000000000000000016 /* ATNSDateFormatterCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000021 /* ATNSDateFormatterCompatibilityTests.m */; };
-		100000000000000000000017 /* ATNSOperationCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000023 /* ATNSOperationCompatibility.m */; };
-		100000000000000000000018 /* ATNSOperationCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000024 /* ATNSOperationCompatibilityTests.m */; };
-		100000000000000000000019 /* ATNSStreamCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000026 /* ATNSStreamCompatibility.m */; };
-		100000000000000000000020 /* ATNSStreamCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000027 /* ATNSStreamCompatibilityTests.m */; };
-		100000000000000000000022 /* ATNSURLCacheCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000030 /* ATNSURLCacheCompatibility.m */; };
-		100000000000000000000023 /* ATNSQualityOfService.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000032 /* ATNSQualityOfService.m */; };
-		100000000000000000000024 /* ATNSFormatterCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000034 /* ATNSFormatterCompatibility.m */; };
-		100000000000000000000025 /* ATNSURLSessionCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000036 /* ATNSURLSessionCompatibility.m */; };
-		100000000000000000000026 /* ATNSAppKitCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000038 /* ATNSAppKitCompatibility.m */; };
-		100000000000000000000027 /* ATNSViewControllerCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000040 /* ATNSViewControllerCompatibility.m */; };
-		100000000000000000000028 /* ATNSAppKitMoreCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000042 /* ATNSAppKitMoreCompatibility.m */; };
-		100000000000000000000029 /* ATNSURLCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000044 /* ATNSURLCompatibility.m */; };
-		100000000000000000000030 /* ATNSFileVersionCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000046 /* ATNSFileVersionCompatibility.m */; };
-		100000000000000000000032 /* ATNSQualityOfServiceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000033 /* ATNSQualityOfServiceTests.m */; };
-		100000000000000000000033 /* ATNSFormatterCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000035 /* ATNSFormatterCompatibilityTests.m */; };
-		100000000000000000000034 /* ATNSAppKitCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000039 /* ATNSAppKitCompatibilityTests.m */; };
+		AA0000000000000000000080 /* ATASLCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000005 /* ATASLCompatibility.c */; };
+		AA0000000000000000000081 /* ATCommonCryptoAndXattrCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000007 /* ATCommonCryptoAndXattrCompatibility.c */; };
+		AA0000000000000000000082 /* ATDispatchBlockCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000009 /* ATDispatchBlockCompatibility.c */; };
+		AA0000000000000000000083 /* ATMachOSwapAndSimdCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000B /* ATMachOSwapAndSimdCompatibility.c */; };
+		AA0000000000000000000084 /* ATObjCRuntimeCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000D /* ATObjCRuntimeCompatibility.c */; };
+		AA0000000000000000000085 /* ATPosixAtCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000000F /* ATPosixAtCompatibility.c */; };
+		AA0000000000000000000086 /* ATQoSCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000011 /* ATQoSCompatibility.c */; };
+		AA0000000000000000000087 /* ATTraceActivityCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000013 /* ATTraceActivityCompatibility.c */; };
+		AA0000000000000000000088 /* ATRuntimeSupport.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000003 /* ATRuntimeSupport.c */; };
+		AA000000000000000000008A /* libobjc.A.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000008B /* libobjc.A.dylib */; };
+		AA0000000000000000000092 /* ATCoreFoundationCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000015 /* ATCoreFoundationCompatibility.c */; };
+		AA0000000000000000000093 /* ATCoreTextAndGraphicsCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000017 /* ATCoreTextAndGraphicsCompatibility.c */; };
+		AA0000000000000000000094 /* ATLaunchServicesCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000019 /* ATLaunchServicesCompatibility.c */; };
+		AA0000000000000000000095 /* ATSecurityCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000001B /* ATSecurityCompatibility.c */; };
+		AA0000000000000000000097 /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000098 /* CoreFoundation.framework */; };
+		AA0000000000000000000099 /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009A /* CoreServices.framework */; };
+		AA000000000000000000009B /* ApplicationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009C /* ApplicationServices.framework */; };
+		AA000000000000000000009D /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009E /* CoreGraphics.framework */; };
+		AA000000000000000000009F /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A0 /* CoreText.framework */; };
+		AA00000000000000000000A1 /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A2 /* ImageIO.framework */; };
+		AA00000000000000000000A3 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A4 /* Security.framework */; };
+		AA00000000000000000000AB /* ATNSBackgroundActivityScheduler.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000001E /* ATNSBackgroundActivityScheduler.m */; };
+		AA00000000000000000000AC /* ATNSDateFormatterCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000020 /* ATNSDateFormatterCompatibility.m */; };
+		AA00000000000000000000AD /* ATNSDateFormattersCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000022 /* ATNSDateFormattersCompatibility.m */; };
+		AA00000000000000000000AE /* ATNSFileCoordinatorCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000024 /* ATNSFileCoordinatorCompatibility.m */; };
+		AA00000000000000000000AF /* ATNSFileManagerCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000026 /* ATNSFileManagerCompatibility.m */; };
+		AA00000000000000000000B0 /* ATNSFileVersionCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000028 /* ATNSFileVersionCompatibility.m */; };
+		AA00000000000000000000B1 /* ATNSFormatterCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002A /* ATNSFormatterCompatibility.m */; };
+		AA00000000000000000000B2 /* ATNSFoundationConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002C /* ATNSFoundationConstants.m */; };
+		AA00000000000000000000B3 /* ATNSGeometryCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000002E /* ATNSGeometryCompatibility.m */; };
+		AA00000000000000000000B4 /* ATNSOperationCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000030 /* ATNSOperationCompatibility.m */; };
+		AA00000000000000000000B5 /* ATNSProcessInfoCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000032 /* ATNSProcessInfoCompatibility.m */; };
+		AA00000000000000000000B6 /* ATNSQualityOfService.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000034 /* ATNSQualityOfService.m */; };
+		AA00000000000000000000B7 /* ATNSStreamCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000036 /* ATNSStreamCompatibility.m */; };
+		AA00000000000000000000B8 /* ATNSStringCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000038 /* ATNSStringCompatibility.m */; };
+		AA00000000000000000000B9 /* ATNSURLCacheCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000003A /* ATNSURLCacheCompatibility.m */; };
+		AA00000000000000000000BA /* ATNSURLCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000003C /* ATNSURLCompatibility.m */; };
+		AA00000000000000000000BB /* ATNSURLQueryItemCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000003E /* ATNSURLQueryItemCompatibility.m */; };
+		AA00000000000000000000BC /* ATNSURLSessionCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000040 /* ATNSURLSessionCompatibility.m */; };
+		AA00000000000000000000BD /* ATNSUserActivityAndExtension.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000042 /* ATNSUserActivityAndExtension.m */; };
+		AA00000000000000000000BE /* ATRuntimeSupport.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000003 /* ATRuntimeSupport.c */; };
+		AA00000000000000000000BF /* ATRuntimeObjCSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000002 /* ATRuntimeObjCSupport.m */; };
+		AA00000000000000000000C1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA00000000000000000000C3 /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000098 /* CoreFoundation.framework */; };
+		AA00000000000000000000C4 /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009A /* CoreServices.framework */; };
+		AA00000000000000000000CB /* ATNSAppKitCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000044 /* ATNSAppKitCompatibility.m */; };
+		AA00000000000000000000CC /* ATNSAppKitControlCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000046 /* ATNSAppKitControlCompatibility.m */; };
+		AA00000000000000000000CD /* ATNSAppKitMoreCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000048 /* ATNSAppKitMoreCompatibility.m */; };
+		AA00000000000000000000CE /* ATNSContainerViewControllers.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000004A /* ATNSContainerViewControllers.m */; };
+		AA00000000000000000000CF /* ATNSGestureRecognizer.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000004C /* ATNSGestureRecognizer.m */; };
+		AA00000000000000000000D0 /* ATNSStatusBarAndPathAndAccessibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000004E /* ATNSStatusBarAndPathAndAccessibility.m */; };
+		AA00000000000000000000D1 /* ATNSStoryboard.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000050 /* ATNSStoryboard.m */; };
+		AA00000000000000000000D2 /* ATNSViewControllerCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000052 /* ATNSViewControllerCompatibility.m */; };
+		AA00000000000000000000D3 /* ATNSVisualEffectView.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000054 /* ATNSVisualEffectView.m */; };
+		AA00000000000000000000D4 /* ATRuntimeSupport.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000003 /* ATRuntimeSupport.c */; };
+		AA00000000000000000000D5 /* ATRuntimeObjCSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000002 /* ATRuntimeObjCSupport.m */; };
+		AA00000000000000000000D7 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA00000000000000000000D8 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000D9 /* AppKit.framework */; };
+		AA00000000000000000000DA /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000DB /* QuartzCore.framework */; };
+		AA00000000000000000000E2 /* ATCoreDataCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000056 /* ATCoreDataCompatibility.m */; };
+		AA00000000000000000000E4 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA00000000000000000000E5 /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000E6 /* CoreData.framework */; };
+		AA00000000000000000000ED /* ATAVFoundationCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000058 /* ATAVFoundationCompatibility.m */; };
+		AA00000000000000000000EF /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA00000000000000000000F0 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000F1 /* AVFoundation.framework */; };
+		AA00000000000000000000F8 /* ATCoreLocationCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000005A /* ATCoreLocationCompatibility.m */; };
+		AA00000000000000000000FA /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA00000000000000000000FB /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000FC /* CoreLocation.framework */; };
+		AA0000000000000000000103 /* ATCoreWLANCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000005C /* ATCoreWLANCompatibility.m */; };
+		AA0000000000000000000105 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA0000000000000000000106 /* CoreWLAN.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000107 /* CoreWLAN.framework */; };
+		AA000000000000000000010E /* ATSpriteKitCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000005E /* ATSpriteKitCompatibility.m */; };
+		AA0000000000000000000110 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA0000000000000000000111 /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000112 /* SpriteKit.framework */; };
+		AA0000000000000000000113 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009E /* CoreGraphics.framework */; };
+		AA000000000000000000011A /* ATSceneKitCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000060 /* ATSceneKitCompatibility.m */; };
+		AA000000000000000000011C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA000000000000000000011D /* SceneKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000011E /* SceneKit.framework */; };
+		AA000000000000000000011F /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000DB /* QuartzCore.framework */; };
+		AA0000000000000000000126 /* ATLocalAuthCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000062 /* ATLocalAuthCompatibility.m */; };
+		AA0000000000000000000128 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA000000000000000000012F /* ATNotificationCenterCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000064 /* ATNotificationCenterCompatibility.m */; };
+		AA0000000000000000000131 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA0000000000000000000132 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000D9 /* AppKit.framework */; };
+		AA0000000000000000000139 /* ATLibCppTimeGetStorage.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000065 /* ATLibCppTimeGetStorage.c */; };
+		AA000000000000000000013A /* ATSwiftCompilerRT.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000066 /* ATSwiftCompilerRT.c */; };
+		AA000000000000000000013B /* ATSwiftSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000069 /* ATSwiftSupport.m */; };
+		AA000000000000000000013C /* ATRuntimeSupport.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000003 /* ATRuntimeSupport.c */; };
+		AA000000000000000000013E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA0000000000000000000145 /* ATOSXFillinsUmbrella.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000006A /* ATOSXFillinsUmbrella.m */; };
+		AA0000000000000000000147 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA000000000000000000014E /* main.c in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000006C /* main.c */; };
+		AA000000000000000000014F /* osxfillins_macho.c in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000006D /* osxfillins_macho.c */; };
+		AA0000000000000000000157 /* ATCoreLocationCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000006F /* ATCoreLocationCompatibilityTests.m */; };
+		AA0000000000000000000158 /* ATExpandedCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000070 /* ATExpandedCompatibilityTests.m */; };
+		AA0000000000000000000159 /* ATFrameworkCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000071 /* ATFrameworkCompatibilityTests.m */; };
+		AA000000000000000000015A /* ATNSAppKitCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000072 /* ATNSAppKitCompatibilityTests.m */; };
+		AA000000000000000000015B /* ATNSAppKitControlCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000073 /* ATNSAppKitControlCompatibilityTests.m */; };
+		AA000000000000000000015C /* ATNSDateFormatterCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000074 /* ATNSDateFormatterCompatibilityTests.m */; };
+		AA000000000000000000015D /* ATNSFileManagerCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000075 /* ATNSFileManagerCompatibilityTests.m */; };
+		AA000000000000000000015E /* ATNSFormatterCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000076 /* ATNSFormatterCompatibilityTests.m */; };
+		AA000000000000000000015F /* ATNSFoundationConstantsTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000077 /* ATNSFoundationConstantsTests.m */; };
+		AA0000000000000000000160 /* ATNSGeometryCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000078 /* ATNSGeometryCompatibilityTests.m */; };
+		AA0000000000000000000161 /* ATNSOperationCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000079 /* ATNSOperationCompatibilityTests.m */; };
+		AA0000000000000000000162 /* ATNSProcessInfoCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000007A /* ATNSProcessInfoCompatibilityTests.m */; };
+		AA0000000000000000000163 /* ATNSQualityOfServiceTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000007B /* ATNSQualityOfServiceTests.m */; };
+		AA0000000000000000000164 /* ATNSStreamCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000007C /* ATNSStreamCompatibilityTests.m */; };
+		AA0000000000000000000165 /* ATNSStringCompatibilityTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000007D /* ATNSStringCompatibilityTests.m */; };
+		AA0000000000000000000167 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000168 /* XCTest.framework */; };
+		AA0000000000000000000169 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA000000000000000000016A /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000D9 /* AppKit.framework */; };
+		AA000000000000000000016B /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000016C /* Carbon.framework */; };
+		AA000000000000000000016D /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000E6 /* CoreData.framework */; };
+		AA000000000000000000016E /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000F1 /* AVFoundation.framework */; };
+		AA000000000000000000016F /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000FC /* CoreLocation.framework */; };
+		AA0000000000000000000170 /* CoreWLAN.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000107 /* CoreWLAN.framework */; };
+		AA0000000000000000000171 /* SpriteKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000112 /* SpriteKit.framework */; };
+		AA0000000000000000000172 /* SceneKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000011E /* SceneKit.framework */; };
+		AA0000000000000000000173 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009E /* CoreGraphics.framework */; };
+		AA0000000000000000000174 /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A0 /* CoreText.framework */; };
+		AA0000000000000000000175 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A4 /* Security.framework */; };
+		AA0000000000000000000176 /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009A /* CoreServices.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		400000000000000000000001 /* PBXContainerItemProxy */ = {
+		AA000000000000000000017C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 500000000000000000000001 /* Project object */;
+			containerPortal = AA000000000000000000017B /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = B00000000000000000000001;
+			remoteGlobalIDString = AA0000000000000000000143;
 			remoteInfo = OSXFillins;
 		};
 /* End PBXContainerItemProxy section */
 
-/* Begin PBXCopyFilesBuildPhase section */
-		600000000000000000000001 /* CopyFiles */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 1;
-			files = (
-			);
-			name = CopyFiles;
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
-
 /* Begin PBXFileReference section */
-		200000000000000000000001 /* ATNSProcessInfoCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSProcessInfoCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000002 /* ATNSProcessInfoCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSProcessInfoCompatibilityTests.m; sourceTree = "<group>"; };
-		200000000000000000000003 /* ATNSProcessInfoCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSProcessInfoCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000004 /* OSXFillinsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OSXFillinsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		200000000000000000000005 /* libOSXFillins.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillins.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
-		200000000000000000000007 /* ATNSFileManagerCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSFileManagerCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000008 /* ATNSFileManagerCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSFileManagerCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000009 /* ATNSFileManagerCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSFileManagerCompatibilityTests.m; sourceTree = "<group>"; };
-		200000000000000000000010 /* ATNSStringCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSStringCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000011 /* ATNSStringCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSStringCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000012 /* ATNSGeometryCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSGeometryCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000013 /* ATNSGeometryCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSGeometryCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000014 /* ATNSStringCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSStringCompatibilityTests.m; sourceTree = "<group>"; };
-		200000000000000000000015 /* ATNSGeometryCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSGeometryCompatibilityTests.m; sourceTree = "<group>"; };
-		200000000000000000000016 /* ATNSFoundationConstants.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSFoundationConstants.h; sourceTree = "<group>"; };
-		200000000000000000000017 /* ATNSFoundationConstants.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSFoundationConstants.m; sourceTree = "<group>"; };
-		200000000000000000000018 /* ATNSFoundationConstantsTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSFoundationConstantsTests.m; sourceTree = "<group>"; };
-		200000000000000000000019 /* ATNSDateFormatterCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSDateFormatterCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000020 /* ATNSDateFormatterCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSDateFormatterCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000021 /* ATNSDateFormatterCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSDateFormatterCompatibilityTests.m; sourceTree = "<group>"; };
-		200000000000000000000022 /* ATNSOperationCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSOperationCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000023 /* ATNSOperationCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSOperationCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000024 /* ATNSOperationCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSOperationCompatibilityTests.m; sourceTree = "<group>"; };
-		200000000000000000000029 /* ATNSStringCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSStringCompatibilityTests.m; sourceTree = "<group>"; };
-		200000000000000000000030 /* ATNSURLCacheCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSURLCacheCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000031 /* ATNSURLCacheCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSURLCacheCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000032 /* ATNSQualityOfService.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSQualityOfService.m; sourceTree = "<group>"; };
-		200000000000000000000033 /* ATNSQualityOfServiceTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSQualityOfServiceTests.m; sourceTree = "<group>"; };
-		200000000000000000000034 /* ATNSFormatterCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSFormatterCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000035 /* ATNSFormatterCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSFormatterCompatibilityTests.m; sourceTree = "<group>"; };
-		200000000000000000000036 /* ATNSURLSessionCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSURLSessionCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000037 /* ATNSURLSessionCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSURLSessionCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000038 /* ATNSAppKitCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSAppKitCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000039 /* ATNSAppKitCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSAppKitCompatibilityTests.m; sourceTree = "<group>"; };
-		200000000000000000000040 /* ATNSViewControllerCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSViewControllerCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000041 /* ATNSViewControllerCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSViewControllerCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000042 /* ATNSAppKitMoreCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSAppKitMoreCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000043 /* ATNSAppKitMoreCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSAppKitMoreCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000044 /* ATNSURLCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSURLCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000045 /* ATNSURLCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSURLCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000046 /* ATNSFileVersionCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSFileVersionCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000047 /* ATNSFileVersionCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSFileVersionCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000048 /* ATNSQualityOfService.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSQualityOfService.h; sourceTree = "<group>"; };
-		200000000000000000000049 /* ATNSFormatterCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSFormatterCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000050 /* ATNSAppKitCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSAppKitCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000055 /* ATCoreWLANCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATCoreWLANCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000056 /* ATCoreWLANCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATCoreWLANCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000057 /* ATAVFoundationCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATAVFoundationCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000058 /* ATAVFoundationCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATAVFoundationCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000059 /* ATSceneKitCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATSceneKitCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000060 /* ATSceneKitCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATSceneKitCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000061 /* ATSpriteKitCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATSpriteKitCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000062 /* ATSpriteKitCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATSpriteKitCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000064 /* ATFrameworkCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATFrameworkCompatibilityTests.m; sourceTree = "<group>"; };
-		200000000000000000000065 /* ATCoreLocationCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATCoreLocationCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000066 /* ATCoreLocationCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATCoreLocationCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000067 /* ATCoreLocationCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATCoreLocationCompatibilityTests.m; sourceTree = "<group>"; };
-		200000000000000000000068 /* ATNSAppKitControlCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSAppKitControlCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000069 /* ATNSAppKitControlCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSAppKitControlCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000070 /* ATNSAppKitControlCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSAppKitControlCompatibilityTests.m; sourceTree = "<group>"; };
-		200000000000000000000025 /* ATNSStreamCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ATNSStreamCompatibility.h; sourceTree = "<group>"; };
-		200000000000000000000026 /* ATNSStreamCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSStreamCompatibility.m; sourceTree = "<group>"; };
-		200000000000000000000027 /* ATNSStreamCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ATNSStreamCompatibilityTests.m; sourceTree = "<group>"; };
-		300000000000000000000001 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
-		300000000000000000000002 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
-		300000000000000000000003 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
-		300000000000000000000004 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
-		300000000000000000000005 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
-		300000000000000000000006 /* SceneKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SceneKit.framework; path = System/Library/Frameworks/SceneKit.framework; sourceTree = SDKROOT; };
-		300000000000000000000007 /* SpriteKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SpriteKit.framework; path = System/Library/Frameworks/SpriteKit.framework; sourceTree = SDKROOT; };
-		300000000000000000000008 /* CoreWLAN.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreWLAN.framework; path = System/Library/Frameworks/CoreWLAN.framework; sourceTree = SDKROOT; };
-		300000000000000000000009 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
+		AA000000000000000000006A /* ATOSXFillinsUmbrella.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillins/ATOSXFillinsUmbrella.m; sourceTree = "<group>"; };
+		AA000000000000000000006B /* OSXFillins.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillins/OSXFillins.h; sourceTree = "<group>"; };
+		AA0000000000000000000057 /* ATAVFoundationCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAVFoundation/ATAVFoundationCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000058 /* ATAVFoundationCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsAVFoundation/ATAVFoundationCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000043 /* ATNSAppKitCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAppKit/ATNSAppKitCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000044 /* ATNSAppKitCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsAppKit/ATNSAppKitCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000045 /* ATNSAppKitControlCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAppKit/ATNSAppKitControlCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000046 /* ATNSAppKitControlCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsAppKit/ATNSAppKitControlCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000047 /* ATNSAppKitMoreCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAppKit/ATNSAppKitMoreCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000048 /* ATNSAppKitMoreCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsAppKit/ATNSAppKitMoreCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000049 /* ATNSContainerViewControllers.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAppKit/ATNSContainerViewControllers.h; sourceTree = "<group>"; };
+		AA000000000000000000004A /* ATNSContainerViewControllers.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsAppKit/ATNSContainerViewControllers.m; sourceTree = "<group>"; };
+		AA000000000000000000004B /* ATNSGestureRecognizer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAppKit/ATNSGestureRecognizer.h; sourceTree = "<group>"; };
+		AA000000000000000000004C /* ATNSGestureRecognizer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsAppKit/ATNSGestureRecognizer.m; sourceTree = "<group>"; };
+		AA000000000000000000004D /* ATNSStatusBarAndPathAndAccessibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAppKit/ATNSStatusBarAndPathAndAccessibility.h; sourceTree = "<group>"; };
+		AA000000000000000000004E /* ATNSStatusBarAndPathAndAccessibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsAppKit/ATNSStatusBarAndPathAndAccessibility.m; sourceTree = "<group>"; };
+		AA000000000000000000004F /* ATNSStoryboard.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAppKit/ATNSStoryboard.h; sourceTree = "<group>"; };
+		AA0000000000000000000050 /* ATNSStoryboard.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsAppKit/ATNSStoryboard.m; sourceTree = "<group>"; };
+		AA0000000000000000000051 /* ATNSViewControllerCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAppKit/ATNSViewControllerCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000052 /* ATNSViewControllerCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsAppKit/ATNSViewControllerCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000053 /* ATNSVisualEffectView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAppKit/ATNSVisualEffectView.h; sourceTree = "<group>"; };
+		AA0000000000000000000054 /* ATNSVisualEffectView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsAppKit/ATNSVisualEffectView.m; sourceTree = "<group>"; };
+		AA0000000000000000000001 /* ATCompatibilityMacros.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsCommon/ATCompatibilityMacros.h; sourceTree = "<group>"; };
+		AA0000000000000000000002 /* ATRuntimeObjCSupport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsCommon/ATRuntimeObjCSupport.m; sourceTree = "<group>"; };
+		AA0000000000000000000003 /* ATRuntimeSupport.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsCommon/ATRuntimeSupport.c; sourceTree = "<group>"; };
+		AA0000000000000000000004 /* ATRuntimeSupport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsCommon/ATRuntimeSupport.h; sourceTree = "<group>"; };
+		AA0000000000000000000055 /* ATCoreDataCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsCoreData/ATCoreDataCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000056 /* ATCoreDataCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsCoreData/ATCoreDataCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000015 /* ATCoreFoundationCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsCoreFoundation/ATCoreFoundationCompatibility.c; sourceTree = "<group>"; };
+		AA0000000000000000000016 /* ATCoreFoundationCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsCoreFoundation/ATCoreFoundationCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000017 /* ATCoreTextAndGraphicsCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsCoreFoundation/ATCoreTextAndGraphicsCompatibility.c; sourceTree = "<group>"; };
+		AA0000000000000000000018 /* ATCoreTextAndGraphicsCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsCoreFoundation/ATCoreTextAndGraphicsCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000019 /* ATLaunchServicesCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsCoreFoundation/ATLaunchServicesCompatibility.c; sourceTree = "<group>"; };
+		AA000000000000000000001A /* ATLaunchServicesCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsCoreFoundation/ATLaunchServicesCompatibility.h; sourceTree = "<group>"; };
+		AA000000000000000000001B /* ATSecurityCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsCoreFoundation/ATSecurityCompatibility.c; sourceTree = "<group>"; };
+		AA000000000000000000001C /* ATSecurityCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsCoreFoundation/ATSecurityCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000059 /* ATCoreLocationCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsCoreLocation/ATCoreLocationCompatibility.h; sourceTree = "<group>"; };
+		AA000000000000000000005A /* ATCoreLocationCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsCoreLocation/ATCoreLocationCompatibility.m; sourceTree = "<group>"; };
+		AA000000000000000000005B /* ATCoreWLANCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsCoreWLAN/ATCoreWLANCompatibility.h; sourceTree = "<group>"; };
+		AA000000000000000000005C /* ATCoreWLANCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsCoreWLAN/ATCoreWLANCompatibility.m; sourceTree = "<group>"; };
+		AA000000000000000000001D /* ATNSBackgroundActivityScheduler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSBackgroundActivityScheduler.h; sourceTree = "<group>"; };
+		AA000000000000000000001E /* ATNSBackgroundActivityScheduler.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSBackgroundActivityScheduler.m; sourceTree = "<group>"; };
+		AA000000000000000000001F /* ATNSDateFormatterCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSDateFormatterCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000020 /* ATNSDateFormatterCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSDateFormatterCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000021 /* ATNSDateFormattersCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSDateFormattersCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000022 /* ATNSDateFormattersCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSDateFormattersCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000023 /* ATNSFileCoordinatorCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSFileCoordinatorCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000024 /* ATNSFileCoordinatorCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSFileCoordinatorCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000025 /* ATNSFileManagerCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSFileManagerCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000026 /* ATNSFileManagerCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSFileManagerCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000027 /* ATNSFileVersionCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSFileVersionCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000028 /* ATNSFileVersionCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSFileVersionCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000029 /* ATNSFormatterCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSFormatterCompatibility.h; sourceTree = "<group>"; };
+		AA000000000000000000002A /* ATNSFormatterCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSFormatterCompatibility.m; sourceTree = "<group>"; };
+		AA000000000000000000002B /* ATNSFoundationConstants.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSFoundationConstants.h; sourceTree = "<group>"; };
+		AA000000000000000000002C /* ATNSFoundationConstants.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSFoundationConstants.m; sourceTree = "<group>"; };
+		AA000000000000000000002D /* ATNSGeometryCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSGeometryCompatibility.h; sourceTree = "<group>"; };
+		AA000000000000000000002E /* ATNSGeometryCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSGeometryCompatibility.m; sourceTree = "<group>"; };
+		AA000000000000000000002F /* ATNSOperationCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSOperationCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000030 /* ATNSOperationCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSOperationCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000031 /* ATNSProcessInfoCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSProcessInfoCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000032 /* ATNSProcessInfoCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSProcessInfoCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000033 /* ATNSQualityOfService.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSQualityOfService.h; sourceTree = "<group>"; };
+		AA0000000000000000000034 /* ATNSQualityOfService.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSQualityOfService.m; sourceTree = "<group>"; };
+		AA0000000000000000000035 /* ATNSStreamCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSStreamCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000036 /* ATNSStreamCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSStreamCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000037 /* ATNSStringCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSStringCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000038 /* ATNSStringCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSStringCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000039 /* ATNSURLCacheCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSURLCacheCompatibility.h; sourceTree = "<group>"; };
+		AA000000000000000000003A /* ATNSURLCacheCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSURLCacheCompatibility.m; sourceTree = "<group>"; };
+		AA000000000000000000003B /* ATNSURLCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSURLCompatibility.h; sourceTree = "<group>"; };
+		AA000000000000000000003C /* ATNSURLCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSURLCompatibility.m; sourceTree = "<group>"; };
+		AA000000000000000000003D /* ATNSURLQueryItemCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSURLQueryItemCompatibility.h; sourceTree = "<group>"; };
+		AA000000000000000000003E /* ATNSURLQueryItemCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSURLQueryItemCompatibility.m; sourceTree = "<group>"; };
+		AA000000000000000000003F /* ATNSURLSessionCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSURLSessionCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000040 /* ATNSURLSessionCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSURLSessionCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000041 /* ATNSUserActivityAndExtension.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsFoundation/ATNSUserActivityAndExtension.h; sourceTree = "<group>"; };
+		AA0000000000000000000042 /* ATNSUserActivityAndExtension.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsFoundation/ATNSUserActivityAndExtension.m; sourceTree = "<group>"; };
+		AA0000000000000000000061 /* ATLocalAuthCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsLocalAuth/ATLocalAuthCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000062 /* ATLocalAuthCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsLocalAuth/ATLocalAuthCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000063 /* ATNotificationCenterCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsNotificationCenter/ATNotificationCenterCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000064 /* ATNotificationCenterCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsNotificationCenter/ATNotificationCenterCompatibility.m; sourceTree = "<group>"; };
+		AA000000000000000000005F /* ATSceneKitCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsSceneKit/ATSceneKitCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000060 /* ATSceneKitCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsSceneKit/ATSceneKitCompatibility.m; sourceTree = "<group>"; };
+		AA000000000000000000005D /* ATSpriteKitCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsSpriteKit/ATSpriteKitCompatibility.h; sourceTree = "<group>"; };
+		AA000000000000000000005E /* ATSpriteKitCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsSpriteKit/ATSpriteKitCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000065 /* ATLibCppTimeGetStorage.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsSwiftSupport/ATLibCppTimeGetStorage.c; sourceTree = "<group>"; };
+		AA0000000000000000000066 /* ATSwiftCompilerRT.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsSwiftSupport/ATSwiftCompilerRT.c; sourceTree = "<group>"; };
+		AA0000000000000000000067 /* ATSwiftCompilerRT.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsSwiftSupport/ATSwiftCompilerRT.h; sourceTree = "<group>"; };
+		AA0000000000000000000068 /* ATSwiftSupport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsSwiftSupport/ATSwiftSupport.h; sourceTree = "<group>"; };
+		AA0000000000000000000069 /* ATSwiftSupport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsSwiftSupport/ATSwiftSupport.m; sourceTree = "<group>"; };
+		AA0000000000000000000005 /* ATASLCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsSystem/ATASLCompatibility.c; sourceTree = "<group>"; };
+		AA0000000000000000000006 /* ATASLCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsSystem/ATASLCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000007 /* ATCommonCryptoAndXattrCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsSystem/ATCommonCryptoAndXattrCompatibility.c; sourceTree = "<group>"; };
+		AA0000000000000000000008 /* ATCommonCryptoAndXattrCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsSystem/ATCommonCryptoAndXattrCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000009 /* ATDispatchBlockCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsSystem/ATDispatchBlockCompatibility.c; sourceTree = "<group>"; };
+		AA000000000000000000000A /* ATDispatchBlockCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsSystem/ATDispatchBlockCompatibility.h; sourceTree = "<group>"; };
+		AA000000000000000000000B /* ATMachOSwapAndSimdCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsSystem/ATMachOSwapAndSimdCompatibility.c; sourceTree = "<group>"; };
+		AA000000000000000000000C /* ATMachOSwapAndSimdCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsSystem/ATMachOSwapAndSimdCompatibility.h; sourceTree = "<group>"; };
+		AA000000000000000000000D /* ATObjCRuntimeCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsSystem/ATObjCRuntimeCompatibility.c; sourceTree = "<group>"; };
+		AA000000000000000000000E /* ATObjCRuntimeCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsSystem/ATObjCRuntimeCompatibility.h; sourceTree = "<group>"; };
+		AA000000000000000000000F /* ATPosixAtCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsSystem/ATPosixAtCompatibility.c; sourceTree = "<group>"; };
+		AA0000000000000000000010 /* ATPosixAtCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsSystem/ATPosixAtCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000011 /* ATQoSCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsSystem/ATQoSCompatibility.c; sourceTree = "<group>"; };
+		AA0000000000000000000012 /* ATQoSCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsSystem/ATQoSCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000013 /* ATTraceActivityCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsSystem/ATTraceActivityCompatibility.c; sourceTree = "<group>"; };
+		AA0000000000000000000014 /* ATTraceActivityCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsSystem/ATTraceActivityCompatibility.h; sourceTree = "<group>"; };
+		AA000000000000000000006F /* ATCoreLocationCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATCoreLocationCompatibilityTests.m; sourceTree = "<group>"; };
+		AA0000000000000000000070 /* ATExpandedCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATExpandedCompatibilityTests.m; sourceTree = "<group>"; };
+		AA0000000000000000000071 /* ATFrameworkCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATFrameworkCompatibilityTests.m; sourceTree = "<group>"; };
+		AA0000000000000000000072 /* ATNSAppKitCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATNSAppKitCompatibilityTests.m; sourceTree = "<group>"; };
+		AA0000000000000000000073 /* ATNSAppKitControlCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATNSAppKitControlCompatibilityTests.m; sourceTree = "<group>"; };
+		AA0000000000000000000074 /* ATNSDateFormatterCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATNSDateFormatterCompatibilityTests.m; sourceTree = "<group>"; };
+		AA0000000000000000000075 /* ATNSFileManagerCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATNSFileManagerCompatibilityTests.m; sourceTree = "<group>"; };
+		AA0000000000000000000076 /* ATNSFormatterCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATNSFormatterCompatibilityTests.m; sourceTree = "<group>"; };
+		AA0000000000000000000077 /* ATNSFoundationConstantsTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATNSFoundationConstantsTests.m; sourceTree = "<group>"; };
+		AA0000000000000000000078 /* ATNSGeometryCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATNSGeometryCompatibilityTests.m; sourceTree = "<group>"; };
+		AA0000000000000000000079 /* ATNSOperationCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATNSOperationCompatibilityTests.m; sourceTree = "<group>"; };
+		AA000000000000000000007A /* ATNSProcessInfoCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATNSProcessInfoCompatibilityTests.m; sourceTree = "<group>"; };
+		AA000000000000000000007B /* ATNSQualityOfServiceTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATNSQualityOfServiceTests.m; sourceTree = "<group>"; };
+		AA000000000000000000007C /* ATNSStreamCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATNSStreamCompatibilityTests.m; sourceTree = "<group>"; };
+		AA000000000000000000007D /* ATNSStringCompatibilityTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests/OSXFillinsTests/ATNSStringCompatibilityTests.m; sourceTree = "<group>"; };
+		AA000000000000000000006C /* main.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Tools/osxfillins-run/main.c; sourceTree = "<group>"; };
+		AA000000000000000000006D /* osxfillins_macho.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Tools/osxfillins-run/osxfillins_macho.c; sourceTree = "<group>"; };
+		AA000000000000000000006E /* osxfillins_macho.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Tools/osxfillins-run/osxfillins_macho.h; sourceTree = "<group>"; };
+		AA000000000000000000007F /* libOSXFillinsSystem.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsSystem.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000091 /* libOSXFillinsCoreFoundation.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsCoreFoundation.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000000AA /* libOSXFillinsFoundation.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsFoundation.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000000CA /* libOSXFillinsAppKit.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsAppKit.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000000E1 /* libOSXFillinsCoreData.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsCoreData.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000000EC /* libOSXFillinsAVFoundation.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsAVFoundation.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000000F7 /* libOSXFillinsCoreLocation.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsCoreLocation.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000102 /* libOSXFillinsCoreWLAN.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsCoreWLAN.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA000000000000000000010D /* libOSXFillinsSpriteKit.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsSpriteKit.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000119 /* libOSXFillinsSceneKit.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsSceneKit.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000125 /* libOSXFillinsLocalAuth.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsLocalAuth.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA000000000000000000012E /* libOSXFillinsNotificationCenter.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsNotificationCenter.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000138 /* libOSXFillinsSwiftSupport.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsSwiftSupport.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000144 /* libOSXFillins.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillins.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA000000000000000000014D /* osxfillins-run */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.executable; includeInIndex = 0; path = osxfillins-run; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000156 /* OSXFillinsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OSXFillinsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA000000000000000000008B /* libobjc.A.dylib */ = {isa = PBXFileReference; lastKnownFileType = compiled.mach-o.dylib; name = libobjc.A.dylib; path = usr/lib/libobjc.A.dylib; sourceTree = SDKROOT; };
+		AA0000000000000000000098 /* CoreFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreFoundation.framework; path = System/Library/Frameworks/CoreFoundation.framework; sourceTree = SDKROOT; };
+		AA000000000000000000009A /* CoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreServices.framework; path = System/Library/Frameworks/CoreServices.framework; sourceTree = SDKROOT; };
+		AA000000000000000000009C /* ApplicationServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ApplicationServices.framework; path = System/Library/Frameworks/ApplicationServices.framework; sourceTree = SDKROOT; };
+		AA000000000000000000009E /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		AA00000000000000000000A0 /* CoreText.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreText.framework; path = System/Library/Frameworks/CoreText.framework; sourceTree = SDKROOT; };
+		AA00000000000000000000A2 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
+		AA00000000000000000000A4 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		AA00000000000000000000C2 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		AA00000000000000000000D9 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+		AA00000000000000000000DB /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		AA00000000000000000000E6 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
+		AA00000000000000000000F1 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		AA00000000000000000000FC /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
+		AA0000000000000000000107 /* CoreWLAN.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreWLAN.framework; path = System/Library/Frameworks/CoreWLAN.framework; sourceTree = SDKROOT; };
+		AA0000000000000000000112 /* SpriteKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SpriteKit.framework; path = System/Library/Frameworks/SpriteKit.framework; sourceTree = SDKROOT; };
+		AA000000000000000000011E /* SceneKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SceneKit.framework; path = System/Library/Frameworks/SceneKit.framework; sourceTree = SDKROOT; };
+		AA0000000000000000000168 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
+		AA000000000000000000016C /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		900000000000000000000001 /* Frameworks */ = {
+		AA000000000000000000008C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				100000000000000000000003 /* Foundation.framework in Frameworks */,
-				100000000000000000000004 /* Carbon.framework in Frameworks */,
-				100000000000000000000035 /* AppKit.framework in Frameworks */,
-				100000000000000000000040 /* AVFoundation.framework in Frameworks */,
-				100000000000000000000041 /* SceneKit.framework in Frameworks */,
-				100000000000000000000042 /* SpriteKit.framework in Frameworks */,
-				100000000000000000000043 /* CoreWLAN.framework in Frameworks */,
-				100000000000000000000047 /* CoreLocation.framework in Frameworks */,
+				AA000000000000000000008A /* libobjc.A.dylib in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		900000000000000000000002 /* Frameworks */ = {
+		AA00000000000000000000A5 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				100000000000000000000003 /* Foundation.framework in Frameworks */,
-				100000000000000000000004 /* Carbon.framework in Frameworks */,
-				100000000000000000000005 /* XCTest.framework in Frameworks */,
-				100000000000000000000006 /* libOSXFillins.dylib in Frameworks */,
-				100000000000000000000035 /* AppKit.framework in Frameworks */,
-				100000000000000000000040 /* AVFoundation.framework in Frameworks */,
-				100000000000000000000041 /* SceneKit.framework in Frameworks */,
-				100000000000000000000042 /* SpriteKit.framework in Frameworks */,
-				100000000000000000000043 /* CoreWLAN.framework in Frameworks */,
-				100000000000000000000047 /* CoreLocation.framework in Frameworks */,
+				AA0000000000000000000097 /* CoreFoundation.framework in Frameworks */,
+				AA0000000000000000000099 /* CoreServices.framework in Frameworks */,
+				AA000000000000000000009B /* ApplicationServices.framework in Frameworks */,
+				AA000000000000000000009D /* CoreGraphics.framework in Frameworks */,
+				AA000000000000000000009F /* CoreText.framework in Frameworks */,
+				AA00000000000000000000A1 /* ImageIO.framework in Frameworks */,
+				AA00000000000000000000A3 /* Security.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000C5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000000000000000000C1 /* Foundation.framework in Frameworks */,
+				AA00000000000000000000C3 /* CoreFoundation.framework in Frameworks */,
+				AA00000000000000000000C4 /* CoreServices.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000DC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000000000000000000D7 /* Foundation.framework in Frameworks */,
+				AA00000000000000000000D8 /* AppKit.framework in Frameworks */,
+				AA00000000000000000000DA /* QuartzCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000E7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000000000000000000E4 /* Foundation.framework in Frameworks */,
+				AA00000000000000000000E5 /* CoreData.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000F2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000000000000000000EF /* Foundation.framework in Frameworks */,
+				AA00000000000000000000F0 /* AVFoundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000FD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000000000000000000FA /* Foundation.framework in Frameworks */,
+				AA00000000000000000000FB /* CoreLocation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000108 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000105 /* Foundation.framework in Frameworks */,
+				AA0000000000000000000106 /* CoreWLAN.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000114 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000110 /* Foundation.framework in Frameworks */,
+				AA0000000000000000000111 /* SpriteKit.framework in Frameworks */,
+				AA0000000000000000000113 /* CoreGraphics.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000120 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000000000000000000011C /* Foundation.framework in Frameworks */,
+				AA000000000000000000011D /* SceneKit.framework in Frameworks */,
+				AA000000000000000000011F /* QuartzCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000129 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000128 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000133 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000131 /* Foundation.framework in Frameworks */,
+				AA0000000000000000000132 /* AppKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA000000000000000000013F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000000000000000000013E /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000148 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000147 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000151 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000177 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000167 /* XCTest.framework in Frameworks */,
+				AA0000000000000000000169 /* Foundation.framework in Frameworks */,
+				AA000000000000000000016A /* AppKit.framework in Frameworks */,
+				AA000000000000000000016B /* Carbon.framework in Frameworks */,
+				AA000000000000000000016D /* CoreData.framework in Frameworks */,
+				AA000000000000000000016E /* AVFoundation.framework in Frameworks */,
+				AA000000000000000000016F /* CoreLocation.framework in Frameworks */,
+				AA0000000000000000000170 /* CoreWLAN.framework in Frameworks */,
+				AA0000000000000000000171 /* SpriteKit.framework in Frameworks */,
+				AA0000000000000000000172 /* SceneKit.framework in Frameworks */,
+				AA0000000000000000000173 /* CoreGraphics.framework in Frameworks */,
+				AA0000000000000000000174 /* CoreText.framework in Frameworks */,
+				AA0000000000000000000175 /* Security.framework in Frameworks */,
+				AA0000000000000000000176 /* CoreServices.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A00000000000000000000001 = {
+		AA0000000000000000000181 /*  */ = {
 			isa = PBXGroup;
 			children = (
-				A00000000000000000000002 /* Sources */,
-				A00000000000000000000003 /* Tests */,
-				A00000000000000000000004 /* Products */,
-				A00000000000000000000005 /* Frameworks */,
+				AA0000000000000000000182 /* Sources */,
+				AA0000000000000000000183 /* Tools */,
+				AA0000000000000000000184 /* Tests */,
+				AA0000000000000000000185 /* Products */,
+				AA0000000000000000000186 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
-		A00000000000000000000002 /* Sources */ = {
+		AA0000000000000000000182 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				A00000000000000000000006 /* OSXFillins */,
+				AA0000000000000000000187 /* OSXFillins */,
+				AA0000000000000000000188 /* OSXFillinsAVFoundation */,
+				AA0000000000000000000189 /* OSXFillinsAppKit */,
+				AA000000000000000000018A /* OSXFillinsCommon */,
+				AA000000000000000000018B /* OSXFillinsCoreData */,
+				AA000000000000000000018C /* OSXFillinsCoreFoundation */,
+				AA000000000000000000018D /* OSXFillinsCoreLocation */,
+				AA000000000000000000018E /* OSXFillinsCoreWLAN */,
+				AA000000000000000000018F /* OSXFillinsFoundation */,
+				AA0000000000000000000190 /* OSXFillinsLocalAuth */,
+				AA0000000000000000000191 /* OSXFillinsNotificationCenter */,
+				AA0000000000000000000192 /* OSXFillinsSceneKit */,
+				AA0000000000000000000193 /* OSXFillinsSpriteKit */,
+				AA0000000000000000000194 /* OSXFillinsSwiftSupport */,
+				AA0000000000000000000195 /* OSXFillinsSystem */,
 			);
-			path = Sources;
+			name = Sources;
 			sourceTree = "<group>";
 		};
-		A00000000000000000000003 /* Tests */ = {
+		AA0000000000000000000187 /* OSXFillins */ = {
 			isa = PBXGroup;
 			children = (
-				200000000000000000000002 /* ATNSProcessInfoCompatibilityTests.m */,
-				200000000000000000000009 /* ATNSFileManagerCompatibilityTests.m */,
-				200000000000000000000014 /* ATNSStringCompatibilityTests.m */,
-				200000000000000000000015 /* ATNSGeometryCompatibilityTests.m */,
-				200000000000000000000018 /* ATNSFoundationConstantsTests.m */,
-				200000000000000000000021 /* ATNSDateFormatterCompatibilityTests.m */,
-				200000000000000000000024 /* ATNSOperationCompatibilityTests.m */,
-				200000000000000000000027 /* ATNSStreamCompatibilityTests.m */,
-				200000000000000000000033 /* ATNSQualityOfServiceTests.m */,
-				200000000000000000000035 /* ATNSFormatterCompatibilityTests.m */,
-				200000000000000000000039 /* ATNSAppKitCompatibilityTests.m */,
-				200000000000000000000064 /* ATFrameworkCompatibilityTests.m */,
-				200000000000000000000067 /* ATCoreLocationCompatibilityTests.m */,
-				200000000000000000000070 /* ATNSAppKitControlCompatibilityTests.m */,
+				AA000000000000000000006A /* ATOSXFillinsUmbrella.m */,
+				AA000000000000000000006B /* OSXFillins.h */,
 			);
-			path = Tests/OSXFillinsTests;
+			name = OSXFillins;
 			sourceTree = "<group>";
 		};
-		A00000000000000000000004 /* Products */ = {
+		AA0000000000000000000188 /* OSXFillinsAVFoundation */ = {
 			isa = PBXGroup;
 			children = (
-				200000000000000000000004 /* OSXFillinsTests.xctest */,
-				200000000000000000000005 /* libOSXFillins.dylib */,
+				AA0000000000000000000057 /* ATAVFoundationCompatibility.h */,
+				AA0000000000000000000058 /* ATAVFoundationCompatibility.m */,
+			);
+			name = OSXFillinsAVFoundation;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000189 /* OSXFillinsAppKit */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000043 /* ATNSAppKitCompatibility.h */,
+				AA0000000000000000000044 /* ATNSAppKitCompatibility.m */,
+				AA0000000000000000000045 /* ATNSAppKitControlCompatibility.h */,
+				AA0000000000000000000046 /* ATNSAppKitControlCompatibility.m */,
+				AA0000000000000000000047 /* ATNSAppKitMoreCompatibility.h */,
+				AA0000000000000000000048 /* ATNSAppKitMoreCompatibility.m */,
+				AA0000000000000000000049 /* ATNSContainerViewControllers.h */,
+				AA000000000000000000004A /* ATNSContainerViewControllers.m */,
+				AA000000000000000000004B /* ATNSGestureRecognizer.h */,
+				AA000000000000000000004C /* ATNSGestureRecognizer.m */,
+				AA000000000000000000004D /* ATNSStatusBarAndPathAndAccessibility.h */,
+				AA000000000000000000004E /* ATNSStatusBarAndPathAndAccessibility.m */,
+				AA000000000000000000004F /* ATNSStoryboard.h */,
+				AA0000000000000000000050 /* ATNSStoryboard.m */,
+				AA0000000000000000000051 /* ATNSViewControllerCompatibility.h */,
+				AA0000000000000000000052 /* ATNSViewControllerCompatibility.m */,
+				AA0000000000000000000053 /* ATNSVisualEffectView.h */,
+				AA0000000000000000000054 /* ATNSVisualEffectView.m */,
+			);
+			name = OSXFillinsAppKit;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000018A /* OSXFillinsCommon */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000001 /* ATCompatibilityMacros.h */,
+				AA0000000000000000000002 /* ATRuntimeObjCSupport.m */,
+				AA0000000000000000000003 /* ATRuntimeSupport.c */,
+				AA0000000000000000000004 /* ATRuntimeSupport.h */,
+			);
+			name = OSXFillinsCommon;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000018B /* OSXFillinsCoreData */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000055 /* ATCoreDataCompatibility.h */,
+				AA0000000000000000000056 /* ATCoreDataCompatibility.m */,
+			);
+			name = OSXFillinsCoreData;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000018C /* OSXFillinsCoreFoundation */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000015 /* ATCoreFoundationCompatibility.c */,
+				AA0000000000000000000016 /* ATCoreFoundationCompatibility.h */,
+				AA0000000000000000000017 /* ATCoreTextAndGraphicsCompatibility.c */,
+				AA0000000000000000000018 /* ATCoreTextAndGraphicsCompatibility.h */,
+				AA0000000000000000000019 /* ATLaunchServicesCompatibility.c */,
+				AA000000000000000000001A /* ATLaunchServicesCompatibility.h */,
+				AA000000000000000000001B /* ATSecurityCompatibility.c */,
+				AA000000000000000000001C /* ATSecurityCompatibility.h */,
+			);
+			name = OSXFillinsCoreFoundation;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000018D /* OSXFillinsCoreLocation */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000059 /* ATCoreLocationCompatibility.h */,
+				AA000000000000000000005A /* ATCoreLocationCompatibility.m */,
+			);
+			name = OSXFillinsCoreLocation;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000018E /* OSXFillinsCoreWLAN */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000005B /* ATCoreWLANCompatibility.h */,
+				AA000000000000000000005C /* ATCoreWLANCompatibility.m */,
+			);
+			name = OSXFillinsCoreWLAN;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000018F /* OSXFillinsFoundation */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000001D /* ATNSBackgroundActivityScheduler.h */,
+				AA000000000000000000001E /* ATNSBackgroundActivityScheduler.m */,
+				AA000000000000000000001F /* ATNSDateFormatterCompatibility.h */,
+				AA0000000000000000000020 /* ATNSDateFormatterCompatibility.m */,
+				AA0000000000000000000021 /* ATNSDateFormattersCompatibility.h */,
+				AA0000000000000000000022 /* ATNSDateFormattersCompatibility.m */,
+				AA0000000000000000000023 /* ATNSFileCoordinatorCompatibility.h */,
+				AA0000000000000000000024 /* ATNSFileCoordinatorCompatibility.m */,
+				AA0000000000000000000025 /* ATNSFileManagerCompatibility.h */,
+				AA0000000000000000000026 /* ATNSFileManagerCompatibility.m */,
+				AA0000000000000000000027 /* ATNSFileVersionCompatibility.h */,
+				AA0000000000000000000028 /* ATNSFileVersionCompatibility.m */,
+				AA0000000000000000000029 /* ATNSFormatterCompatibility.h */,
+				AA000000000000000000002A /* ATNSFormatterCompatibility.m */,
+				AA000000000000000000002B /* ATNSFoundationConstants.h */,
+				AA000000000000000000002C /* ATNSFoundationConstants.m */,
+				AA000000000000000000002D /* ATNSGeometryCompatibility.h */,
+				AA000000000000000000002E /* ATNSGeometryCompatibility.m */,
+				AA000000000000000000002F /* ATNSOperationCompatibility.h */,
+				AA0000000000000000000030 /* ATNSOperationCompatibility.m */,
+				AA0000000000000000000031 /* ATNSProcessInfoCompatibility.h */,
+				AA0000000000000000000032 /* ATNSProcessInfoCompatibility.m */,
+				AA0000000000000000000033 /* ATNSQualityOfService.h */,
+				AA0000000000000000000034 /* ATNSQualityOfService.m */,
+				AA0000000000000000000035 /* ATNSStreamCompatibility.h */,
+				AA0000000000000000000036 /* ATNSStreamCompatibility.m */,
+				AA0000000000000000000037 /* ATNSStringCompatibility.h */,
+				AA0000000000000000000038 /* ATNSStringCompatibility.m */,
+				AA0000000000000000000039 /* ATNSURLCacheCompatibility.h */,
+				AA000000000000000000003A /* ATNSURLCacheCompatibility.m */,
+				AA000000000000000000003B /* ATNSURLCompatibility.h */,
+				AA000000000000000000003C /* ATNSURLCompatibility.m */,
+				AA000000000000000000003D /* ATNSURLQueryItemCompatibility.h */,
+				AA000000000000000000003E /* ATNSURLQueryItemCompatibility.m */,
+				AA000000000000000000003F /* ATNSURLSessionCompatibility.h */,
+				AA0000000000000000000040 /* ATNSURLSessionCompatibility.m */,
+				AA0000000000000000000041 /* ATNSUserActivityAndExtension.h */,
+				AA0000000000000000000042 /* ATNSUserActivityAndExtension.m */,
+			);
+			name = OSXFillinsFoundation;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000190 /* OSXFillinsLocalAuth */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000061 /* ATLocalAuthCompatibility.h */,
+				AA0000000000000000000062 /* ATLocalAuthCompatibility.m */,
+			);
+			name = OSXFillinsLocalAuth;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000191 /* OSXFillinsNotificationCenter */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000063 /* ATNotificationCenterCompatibility.h */,
+				AA0000000000000000000064 /* ATNotificationCenterCompatibility.m */,
+			);
+			name = OSXFillinsNotificationCenter;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000192 /* OSXFillinsSceneKit */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000005F /* ATSceneKitCompatibility.h */,
+				AA0000000000000000000060 /* ATSceneKitCompatibility.m */,
+			);
+			name = OSXFillinsSceneKit;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000193 /* OSXFillinsSpriteKit */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000005D /* ATSpriteKitCompatibility.h */,
+				AA000000000000000000005E /* ATSpriteKitCompatibility.m */,
+			);
+			name = OSXFillinsSpriteKit;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000194 /* OSXFillinsSwiftSupport */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000065 /* ATLibCppTimeGetStorage.c */,
+				AA0000000000000000000066 /* ATSwiftCompilerRT.c */,
+				AA0000000000000000000067 /* ATSwiftCompilerRT.h */,
+				AA0000000000000000000068 /* ATSwiftSupport.h */,
+				AA0000000000000000000069 /* ATSwiftSupport.m */,
+			);
+			name = OSXFillinsSwiftSupport;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000195 /* OSXFillinsSystem */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000005 /* ATASLCompatibility.c */,
+				AA0000000000000000000006 /* ATASLCompatibility.h */,
+				AA0000000000000000000007 /* ATCommonCryptoAndXattrCompatibility.c */,
+				AA0000000000000000000008 /* ATCommonCryptoAndXattrCompatibility.h */,
+				AA0000000000000000000009 /* ATDispatchBlockCompatibility.c */,
+				AA000000000000000000000A /* ATDispatchBlockCompatibility.h */,
+				AA000000000000000000000B /* ATMachOSwapAndSimdCompatibility.c */,
+				AA000000000000000000000C /* ATMachOSwapAndSimdCompatibility.h */,
+				AA000000000000000000000D /* ATObjCRuntimeCompatibility.c */,
+				AA000000000000000000000E /* ATObjCRuntimeCompatibility.h */,
+				AA000000000000000000000F /* ATPosixAtCompatibility.c */,
+				AA0000000000000000000010 /* ATPosixAtCompatibility.h */,
+				AA0000000000000000000011 /* ATQoSCompatibility.c */,
+				AA0000000000000000000012 /* ATQoSCompatibility.h */,
+				AA0000000000000000000013 /* ATTraceActivityCompatibility.c */,
+				AA0000000000000000000014 /* ATTraceActivityCompatibility.h */,
+			);
+			name = OSXFillinsSystem;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000183 /* Tools */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000006C /* main.c */,
+				AA000000000000000000006D /* osxfillins_macho.c */,
+				AA000000000000000000006E /* osxfillins_macho.h */,
+			);
+			name = Tools;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000184 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000006F /* ATCoreLocationCompatibilityTests.m */,
+				AA0000000000000000000070 /* ATExpandedCompatibilityTests.m */,
+				AA0000000000000000000071 /* ATFrameworkCompatibilityTests.m */,
+				AA0000000000000000000072 /* ATNSAppKitCompatibilityTests.m */,
+				AA0000000000000000000073 /* ATNSAppKitControlCompatibilityTests.m */,
+				AA0000000000000000000074 /* ATNSDateFormatterCompatibilityTests.m */,
+				AA0000000000000000000075 /* ATNSFileManagerCompatibilityTests.m */,
+				AA0000000000000000000076 /* ATNSFormatterCompatibilityTests.m */,
+				AA0000000000000000000077 /* ATNSFoundationConstantsTests.m */,
+				AA0000000000000000000078 /* ATNSGeometryCompatibilityTests.m */,
+				AA0000000000000000000079 /* ATNSOperationCompatibilityTests.m */,
+				AA000000000000000000007A /* ATNSProcessInfoCompatibilityTests.m */,
+				AA000000000000000000007B /* ATNSQualityOfServiceTests.m */,
+				AA000000000000000000007C /* ATNSStreamCompatibilityTests.m */,
+				AA000000000000000000007D /* ATNSStringCompatibilityTests.m */,
+			);
+			name = Tests;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000185 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA000000000000000000007F /* libOSXFillinsSystem.dylib */,
+				AA0000000000000000000091 /* libOSXFillinsCoreFoundation.dylib */,
+				AA00000000000000000000AA /* libOSXFillinsFoundation.dylib */,
+				AA00000000000000000000CA /* libOSXFillinsAppKit.dylib */,
+				AA00000000000000000000E1 /* libOSXFillinsCoreData.dylib */,
+				AA00000000000000000000EC /* libOSXFillinsAVFoundation.dylib */,
+				AA00000000000000000000F7 /* libOSXFillinsCoreLocation.dylib */,
+				AA0000000000000000000102 /* libOSXFillinsCoreWLAN.dylib */,
+				AA000000000000000000010D /* libOSXFillinsSpriteKit.dylib */,
+				AA0000000000000000000119 /* libOSXFillinsSceneKit.dylib */,
+				AA0000000000000000000125 /* libOSXFillinsLocalAuth.dylib */,
+				AA000000000000000000012E /* libOSXFillinsNotificationCenter.dylib */,
+				AA0000000000000000000138 /* libOSXFillinsSwiftSupport.dylib */,
+				AA0000000000000000000144 /* libOSXFillins.dylib */,
+				AA000000000000000000014D /* osxfillins-run */,
+				AA0000000000000000000156 /* OSXFillinsTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		A00000000000000000000005 /* Frameworks */ = {
+		AA0000000000000000000186 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				300000000000000000000001 /* Foundation.framework */,
-				300000000000000000000002 /* Carbon.framework */,
-				300000000000000000000003 /* XCTest.framework */,
-				300000000000000000000004 /* AppKit.framework */,
-				300000000000000000000005 /* AVFoundation.framework */,
-				300000000000000000000006 /* SceneKit.framework */,
-				300000000000000000000007 /* SpriteKit.framework */,
-				300000000000000000000008 /* CoreWLAN.framework */,
-				300000000000000000000009 /* CoreLocation.framework */,
+				AA000000000000000000008B /* libobjc.A.dylib */,
+				AA0000000000000000000098 /* CoreFoundation.framework */,
+				AA000000000000000000009A /* CoreServices.framework */,
+				AA000000000000000000009C /* ApplicationServices.framework */,
+				AA000000000000000000009E /* CoreGraphics.framework */,
+				AA00000000000000000000A0 /* CoreText.framework */,
+				AA00000000000000000000A2 /* ImageIO.framework */,
+				AA00000000000000000000A4 /* Security.framework */,
+				AA00000000000000000000C2 /* Foundation.framework */,
+				AA00000000000000000000D9 /* AppKit.framework */,
+				AA00000000000000000000DB /* QuartzCore.framework */,
+				AA00000000000000000000E6 /* CoreData.framework */,
+				AA00000000000000000000F1 /* AVFoundation.framework */,
+				AA00000000000000000000FC /* CoreLocation.framework */,
+				AA0000000000000000000107 /* CoreWLAN.framework */,
+				AA0000000000000000000112 /* SpriteKit.framework */,
+				AA000000000000000000011E /* SceneKit.framework */,
+				AA0000000000000000000168 /* XCTest.framework */,
+				AA000000000000000000016C /* Carbon.framework */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		A00000000000000000000006 /* OSXFillins */ = {
-			isa = PBXGroup;
-			children = (
-				200000000000000000000003 /* ATNSProcessInfoCompatibility.h */,
-				200000000000000000000001 /* ATNSProcessInfoCompatibility.m */,
-				200000000000000000000007 /* ATNSFileManagerCompatibility.h */,
-				200000000000000000000008 /* ATNSFileManagerCompatibility.m */,
-				200000000000000000000010 /* ATNSStringCompatibility.h */,
-				200000000000000000000011 /* ATNSStringCompatibility.m */,
-				200000000000000000000012 /* ATNSGeometryCompatibility.h */,
-				200000000000000000000013 /* ATNSGeometryCompatibility.m */,
-				200000000000000000000016 /* ATNSFoundationConstants.h */,
-				200000000000000000000017 /* ATNSFoundationConstants.m */,
-				200000000000000000000019 /* ATNSDateFormatterCompatibility.h */,
-				200000000000000000000020 /* ATNSDateFormatterCompatibility.m */,
-				200000000000000000000022 /* ATNSOperationCompatibility.h */,
-				200000000000000000000023 /* ATNSOperationCompatibility.m */,
-				200000000000000000000025 /* ATNSStreamCompatibility.h */,
-				200000000000000000000026 /* ATNSStreamCompatibility.m */,
-				200000000000000000000031 /* ATNSURLCacheCompatibility.h */,
-				200000000000000000000030 /* ATNSURLCacheCompatibility.m */,
-				200000000000000000000048 /* ATNSQualityOfService.h */,
-				200000000000000000000032 /* ATNSQualityOfService.m */,
-				200000000000000000000049 /* ATNSFormatterCompatibility.h */,
-				200000000000000000000034 /* ATNSFormatterCompatibility.m */,
-				200000000000000000000037 /* ATNSURLSessionCompatibility.h */,
-				200000000000000000000036 /* ATNSURLSessionCompatibility.m */,
-				200000000000000000000050 /* ATNSAppKitCompatibility.h */,
-				200000000000000000000038 /* ATNSAppKitCompatibility.m */,
-				200000000000000000000041 /* ATNSViewControllerCompatibility.h */,
-				200000000000000000000040 /* ATNSViewControllerCompatibility.m */,
-				200000000000000000000043 /* ATNSAppKitMoreCompatibility.h */,
-				200000000000000000000042 /* ATNSAppKitMoreCompatibility.m */,
-				200000000000000000000045 /* ATNSURLCompatibility.h */,
-				200000000000000000000044 /* ATNSURLCompatibility.m */,
-				200000000000000000000047 /* ATNSFileVersionCompatibility.h */,
-				200000000000000000000046 /* ATNSFileVersionCompatibility.m */,
-				200000000000000000000055 /* ATCoreWLANCompatibility.h */,
-				200000000000000000000056 /* ATCoreWLANCompatibility.m */,
-				200000000000000000000057 /* ATAVFoundationCompatibility.h */,
-				200000000000000000000058 /* ATAVFoundationCompatibility.m */,
-				200000000000000000000059 /* ATSceneKitCompatibility.h */,
-				200000000000000000000060 /* ATSceneKitCompatibility.m */,
-				200000000000000000000061 /* ATSpriteKitCompatibility.h */,
-				200000000000000000000062 /* ATSpriteKitCompatibility.m */,
-				200000000000000000000065 /* ATCoreLocationCompatibility.h */,
-				200000000000000000000066 /* ATCoreLocationCompatibility.m */,
-				200000000000000000000068 /* ATNSAppKitControlCompatibility.h */,
-				200000000000000000000069 /* ATNSAppKitControlCompatibility.m */,
-			);
-			path = OSXFillins;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		B00000000000000000000001 /* OSXFillins */ = {
+		AA000000000000000000007E /* OSXFillinsSystem */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C00000000000000000000001 /* Build configuration list for PBXNativeTarget "OSXFillins" */;
+			buildConfigurationList = AA000000000000000000008F /* Build configuration list for PBXNativeTarget "OSXFillinsSystem" */;
 			buildPhases = (
-				D00000000000000000000001 /* Sources */,
-				900000000000000000000001 /* Frameworks */,
-				600000000000000000000001 /* CopyFiles */,
+				AA0000000000000000000089 /* Sources */,
+				AA000000000000000000008C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsSystem;
+			productName = OSXFillinsSystem;
+			productReference = AA000000000000000000007F /* libOSXFillinsSystem.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA0000000000000000000090 /* OSXFillinsCoreFoundation */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA00000000000000000000A8 /* Build configuration list for PBXNativeTarget "OSXFillinsCoreFoundation" */;
+			buildPhases = (
+				AA0000000000000000000096 /* Sources */,
+				AA00000000000000000000A5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsCoreFoundation;
+			productName = OSXFillinsCoreFoundation;
+			productReference = AA0000000000000000000091 /* libOSXFillinsCoreFoundation.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA00000000000000000000A9 /* OSXFillinsFoundation */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA00000000000000000000C8 /* Build configuration list for PBXNativeTarget "OSXFillinsFoundation" */;
+			buildPhases = (
+				AA00000000000000000000C0 /* Sources */,
+				AA00000000000000000000C5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsFoundation;
+			productName = OSXFillinsFoundation;
+			productReference = AA00000000000000000000AA /* libOSXFillinsFoundation.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA00000000000000000000C9 /* OSXFillinsAppKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA00000000000000000000DF /* Build configuration list for PBXNativeTarget "OSXFillinsAppKit" */;
+			buildPhases = (
+				AA00000000000000000000D6 /* Sources */,
+				AA00000000000000000000DC /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsAppKit;
+			productName = OSXFillinsAppKit;
+			productReference = AA00000000000000000000CA /* libOSXFillinsAppKit.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA00000000000000000000E0 /* OSXFillinsCoreData */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA00000000000000000000EA /* Build configuration list for PBXNativeTarget "OSXFillinsCoreData" */;
+			buildPhases = (
+				AA00000000000000000000E3 /* Sources */,
+				AA00000000000000000000E7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsCoreData;
+			productName = OSXFillinsCoreData;
+			productReference = AA00000000000000000000E1 /* libOSXFillinsCoreData.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA00000000000000000000EB /* OSXFillinsAVFoundation */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA00000000000000000000F5 /* Build configuration list for PBXNativeTarget "OSXFillinsAVFoundation" */;
+			buildPhases = (
+				AA00000000000000000000EE /* Sources */,
+				AA00000000000000000000F2 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsAVFoundation;
+			productName = OSXFillinsAVFoundation;
+			productReference = AA00000000000000000000EC /* libOSXFillinsAVFoundation.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA00000000000000000000F6 /* OSXFillinsCoreLocation */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000100 /* Build configuration list for PBXNativeTarget "OSXFillinsCoreLocation" */;
+			buildPhases = (
+				AA00000000000000000000F9 /* Sources */,
+				AA00000000000000000000FD /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsCoreLocation;
+			productName = OSXFillinsCoreLocation;
+			productReference = AA00000000000000000000F7 /* libOSXFillinsCoreLocation.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA0000000000000000000101 /* OSXFillinsCoreWLAN */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000010B /* Build configuration list for PBXNativeTarget "OSXFillinsCoreWLAN" */;
+			buildPhases = (
+				AA0000000000000000000104 /* Sources */,
+				AA0000000000000000000108 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsCoreWLAN;
+			productName = OSXFillinsCoreWLAN;
+			productReference = AA0000000000000000000102 /* libOSXFillinsCoreWLAN.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA000000000000000000010C /* OSXFillinsSpriteKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000117 /* Build configuration list for PBXNativeTarget "OSXFillinsSpriteKit" */;
+			buildPhases = (
+				AA000000000000000000010F /* Sources */,
+				AA0000000000000000000114 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsSpriteKit;
+			productName = OSXFillinsSpriteKit;
+			productReference = AA000000000000000000010D /* libOSXFillinsSpriteKit.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA0000000000000000000118 /* OSXFillinsSceneKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000123 /* Build configuration list for PBXNativeTarget "OSXFillinsSceneKit" */;
+			buildPhases = (
+				AA000000000000000000011B /* Sources */,
+				AA0000000000000000000120 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsSceneKit;
+			productName = OSXFillinsSceneKit;
+			productReference = AA0000000000000000000119 /* libOSXFillinsSceneKit.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA0000000000000000000124 /* OSXFillinsLocalAuth */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000012C /* Build configuration list for PBXNativeTarget "OSXFillinsLocalAuth" */;
+			buildPhases = (
+				AA0000000000000000000127 /* Sources */,
+				AA0000000000000000000129 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsLocalAuth;
+			productName = OSXFillinsLocalAuth;
+			productReference = AA0000000000000000000125 /* libOSXFillinsLocalAuth.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA000000000000000000012D /* OSXFillinsNotificationCenter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000136 /* Build configuration list for PBXNativeTarget "OSXFillinsNotificationCenter" */;
+			buildPhases = (
+				AA0000000000000000000130 /* Sources */,
+				AA0000000000000000000133 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsNotificationCenter;
+			productName = OSXFillinsNotificationCenter;
+			productReference = AA000000000000000000012E /* libOSXFillinsNotificationCenter.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA0000000000000000000137 /* OSXFillinsSwiftSupport */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000142 /* Build configuration list for PBXNativeTarget "OSXFillinsSwiftSupport" */;
+			buildPhases = (
+				AA000000000000000000013D /* Sources */,
+				AA000000000000000000013F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsSwiftSupport;
+			productName = OSXFillinsSwiftSupport;
+			productReference = AA0000000000000000000138 /* libOSXFillinsSwiftSupport.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA0000000000000000000143 /* OSXFillins */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000014B /* Build configuration list for PBXNativeTarget "OSXFillins" */;
+			buildPhases = (
+				AA0000000000000000000146 /* Sources */,
+				AA0000000000000000000148 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -324,222 +1017,855 @@
 			);
 			name = OSXFillins;
 			productName = OSXFillins;
-			productReference = 200000000000000000000005 /* libOSXFillins.dylib */;
+			productReference = AA0000000000000000000144 /* libOSXFillins.dylib */;
 			productType = "com.apple.product-type.library.dynamic";
 		};
-		B00000000000000000000002 /* OSXFillinsTests */ = {
+		AA000000000000000000014C /* osxfillins-run */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C00000000000000000000002 /* Build configuration list for PBXNativeTarget "OSXFillinsTests" */;
+			buildConfigurationList = AA0000000000000000000154 /* Build configuration list for PBXNativeTarget "osxfillins-run" */;
 			buildPhases = (
-				D00000000000000000000002 /* Sources */,
-				900000000000000000000002 /* Frameworks */,
+				AA0000000000000000000150 /* Sources */,
+				AA0000000000000000000151 /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				E00000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = osxfillins-run;
+			productName = osxfillins-run;
+			productReference = AA000000000000000000014D /* osxfillins-run */;
+			productType = "com.apple.product-type.tool";
+		};
+		AA0000000000000000000155 /* OSXFillinsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000017A /* Build configuration list for PBXNativeTarget "OSXFillinsTests" */;
+			buildPhases = (
+				AA0000000000000000000166 /* Sources */,
+				AA0000000000000000000177 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA000000000000000000017D /* PBXTargetDependency */,
 			);
 			name = OSXFillinsTests;
 			productName = OSXFillinsTests;
-			productReference = 200000000000000000000004 /* OSXFillinsTests.xctest */;
+			productReference = AA0000000000000000000156 /* OSXFillinsTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		500000000000000000000001 /* Project object */ = {
+		AA000000000000000000017B /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				LastUpgradeCheck = 0510;
 				ORGANIZATIONNAME = atomtables;
 			};
-			buildConfigurationList = C00000000000000000000003 /* Build configuration list for PBXProject "OSXFillins" */;
+			buildConfigurationList = AA0000000000000000000180 /* Build configuration list for PBXProject "OSXFillins" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 			);
-			mainGroup = A00000000000000000000001;
-			productRefGroup = A00000000000000000000004 /* Products */;
+			mainGroup = AA0000000000000000000181;
+			productRefGroup = AA0000000000000000000185 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				B00000000000000000000001 /* OSXFillins */,
-				B00000000000000000000002 /* OSXFillinsTests */,
+				AA000000000000000000007E /* OSXFillinsSystem */,
+				AA0000000000000000000090 /* OSXFillinsCoreFoundation */,
+				AA00000000000000000000A9 /* OSXFillinsFoundation */,
+				AA00000000000000000000C9 /* OSXFillinsAppKit */,
+				AA00000000000000000000E0 /* OSXFillinsCoreData */,
+				AA00000000000000000000EB /* OSXFillinsAVFoundation */,
+				AA00000000000000000000F6 /* OSXFillinsCoreLocation */,
+				AA0000000000000000000101 /* OSXFillinsCoreWLAN */,
+				AA000000000000000000010C /* OSXFillinsSpriteKit */,
+				AA0000000000000000000118 /* OSXFillinsSceneKit */,
+				AA0000000000000000000124 /* OSXFillinsLocalAuth */,
+				AA000000000000000000012D /* OSXFillinsNotificationCenter */,
+				AA0000000000000000000137 /* OSXFillinsSwiftSupport */,
+				AA0000000000000000000143 /* OSXFillins */,
+				AA000000000000000000014C /* osxfillins-run */,
+				AA0000000000000000000155 /* OSXFillinsTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
-		D00000000000000000000001 /* Sources */ = {
+		AA0000000000000000000089 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				100000000000000000000001 /* ATNSProcessInfoCompatibility.m in Sources */,
-				100000000000000000000007 /* ATNSFileManagerCompatibility.m in Sources */,
-				100000000000000000000009 /* ATNSStringCompatibility.m in Sources */,
-				100000000000000000000010 /* ATNSGeometryCompatibility.m in Sources */,
-				100000000000000000000013 /* ATNSFoundationConstants.m in Sources */,
-				100000000000000000000015 /* ATNSDateFormatterCompatibility.m in Sources */,
-				100000000000000000000017 /* ATNSOperationCompatibility.m in Sources */,
-				100000000000000000000019 /* ATNSStreamCompatibility.m in Sources */,
-				100000000000000000000022 /* ATNSURLCacheCompatibility.m in Sources */,
-				100000000000000000000023 /* ATNSQualityOfService.m in Sources */,
-				100000000000000000000024 /* ATNSFormatterCompatibility.m in Sources */,
-				100000000000000000000025 /* ATNSURLSessionCompatibility.m in Sources */,
-				100000000000000000000026 /* ATNSAppKitCompatibility.m in Sources */,
-				100000000000000000000027 /* ATNSViewControllerCompatibility.m in Sources */,
-				100000000000000000000028 /* ATNSAppKitMoreCompatibility.m in Sources */,
-				100000000000000000000029 /* ATNSURLCompatibility.m in Sources */,
-				100000000000000000000030 /* ATNSFileVersionCompatibility.m in Sources */,
-				100000000000000000000036 /* ATCoreWLANCompatibility.m in Sources */,
-				100000000000000000000037 /* ATAVFoundationCompatibility.m in Sources */,
-				100000000000000000000038 /* ATSceneKitCompatibility.m in Sources */,
-				100000000000000000000039 /* ATSpriteKitCompatibility.m in Sources */,
-				100000000000000000000045 /* ATCoreLocationCompatibility.m in Sources */,
-				100000000000000000000048 /* ATNSAppKitControlCompatibility.m in Sources */,
+				AA0000000000000000000080 /* ATASLCompatibility.c in Sources */,
+				AA0000000000000000000081 /* ATCommonCryptoAndXattrCompatibility.c in Sources */,
+				AA0000000000000000000082 /* ATDispatchBlockCompatibility.c in Sources */,
+				AA0000000000000000000083 /* ATMachOSwapAndSimdCompatibility.c in Sources */,
+				AA0000000000000000000084 /* ATObjCRuntimeCompatibility.c in Sources */,
+				AA0000000000000000000085 /* ATPosixAtCompatibility.c in Sources */,
+				AA0000000000000000000086 /* ATQoSCompatibility.c in Sources */,
+				AA0000000000000000000087 /* ATTraceActivityCompatibility.c in Sources */,
+				AA0000000000000000000088 /* ATRuntimeSupport.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D00000000000000000000002 /* Sources */ = {
+		AA0000000000000000000096 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				100000000000000000000002 /* ATNSProcessInfoCompatibilityTests.m in Sources */,
-				100000000000000000000008 /* ATNSFileManagerCompatibilityTests.m in Sources */,
-				100000000000000000000011 /* ATNSStringCompatibilityTests.m in Sources */,
-				100000000000000000000012 /* ATNSGeometryCompatibilityTests.m in Sources */,
-				100000000000000000000014 /* ATNSFoundationConstantsTests.m in Sources */,
-				100000000000000000000016 /* ATNSDateFormatterCompatibilityTests.m in Sources */,
-				100000000000000000000018 /* ATNSOperationCompatibilityTests.m in Sources */,
-				100000000000000000000020 /* ATNSStreamCompatibilityTests.m in Sources */,
-				100000000000000000000032 /* ATNSQualityOfServiceTests.m in Sources */,
-				100000000000000000000033 /* ATNSFormatterCompatibilityTests.m in Sources */,
-				100000000000000000000034 /* ATNSAppKitCompatibilityTests.m in Sources */,
-				100000000000000000000044 /* ATFrameworkCompatibilityTests.m in Sources */,
-				100000000000000000000046 /* ATCoreLocationCompatibilityTests.m in Sources */,
-				100000000000000000000049 /* ATNSAppKitControlCompatibilityTests.m in Sources */,
+				AA0000000000000000000092 /* ATCoreFoundationCompatibility.c in Sources */,
+				AA0000000000000000000093 /* ATCoreTextAndGraphicsCompatibility.c in Sources */,
+				AA0000000000000000000094 /* ATLaunchServicesCompatibility.c in Sources */,
+				AA0000000000000000000095 /* ATSecurityCompatibility.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000C0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000000000000000000AB /* ATNSBackgroundActivityScheduler.m in Sources */,
+				AA00000000000000000000AC /* ATNSDateFormatterCompatibility.m in Sources */,
+				AA00000000000000000000AD /* ATNSDateFormattersCompatibility.m in Sources */,
+				AA00000000000000000000AE /* ATNSFileCoordinatorCompatibility.m in Sources */,
+				AA00000000000000000000AF /* ATNSFileManagerCompatibility.m in Sources */,
+				AA00000000000000000000B0 /* ATNSFileVersionCompatibility.m in Sources */,
+				AA00000000000000000000B1 /* ATNSFormatterCompatibility.m in Sources */,
+				AA00000000000000000000B2 /* ATNSFoundationConstants.m in Sources */,
+				AA00000000000000000000B3 /* ATNSGeometryCompatibility.m in Sources */,
+				AA00000000000000000000B4 /* ATNSOperationCompatibility.m in Sources */,
+				AA00000000000000000000B5 /* ATNSProcessInfoCompatibility.m in Sources */,
+				AA00000000000000000000B6 /* ATNSQualityOfService.m in Sources */,
+				AA00000000000000000000B7 /* ATNSStreamCompatibility.m in Sources */,
+				AA00000000000000000000B8 /* ATNSStringCompatibility.m in Sources */,
+				AA00000000000000000000B9 /* ATNSURLCacheCompatibility.m in Sources */,
+				AA00000000000000000000BA /* ATNSURLCompatibility.m in Sources */,
+				AA00000000000000000000BB /* ATNSURLQueryItemCompatibility.m in Sources */,
+				AA00000000000000000000BC /* ATNSURLSessionCompatibility.m in Sources */,
+				AA00000000000000000000BD /* ATNSUserActivityAndExtension.m in Sources */,
+				AA00000000000000000000BE /* ATRuntimeSupport.c in Sources */,
+				AA00000000000000000000BF /* ATRuntimeObjCSupport.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000D6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000000000000000000CB /* ATNSAppKitCompatibility.m in Sources */,
+				AA00000000000000000000CC /* ATNSAppKitControlCompatibility.m in Sources */,
+				AA00000000000000000000CD /* ATNSAppKitMoreCompatibility.m in Sources */,
+				AA00000000000000000000CE /* ATNSContainerViewControllers.m in Sources */,
+				AA00000000000000000000CF /* ATNSGestureRecognizer.m in Sources */,
+				AA00000000000000000000D0 /* ATNSStatusBarAndPathAndAccessibility.m in Sources */,
+				AA00000000000000000000D1 /* ATNSStoryboard.m in Sources */,
+				AA00000000000000000000D2 /* ATNSViewControllerCompatibility.m in Sources */,
+				AA00000000000000000000D3 /* ATNSVisualEffectView.m in Sources */,
+				AA00000000000000000000D4 /* ATRuntimeSupport.c in Sources */,
+				AA00000000000000000000D5 /* ATRuntimeObjCSupport.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000E3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000000000000000000E2 /* ATCoreDataCompatibility.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000EE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000000000000000000ED /* ATAVFoundationCompatibility.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000F9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000000000000000000F8 /* ATCoreLocationCompatibility.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000104 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000103 /* ATCoreWLANCompatibility.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA000000000000000000010F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000000000000000000010E /* ATSpriteKitCompatibility.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA000000000000000000011B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000000000000000000011A /* ATSceneKitCompatibility.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000127 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000126 /* ATLocalAuthCompatibility.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000130 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000000000000000000012F /* ATNotificationCenterCompatibility.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA000000000000000000013D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000139 /* ATLibCppTimeGetStorage.c in Sources */,
+				AA000000000000000000013A /* ATSwiftCompilerRT.c in Sources */,
+				AA000000000000000000013B /* ATSwiftSupport.m in Sources */,
+				AA000000000000000000013C /* ATRuntimeSupport.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000146 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000145 /* ATOSXFillinsUmbrella.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000150 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000000000000000000014E /* main.c in Sources */,
+				AA000000000000000000014F /* osxfillins_macho.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000166 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000157 /* ATCoreLocationCompatibilityTests.m in Sources */,
+				AA0000000000000000000158 /* ATExpandedCompatibilityTests.m in Sources */,
+				AA0000000000000000000159 /* ATFrameworkCompatibilityTests.m in Sources */,
+				AA000000000000000000015A /* ATNSAppKitCompatibilityTests.m in Sources */,
+				AA000000000000000000015B /* ATNSAppKitControlCompatibilityTests.m in Sources */,
+				AA000000000000000000015C /* ATNSDateFormatterCompatibilityTests.m in Sources */,
+				AA000000000000000000015D /* ATNSFileManagerCompatibilityTests.m in Sources */,
+				AA000000000000000000015E /* ATNSFormatterCompatibilityTests.m in Sources */,
+				AA000000000000000000015F /* ATNSFoundationConstantsTests.m in Sources */,
+				AA0000000000000000000160 /* ATNSGeometryCompatibilityTests.m in Sources */,
+				AA0000000000000000000161 /* ATNSOperationCompatibilityTests.m in Sources */,
+				AA0000000000000000000162 /* ATNSProcessInfoCompatibilityTests.m in Sources */,
+				AA0000000000000000000163 /* ATNSQualityOfServiceTests.m in Sources */,
+				AA0000000000000000000164 /* ATNSStreamCompatibilityTests.m in Sources */,
+				AA0000000000000000000165 /* ATNSStringCompatibilityTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		E00000000000000000000001 /* PBXTargetDependency */ = {
+		AA000000000000000000017D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = B00000000000000000000001 /* OSXFillins */;
-			targetProxy = 400000000000000000000001 /* PBXContainerItemProxy */;
+			target = AA0000000000000000000143 /* OSXFillins */;
+			targetProxy = AA000000000000000000017C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		F00000000000000000000001 /* Debug */ = {
+		AA000000000000000000008D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsSystem";
+				PRODUCT_NAME = OSXFillinsSystem;
 				SDKROOT = macosx10.9;
 			};
 			name = Debug;
 		};
-		F00000000000000000000002 /* Release */ = {
+		AA000000000000000000008E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_ARC = YES;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsSystem";
+				PRODUCT_NAME = OSXFillinsSystem;
 				SDKROOT = macosx10.9;
 			};
 			name = Release;
 		};
-		F00000000000000000000003 /* Debug */ = {
+		AA00000000000000000000A6 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_ARC = YES;
-				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
-				INSTALL_PATH = "@rpath";
-				MACOSX_DEPLOYMENT_TARGET = 10.9;
-				PRODUCT_BUNDLE_IDENTIFIER = com.atomtables.OSXFillins;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				MACH_O_TYPE = mh_dylib;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreFoundation";
+				PRODUCT_NAME = OSXFillinsCoreFoundation;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA00000000000000000000A7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreFoundation";
+				PRODUCT_NAME = OSXFillinsCoreFoundation;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA00000000000000000000C6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsFoundation";
+				PRODUCT_NAME = OSXFillinsFoundation;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA00000000000000000000C7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsFoundation";
+				PRODUCT_NAME = OSXFillinsFoundation;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA00000000000000000000DD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsAppKit";
+				PRODUCT_NAME = OSXFillinsAppKit;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA00000000000000000000DE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsAppKit";
+				PRODUCT_NAME = OSXFillinsAppKit;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA00000000000000000000E8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreData";
+				PRODUCT_NAME = OSXFillinsCoreData;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA00000000000000000000E9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreData";
+				PRODUCT_NAME = OSXFillinsCoreData;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA00000000000000000000F3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsAVFoundation";
+				PRODUCT_NAME = OSXFillinsAVFoundation;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA00000000000000000000F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsAVFoundation";
+				PRODUCT_NAME = OSXFillinsAVFoundation;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA00000000000000000000FE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreLocation";
+				PRODUCT_NAME = OSXFillinsCoreLocation;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA00000000000000000000FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreLocation";
+				PRODUCT_NAME = OSXFillinsCoreLocation;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA0000000000000000000109 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreWLAN";
+				PRODUCT_NAME = OSXFillinsCoreWLAN;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA000000000000000000010A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreWLAN";
+				PRODUCT_NAME = OSXFillinsCoreWLAN;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA0000000000000000000115 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsSpriteKit";
+				PRODUCT_NAME = OSXFillinsSpriteKit;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA0000000000000000000116 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsSpriteKit";
+				PRODUCT_NAME = OSXFillinsSpriteKit;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA0000000000000000000121 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsSceneKit";
+				PRODUCT_NAME = OSXFillinsSceneKit;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA0000000000000000000122 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsSceneKit";
+				PRODUCT_NAME = OSXFillinsSceneKit;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA000000000000000000012A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsLocalAuth";
+				PRODUCT_NAME = OSXFillinsLocalAuth;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA000000000000000000012B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsLocalAuth";
+				PRODUCT_NAME = OSXFillinsLocalAuth;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA0000000000000000000134 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsNotificationCenter";
+				PRODUCT_NAME = OSXFillinsNotificationCenter;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA0000000000000000000135 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsNotificationCenter";
+				PRODUCT_NAME = OSXFillinsNotificationCenter;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA0000000000000000000140 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsSwiftSupport";
+				PRODUCT_NAME = OSXFillinsSwiftSupport;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA0000000000000000000141 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsSwiftSupport";
+				PRODUCT_NAME = OSXFillinsSwiftSupport;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA0000000000000000000149 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillins";
 				PRODUCT_NAME = OSXFillins;
 				SDKROOT = macosx10.9;
 			};
 			name = Debug;
 		};
-		F00000000000000000000004 /* Release */ = {
+		AA000000000000000000014A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_ARC = YES;
-				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
-				INSTALL_PATH = "@rpath";
-				MACOSX_DEPLOYMENT_TARGET = 10.9;
-				PRODUCT_BUNDLE_IDENTIFIER = com.atomtables.OSXFillins;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				MACH_O_TYPE = mh_dylib;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillins";
 				PRODUCT_NAME = OSXFillins;
 				SDKROOT = macosx10.9;
 			};
 			name = Release;
 		};
-		F00000000000000000000005 /* Debug */ = {
+		AA0000000000000000000152 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "";
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_NAME = "osxfillins-run";
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA0000000000000000000153 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_NAME = "osxfillins-run";
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA0000000000000000000178 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
 				CLANG_ENABLE_OBJC_ARC = YES;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/../../..";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
-				PRODUCT_BUNDLE_IDENTIFIER = com.atomtables.OSXFillinsTests;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx10.9;
 				WRAPPER_EXTENSION = xctest;
 			};
 			name = Debug;
 		};
-		F00000000000000000000006 /* Release */ = {
+		AA0000000000000000000179 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "";
 				CLANG_ENABLE_OBJC_ARC = YES;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/../../..";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
-				PRODUCT_BUNDLE_IDENTIFIER = com.atomtables.OSXFillinsTests;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx10.9;
 				WRAPPER_EXTENSION = xctest;
 			};
 			name = Release;
 		};
-		F00000000000000000000007 /* Debug */ = {
+		AA000000000000000000017E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx10.9;
 			};
 			name = Debug;
 		};
-		F00000000000000000000008 /* Release */ = {
+		AA000000000000000000017F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_ARC = YES;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)/Sources/OSXFillins";
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx10.9;
@@ -549,34 +1875,160 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		C00000000000000000000001 /* Build configuration list for PBXNativeTarget "OSXFillins" */ = {
+		AA000000000000000000008F /* Build configuration list */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F00000000000000000000003 /* Debug */,
-				F00000000000000000000004 /* Release */,
+				AA000000000000000000008D /* Debug */,
+				AA000000000000000000008E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C00000000000000000000002 /* Build configuration list for PBXNativeTarget "OSXFillinsTests" */ = {
+		AA00000000000000000000A8 /* Build configuration list */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F00000000000000000000005 /* Debug */,
-				F00000000000000000000006 /* Release */,
+				AA00000000000000000000A6 /* Debug */,
+				AA00000000000000000000A7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C00000000000000000000003 /* Build configuration list for PBXProject "OSXFillins" */ = {
+		AA00000000000000000000C8 /* Build configuration list */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F00000000000000000000001 /* Debug */,
-				F00000000000000000000002 /* Release */,
+				AA00000000000000000000C6 /* Debug */,
+				AA00000000000000000000C7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA00000000000000000000DF /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA00000000000000000000DD /* Debug */,
+				AA00000000000000000000DE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA00000000000000000000EA /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA00000000000000000000E8 /* Debug */,
+				AA00000000000000000000E9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA00000000000000000000F5 /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA00000000000000000000F3 /* Debug */,
+				AA00000000000000000000F4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000100 /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA00000000000000000000FE /* Debug */,
+				AA00000000000000000000FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000010B /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000109 /* Debug */,
+				AA000000000000000000010A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000117 /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000115 /* Debug */,
+				AA0000000000000000000116 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000123 /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000121 /* Debug */,
+				AA0000000000000000000122 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000012C /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000000000000000000012A /* Debug */,
+				AA000000000000000000012B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000136 /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000134 /* Debug */,
+				AA0000000000000000000135 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000142 /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000140 /* Debug */,
+				AA0000000000000000000141 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000014B /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000149 /* Debug */,
+				AA000000000000000000014A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000154 /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000152 /* Debug */,
+				AA0000000000000000000153 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000017A /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000178 /* Debug */,
+				AA0000000000000000000179 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000180 /* Build configuration list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000000000000000000017E /* Debug */,
+				AA000000000000000000017F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 500000000000000000000001 /* Project object */;
+	rootObject = AA000000000000000000017B /* Project object */;
 }
