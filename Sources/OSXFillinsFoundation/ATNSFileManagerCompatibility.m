@@ -80,8 +80,16 @@ static BOOL ATFileIdentitiesMatch(id firstResource, id firstVolume, id secondRes
         return YES;
     }
 
-    NSURL *parentURL = [otherURL URLByDeletingLastPathComponent];
-    while (parentURL != nil) {
+    NSURL *currentURL = [otherURL URLByStandardizingPath];
+    id prevResource = itemResource;
+    id prevVolume = itemVolume;
+    while (currentURL != nil && ![[currentURL path] isEqualToString:@"/"]) {
+        NSURL *parentURL = [[currentURL URLByDeletingLastPathComponent] URLByStandardizingPath];
+        if (parentURL == nil ||
+            [parentURL isEqual:currentURL] ||
+            [[parentURL path] isEqualToString:[currentURL path]]) {
+            break;
+        }
         id parentResource = nil;
         id parentVolume = nil;
         if (!ATGetFileIdentity(parentURL, &parentResource, &parentVolume, error)) {
@@ -91,12 +99,13 @@ static BOOL ATFileIdentitiesMatch(id firstResource, id firstVolume, id secondRes
             *outRelationship = NSURLRelationshipContains;
             return YES;
         }
-
-        NSURL *nextParentURL = [parentURL URLByDeletingLastPathComponent];
-        if ([nextParentURL isEqual:parentURL]) {
+        if (ATFileIdentitiesMatch(parentResource, parentVolume, prevResource, prevVolume) ||
+            [[parentURL path] isEqualToString:@"/"]) {
             break;
         }
-        parentURL = nextParentURL;
+        prevResource = parentResource;
+        prevVolume = parentVolume;
+        currentURL = parentURL;
     }
 
     return YES;

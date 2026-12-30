@@ -1515,6 +1515,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1550,6 +1551,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsSystem";
@@ -1585,6 +1587,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1620,6 +1623,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreFoundation";
@@ -1655,6 +1659,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1690,6 +1695,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsFoundation";
@@ -1728,6 +1734,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1766,6 +1773,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsAppKit";
@@ -1801,6 +1809,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1836,6 +1845,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreData";
@@ -1871,6 +1881,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1906,6 +1917,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsAVFoundation";
@@ -1941,6 +1953,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1976,6 +1989,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreLocation";
@@ -2011,6 +2025,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -2046,6 +2061,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreWLAN";
@@ -2081,6 +2097,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -2116,6 +2133,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsSpriteKit";
@@ -2151,6 +2169,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -2186,6 +2205,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsSceneKit";
@@ -2221,6 +2241,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -2256,6 +2277,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsLocalAuth";
@@ -2291,6 +2313,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -2326,6 +2349,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsNotificationCenter";
@@ -2364,6 +2388,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -2402,6 +2427,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsSwiftSupport";
@@ -2420,6 +2446,8 @@
 					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsFoundation.dylib",
 					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsAppKit.dylib",
 					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsSwiftSupport.dylib",
+					"-framework",
+					"CoreFoundation",
 				);
 				CLANG_ENABLE_OBJC_ARC = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -2445,6 +2473,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
@@ -2464,6 +2493,8 @@
 					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsFoundation.dylib",
 					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsAppKit.dylib",
 					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsSwiftSupport.dylib",
+					"-framework",
+					"CoreFoundation",
 				);
 				CLANG_ENABLE_OBJC_ARC = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -2488,6 +2519,7 @@
 					"$(SRCROOT)/Tools/osxfillins-run",
 				);
 				INSTALL_PATH = "@rpath";
+				EXECUTABLE_PREFIX = lib;
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillins";

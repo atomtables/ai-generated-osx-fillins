@@ -161,3 +161,17 @@ static char ATNSTabViewItemViewControllerKey;
 }
 
 @end
+
+@implementation NSTableColumn (ATOSXFillins)
+
+- (NSString *)title
+{
+    return [[self headerCell] stringValue];
+}
+
+- (void)setTitle:(NSString *)title
+{
+    [[self headerCell] setStringValue:(title ?: @"")];
+}
+
+@end

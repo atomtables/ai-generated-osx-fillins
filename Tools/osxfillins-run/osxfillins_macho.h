@@ -32,6 +32,7 @@ typedef struct ATXMachOInfo {
     uint32_t minOSFileOffset;
 
     bool isSwiftBinary;
+    bool linksLibCpp;
     bool hasSwiftRpath;
     bool hasRestrictSection;
     bool hasCodeSignature;
@@ -66,6 +67,39 @@ int ATXPatchMinOSVersion(const char *path,
 
 /* Copies a file from srcPath to dstPath preserving executable mode bits. */
 int ATXCopyFile(const char *srcPath, const char *dstPath, char *errBuf, size_t errSize);
+
+/* Lowers LSMinimumSystemVersion (> 10.9) to targetVersion and removes
+ * LSMinimumProductBuildVersion in an Info.plist file.
+ * Returns 1 if modified, 0 if unchanged, or -1 on error. */
+int ATXPatchInfoPlistMinOS(const char *plistPath,
+                           const char *targetVersion,
+                           char *errBuf,
+                           size_t errSize);
+
+/* Creates a shadow patched .app bundle next to origAppPath (replacing .app
+ * with .10_9_patched.app), copies and patches Contents/Info.plist, copies
+ * Contents/MacOS/<exe> to Contents/MacOS/<exe>.real (written to outExePath)
+ * so a self-launching wrapper can live at Contents/MacOS/<exe>, and
+ * symlinks remaining Contents/ and Contents/MacOS/ entries. */
+int ATXPreparePatchedAppBundle(const char *origAppPath,
+                               char *outPatchedAppPath,
+                               size_t outAppSize,
+                               char *outExePath,
+                               size_t outExeSize,
+                               char *errBuf,
+                               size_t errSize);
+
+/* Writes an executable /bin/sh wrapper at Contents/MacOS/<exe> inside
+ * patchedAppPath that exports DYLD_* (and optional flat-namespace/spoof-os
+ * vars) and execs Contents/MacOS/<exe>.real. */
+int ATXWriteAppLauncherWrapper(const char *patchedAppPath,
+                               const char *dyldFwPath,
+                               const char *dyldLibPath,
+                               const char *dyldInsert,
+                               bool flatNamespace,
+                               const char *spoofOS,
+                               char *errBuf,
+                               size_t errSize);
 
 /* Returns true if symbolName matches the compiled-in catalog of known
  * OS X 10.10-only symbols commonly referenced by 10.10 apps/Swift binaries. */

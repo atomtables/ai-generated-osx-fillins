@@ -60,10 +60,13 @@
 
     NSSplitViewController *splitVC = [[NSSplitViewController alloc] init];
     NSViewController *childVC = [[NSViewController alloc] init];
+    childVC.view = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 100, 100)];
     NSSplitViewItem *item = [NSSplitViewItem splitViewItemWithViewController:childVC];
     [splitVC addSplitViewItem:item];
     XCTAssertEqual([splitVC.splitViewItems count], (NSUInteger)1);
     XCTAssertEqual(childVC.parentViewController, splitVC);
+    XCTAssertEqual([splitVC.splitView.subviews count], (NSUInteger)1);
+    XCTAssertTrue([splitVC.splitView.subviews containsObject:childVC.view]);
 
     NSAccessibilityElement *elem = [NSAccessibilityElement accessibilityElementWithRole:NSAccessibilityButtonRole
                                                                                   frame:NSMakeRect(0, 0, 40, 20)

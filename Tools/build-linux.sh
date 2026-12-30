@@ -181,8 +181,10 @@ if [ -d "$SDK1010/System/Library/Frameworks" ]; then
     clang $RW_M -c Tests/RealWorldApps/YosemiteNotesApp/main.m -o build/realworld/YosemiteNotes.o
     "$LD64" -arch x86_64 -platform_version macos 10.10 10.10 -syslibroot "$SDK1010" \
         build/realworld/YosemiteNotes.o -lSystem -lobjc \
-        -framework Cocoa -framework QuartzCore -framework SceneKit \
-        -framework SpriteKit -framework NotificationCenter \
+        -framework Cocoa -framework QuartzCore -framework SceneKit -framework SpriteKit \
+        -framework NotificationCenter -framework LocalAuthentication -framework CoreData \
+        -framework AVFoundation -framework CoreLocation -framework CoreWLAN \
+        -framework CoreBluetooth -framework CoreServices -framework CoreText -framework Security \
         -o build/realworld/YosemiteNotes.app/Contents/MacOS/YosemiteNotes
 
     clang $RW_C -c Tests/RealWorldApps/YosemiteCppTool/libcpp_abi_probe.c -o build/realworld/YosemiteCppProbe.o

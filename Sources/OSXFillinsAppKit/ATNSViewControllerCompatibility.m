@@ -1,5 +1,6 @@
 #import "ATNSViewControllerCompatibility.h"
 
+#import "ATRuntimeSupport.h"
 #import <objc/runtime.h>
 
 static char ATVCChildrenKey;
@@ -11,12 +12,55 @@ static char ATVCPresentationPopoverKey;
 static char ATVCPresentationAnimatorKey;
 static char ATVCPreferredContentSizeKey;
 static char ATVCViewLoadedKey;
+static char ATVCIsLoadingViewKey;
 static char ATWindowViewControllerKey;
 static char ATWindowTitleVisibilityKey;
 static char ATWindowTitlebarTransparentKey;
 static char ATWindowControllerVCKey;
 
 @implementation NSViewController (ATOSXFillins)
+
++ (void)load
+{
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        if (ATIsRunningPreYosemite()) {
+            ATSwizzleInstanceMethod(self, @selector(view), @selector(ATOSXFillins_view));
+            ATSwizzleInstanceMethod(self, @selector(setView:), @selector(ATOSXFillins_setView:));
+        }
+    });
+}
+
+- (NSView *)ATOSXFillins_view
+{
+    BOOL wasLoaded = [self isViewLoaded];
+    BOOL isLoading = [objc_getAssociatedObject(self, &ATVCIsLoadingViewKey) boolValue];
+    if (!wasLoaded && !isLoading) {
+        objc_setAssociatedObject(self, &ATVCIsLoadingViewKey, @YES, OBJC_ASSOCIATION_RETAIN);
+    }
+
+    NSView *v = [self ATOSXFillins_view];
+
+    if (!wasLoaded && !isLoading) {
+        objc_setAssociatedObject(self, &ATVCIsLoadingViewKey, nil, OBJC_ASSOCIATION_RETAIN);
+        if (v != nil && ![self isViewLoaded]) {
+            objc_setAssociatedObject(self, &ATVCViewLoadedKey, @YES, OBJC_ASSOCIATION_RETAIN);
+            [self viewDidLoad];
+        }
+    }
+    return v;
+}
+
+- (void)ATOSXFillins_setView:(NSView *)newView
+{
+    [self ATOSXFillins_setView:newView];
+    BOOL isLoading = [objc_getAssociatedObject(self, &ATVCIsLoadingViewKey) boolValue];
+    if (newView == nil) {
+        objc_setAssociatedObject(self, &ATVCViewLoadedKey, nil, OBJC_ASSOCIATION_RETAIN);
+    } else if (!isLoading) {
+        objc_setAssociatedObject(self, &ATVCViewLoadedKey, @YES, OBJC_ASSOCIATION_RETAIN);
+    }
+}
 
 - (BOOL)isViewLoaded
 {
@@ -374,6 +418,7 @@ static char ATWindowControllerVCKey;
         return;
     }
     if (previous != nil) {
+        [previous viewWillDisappear];
         [self unbind:NSTitleBinding];
     }
     objc_setAssociatedObject(self,
@@ -381,11 +426,27 @@ static char ATWindowControllerVCKey;
                              contentViewController,
                              OBJC_ASSOCIATION_RETAIN);
     if (contentViewController != nil) {
-        [self setContentView:[contentViewController view]];
+        NSView *contentView = [contentViewController view];
+        [contentViewController viewWillAppear];
+        [self setContentView:contentView];
+        if ([contentView isKindOfClass:[NSSplitView class]]) {
+            [(NSSplitView *)contentView adjustSubviews];
+        }
         if ([contentViewController title] != nil) {
             [self setTitle:[contentViewController title]];
+            [self bind:NSTitleBinding toObject:contentViewController withKeyPath:@"title" options:nil];
         }
-        [self bind:NSTitleBinding toObject:contentViewController withKeyPath:@"title" options:nil];
+        SEL reattachSel = @selector(ATReattachTitlebarAccessoryViewControllers);
+        if ([self respondsToSelector:reattachSel]) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
+            [self performSelector:reattachSel];
+#pragma clang diagnostic pop
+        }
+        [contentViewController viewDidAppear];
+    }
+    if (previous != nil) {
+        [previous viewDidDisappear];
     }
 }
 

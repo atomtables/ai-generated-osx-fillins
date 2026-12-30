@@ -33,8 +33,10 @@ mkdir -p "$NOTES_APP/Contents/MacOS"
 cp "$SCRIPT_DIR/YosemiteNotesApp/Info.plist" "$NOTES_APP/Contents/Info.plist"
 clang -arch x86_64 -isysroot "$SDK1010" -mmacosx-version-min=10.10 -fobjc-arc -Wall -Wextra \
     "$SCRIPT_DIR/YosemiteNotesApp/main.m" \
-    -framework Cocoa -framework QuartzCore -framework SceneKit \
-    -framework SpriteKit -framework NotificationCenter \
+    -framework Cocoa -framework QuartzCore -framework SceneKit -framework SpriteKit \
+    -framework NotificationCenter -framework LocalAuthentication -framework CoreData \
+    -framework AVFoundation -framework CoreLocation -framework CoreWLAN \
+    -framework CoreBluetooth -framework CoreServices -framework CoreText -framework Security \
     -o "$NOTES_APP/Contents/MacOS/YosemiteNotes"
 
 echo "[4/6] YosemiteCppTool (C++11 libc++)"

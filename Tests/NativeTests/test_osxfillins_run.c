@@ -172,7 +172,7 @@ int main(int argc, char *argv[])
 
     FILE *pf = fopen(plistPath, "wb");
     assert(pf != NULL);
-    fprintf(pf, "<?xml version=\"1.0\"?><plist><dict><key>CFBundleExecutable</key><string>Demo</string></dict></plist>\n");
+    fprintf(pf, "<?xml version=\"1.0\"?><plist><dict><key>CFBundleExecutable</key><string>Demo</string><key>LSMinimumSystemVersion</key><string>10.10</string></dict></plist>\n");
     fclose(pf);
 
     uint8_t machoBuf[4096];
@@ -225,6 +225,40 @@ int main(int argc, char *argv[])
     assert(info.minOS.major == 10 && info.minOS.minor == 9 && info.minOS.patch == 0);
     /* Re-patching should return 0 (already <= 10.9.0) */
     assert(ATXPatchMinOSVersion(copyPath, 10, 9, 0, &sigInvalid, err, sizeof(err)) == 0);
+
+    /* 4b. Shadow patched .app bundle lowers Info.plist LSMinimumSystemVersion */
+    char patchedApp[1024], patchedExe[1024];
+    assert(ATXPreparePatchedAppBundle(appPath, patchedApp, sizeof(patchedApp),
+                                      patchedExe, sizeof(patchedExe),
+                                      err, sizeof(err)) == 0);
+    char patchedPlist[1024];
+    snprintf(patchedPlist, sizeof(patchedPlist), "%s/Contents/Info.plist", patchedApp);
+    FILE *pp = fopen(patchedPlist, "rb");
+    assert(pp != NULL);
+    char pbuf[1024];
+    size_t pn = fread(pbuf, 1, sizeof(pbuf) - 1, pp);
+    fclose(pp);
+    pbuf[pn] = '\0';
+    assert(strstr(pbuf, "<string>10.9.0</string>") != NULL);
+    assert(ATXPatchInfoPlistMinOS(patchedPlist, "10.9.0", err, sizeof(err)) == 0);
+
+    /* 4c. Self-launching wrapper at Contents/MacOS/Demo execs Demo.real */
+    assert(ATXInspectMachO(patchedExe, &info, err, sizeof(err)) == 0);
+    assert(ATXWriteAppLauncherWrapper(patchedApp, "/tmp/shims/Frameworks",
+                                      "/tmp/shims/lib:/tmp/build/lib",
+                                      "/tmp/build/lib/libOSXFillins.dylib",
+                                      false, "10.10.0", err, sizeof(err)) == 0);
+    char wrapperPath[1024];
+    snprintf(wrapperPath, sizeof(wrapperPath), "%s/Contents/MacOS/Demo", patchedApp);
+    assert(access(wrapperPath, X_OK) == 0);
+    FILE *wf = fopen(wrapperPath, "rb");
+    assert(wf != NULL);
+    char wbuf[1024];
+    size_t wn = fread(wbuf, 1, sizeof(wbuf) - 1, wf);
+    fclose(wf);
+    wbuf[wn] = '\0';
+    assert(strstr(wbuf, "DYLD_FRAMEWORK_PATH=") != NULL);
+    assert(strstr(wbuf, "Demo.real") != NULL);
 
     /* 5. CLI smoke test (--inspect and --dry-run) */
     char cmd[1024];

@@ -27,3 +27,7 @@ APPKIT_EXTERN NSString * const NSWorkspaceAccessibilityDisplayOptionsDidChangeNo
 - (NSInteger)numberOfChildrenOfItem:(id)item;
 - (id)child:(NSInteger)index ofItem:(id)item;
 @end
+
+@interface NSTableColumn (ATOSXFillins)
+@property (copy) NSString *title;
+@end

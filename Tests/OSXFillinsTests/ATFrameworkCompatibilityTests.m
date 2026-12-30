@@ -29,6 +29,13 @@
                                                     cornerRadius:3.0];
     XCTAssertNotNil(ellipse);
     XCTAssertNotNil(rectangle);
+
+    SKScene *scene = [SKScene sceneWithSize:CGSizeMake(100, 100)];
+    ellipse.name = @"shape_1";
+    rectangle.name = @"shape_2";
+    [scene addChild:ellipse];
+    [scene addChild:rectangle];
+    XCTAssertEqual([(NSArray *)scene[@"shape_.*"] count], (NSUInteger)2);
 }
 
 - (void)testCoreWLANCompatibilityClient

@@ -2,6 +2,7 @@
 """Verifies exported symbols and LC_REEXPORT_DYLIB links in built OSXFillins dylibs & shims."""
 
 import os
+import shutil
 import subprocess
 import sys
 
@@ -75,7 +76,6 @@ REQUIRED_EXPORTS = {
         "_OBJC_CLASS_$_NSTitlebarAccessoryViewController",
         "_OBJC_CLASS_$_NSStoryboard",
         "_OBJC_CLASS_$_NSStoryboardSegue",
-        "_OBJC_CLASS_$_NSStatusBarButton",
         "_OBJC_CLASS_$_NSPathControlItem",
         "_OBJC_CLASS_$_NSAccessibilityElement",
         "_OBJC_CLASS_$_CIQRCodeFeature",
@@ -127,7 +127,11 @@ REQUIRED_EXPORTS = {
 }
 
 def nm_exports(path):
-    out = subprocess.check_output(["llvm-nm", "-g", "--defined-only", path], text=True)
+    if shutil.which("llvm-nm"):
+        cmd = ["llvm-nm", "-g", "--defined-only", path]
+    else:
+        cmd = ["nm", "-gU", path]
+    out = subprocess.check_output(cmd, text=True)
     syms = set()
     for line in out.splitlines():
         parts = line.split()
@@ -135,8 +139,23 @@ def nm_exports(path):
             syms.add(parts[2])
     return syms
 
+def otool_bin():
+    return shutil.which("llvm-otool-19") or shutil.which("otool") or "otool"
+
 def otool_libs(path):
-    return subprocess.check_output(["llvm-otool-19", "-L", path], text=True)
+    return subprocess.check_output([otool_bin(), "-L", path], text=True)
+
+def otool_reexports(path):
+    out = subprocess.check_output([otool_bin(), "-l", path], text=True)
+    reexports = []
+    cur_cmd = None
+    for raw in out.splitlines():
+        line = raw.strip()
+        if line.startswith("cmd "):
+            cur_cmd = line.split()[1]
+        elif cur_cmd == "LC_REEXPORT_DYLIB" and line.startswith("name "):
+            reexports.append(line.split()[1])
+    return reexports
 
 def main():
     failures = 0
@@ -157,12 +176,15 @@ def main():
     # Verify umbrella re-exports
     umbrella = os.path.join(LIB_DIR, "libOSXFillins.dylib")
     if os.path.isfile(umbrella):
-        libs = otool_libs(umbrella)
+        reexports = otool_reexports(umbrella)
+        ok = True
         for dep in ["System", "CoreFoundation", "Foundation", "AppKit", "SwiftSupport"]:
-            if f"libOSXFillins{dep}.dylib" not in libs or "reexport" not in libs:
+            if not any(f"libOSXFillins{dep}.dylib" in r for r in reexports):
                 print(f"[FAIL] Umbrella missing reexport for {dep}")
                 failures += 1
-        print("[PASS] libOSXFillins.dylib umbrella re-exports verified")
+                ok = False
+        if ok:
+            print("[PASS] libOSXFillins.dylib umbrella re-exports verified")
     else:
         print("[FAIL] Missing umbrella libOSXFillins.dylib")
         failures += 1

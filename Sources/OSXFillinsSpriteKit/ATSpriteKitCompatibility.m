@@ -112,6 +112,29 @@
     [self enumerateChildNodesWithName:name usingBlock:^(SKNode *node, __unused BOOL *stop) {
         [matches addObject:node];
     }];
+    if ([matches count] == 0) {
+        /* OS X 10.9 SpriteKit enumerateChildNodesWithName: only supports exact names
+         * and bare "*", not OS X 10.10 ICU regular expressions. */
+        BOOL recursive = [name hasPrefix:@"//"];
+        NSString *pattern = recursive ? [name substringFromIndex:2] : name;
+        if ([pattern length] > 0 && [pattern rangeOfString:@"/"].location == NSNotFound) {
+            NSError *regexError = nil;
+            NSString *anchored = [NSString stringWithFormat:@"^(?:%@)$", pattern];
+            NSRegularExpression *regex = [NSRegularExpression regularExpressionWithPattern:anchored
+                                                                                   options:0
+                                                                                     error:&regexError];
+            if (regex != nil && regexError == nil) {
+                NSString *wildcard = recursive ? @"//*" : @"*";
+                [self enumerateChildNodesWithName:wildcard usingBlock:^(SKNode *node, __unused BOOL *stop) {
+                    NSString *nodeName = [node name];
+                    if (nodeName != nil &&
+                        [regex firstMatchInString:nodeName options:0 range:NSMakeRange(0, [nodeName length])] != nil) {
+                        [matches addObject:node];
+                    }
+                }];
+            }
+        }
+    }
     return matches;
 }
 

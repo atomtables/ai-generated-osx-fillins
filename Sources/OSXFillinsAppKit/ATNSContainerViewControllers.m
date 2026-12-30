@@ -1,5 +1,6 @@
 #import "ATNSContainerViewControllers.h"
 
+#import "ATNSAppKitMoreCompatibility.h"
 #import <objc/runtime.h>
 
 /* NSSplitViewItem */
@@ -48,6 +49,17 @@
         [_splitView setVertical:YES];
         [_splitView setDividerStyle:NSSplitViewDividerStyleThin];
         [_splitView setDelegate:self];
+        [_splitView setAutoresizingMask:(NSViewWidthSizable | NSViewHeightSizable)];
+    }
+    for (NSSplitViewItem *item in _mutableSplitViewItems) {
+        NSView *childView = [[item viewController] view];
+        if (childView != nil && [childView superview] != _splitView) {
+            [_splitView addSubview:childView];
+            [childView setHidden:item.isCollapsed];
+        }
+    }
+    if ([[_splitView subviews] count] > 0) {
+        [_splitView adjustSubviews];
     }
     [self setView:_splitView];
     [self viewDidLoad];
@@ -95,8 +107,16 @@
 
     if ([self isViewLoaded] || _splitView != nil) {
         NSView *childView = [[splitViewItem viewController] view];
-        [_splitView addSubview:childView];
-        [_splitView adjustSubviews];
+        if (childView != nil) {
+            NSArray *existingSubviews = [_splitView subviews];
+            if (clamped < (NSInteger)[existingSubviews count]) {
+                [_splitView addSubview:childView positioned:NSWindowBelow relativeTo:existingSubviews[(NSUInteger)clamped]];
+            } else {
+                [_splitView addSubview:childView];
+            }
+            [childView setHidden:splitViewItem.isCollapsed];
+            [_splitView adjustSubviews];
+        }
     }
 }
 
@@ -176,6 +196,7 @@
     if (_tabView == nil) {
         _tabView = [[NSTabView alloc] initWithFrame:NSMakeRect(0.0, 0.0, 480.0, 320.0)];
         [_tabView setDelegate:self];
+        [_tabView setAutoresizingMask:(NSViewWidthSizable | NSViewHeightSizable)];
     }
     [self setView:_tabView];
     [self viewDidLoad];
@@ -219,6 +240,9 @@
     if (clamped > (NSInteger)[_mutableTabViewItems count]) clamped = (NSInteger)[_mutableTabViewItems count];
 
     [_mutableTabViewItems insertObject:tabViewItem atIndex:(NSUInteger)clamped];
+    if ([tabViewItem viewController] != nil) {
+        [self addChildViewController:[tabViewItem viewController]];
+    }
     [[self tabView] insertTabViewItem:tabViewItem atIndex:clamped];
     if (_selectedTabViewItemIndex < 0 && [_mutableTabViewItems count] > 0) {
         _selectedTabViewItemIndex = 0;
@@ -235,8 +259,17 @@
     if (index == NSNotFound) {
         return;
     }
+    [[tabViewItem viewController] removeFromParentViewController];
     [_mutableTabViewItems removeObjectAtIndex:index];
     [[self tabView] removeTabViewItem:tabViewItem];
+}
+
+- (void)tabView:(NSTabView *)tabView didSelectTabViewItem:(NSTabViewItem *)tabViewItem
+{
+    NSInteger idx = [tabView indexOfTabViewItem:tabViewItem];
+    if (idx != NSNotFound) {
+        _selectedTabViewItemIndex = idx;
+    }
 }
 
 - (NSTabViewItem *)tabViewItemForViewController:(NSViewController *)viewController
@@ -315,6 +348,60 @@ static char ATNSTitlebarControllersKey;
                                         atIndex:(NSInteger)[[self ATMutableTitlebarControllers] count]];
 }
 
+- (void)ATAttachTitlebarAccessoryViewController:(NSTitlebarAccessoryViewController *)childViewController
+{
+    if (childViewController == nil) {
+        return;
+    }
+    /* Attach to NSThemeFrame (contentView's superview) when available so NSSplitView
+     * subviews are never polluted with a titlebar accessory pane. */
+    NSView *content = [self contentView];
+    NSView *themeFrame = [content superview];
+    NSView *host = themeFrame;
+    if (host == nil && content != nil && ![content isKindOfClass:[NSSplitView class]]) {
+        host = content;
+    }
+    NSView *accessoryView = [childViewController view];
+    if (host != nil && accessoryView != nil && [accessoryView superview] != host) {
+        [childViewController viewWillAppear];
+        NSRect bounds = [host bounds];
+        CGFloat height = NSHeight([accessoryView frame]);
+        if (height <= 0.0) height = 22.0;
+        if ([childViewController layoutAttribute] == NSLayoutAttributeRight) {
+            CGFloat width = NSWidth([accessoryView frame]);
+            if (width <= 0.0) width = 140.0;
+            CGFloat rightPad = (host == themeFrame) ? 6.0 : 0.0;
+            [accessoryView setFrame:NSMakeRect(NSMaxX(bounds) - width - rightPad, NSMaxY(bounds) - height, width, height)];
+            [accessoryView setAutoresizingMask:(NSViewMinXMargin | NSViewMinYMargin)];
+        } else {
+            CGFloat topOffset = (host == themeFrame) ? 22.0 : 0.0;
+            [accessoryView setFrame:NSMakeRect(0.0, NSMaxY(bounds) - topOffset - height, NSWidth(bounds), height)];
+            [accessoryView setAutoresizingMask:(NSViewWidthSizable | NSViewMinYMargin)];
+        }
+        [host addSubview:accessoryView positioned:NSWindowAbove relativeTo:(host == content ? nil : content)];
+        [childViewController viewDidAppear];
+    }
+}
+
+- (void)ATReattachTitlebarAccessoryViewControllers
+{
+    NSArray *controllers = objc_getAssociatedObject(self, &ATNSTitlebarControllersKey);
+    NSView *content = [self contentView];
+    NSView *host = [content superview];
+    if (host == nil && content != nil && ![content isKindOfClass:[NSSplitView class]]) {
+        host = content;
+    }
+    if (controllers == nil || host == nil) {
+        return;
+    }
+    for (NSTitlebarAccessoryViewController *vc in controllers) {
+        NSView *accessoryView = [vc view];
+        if (accessoryView != nil && [accessoryView superview] != host) {
+            [self ATAttachTitlebarAccessoryViewController:vc];
+        }
+    }
+}
+
 - (void)insertTitlebarAccessoryViewController:(NSTitlebarAccessoryViewController *)childViewController
                                       atIndex:(NSInteger)index
 {
@@ -327,19 +414,7 @@ static char ATNSTitlebarControllersKey;
     if (clamped > (NSInteger)[controllers count]) clamped = (NSInteger)[controllers count];
     [controllers insertObject:childViewController atIndex:(NSUInteger)clamped];
 
-    /* Best-effort attachment at top of contentView since 10.9 NSThemeFrame lacks titlebar accessories. */
-    NSView *content = [self contentView];
-    NSView *accessoryView = [childViewController view];
-    if (content != nil && accessoryView != nil) {
-        [childViewController viewWillAppear];
-        NSRect bounds = [content bounds];
-        CGFloat height = NSHeight([accessoryView frame]);
-        if (height <= 0.0) height = 28.0;
-        [accessoryView setFrame:NSMakeRect(0.0, NSMaxY(bounds) - height, NSWidth(bounds), height)];
-        [accessoryView setAutoresizingMask:(NSViewWidthSizable | NSViewMinYMargin)];
-        [content addSubview:accessoryView positioned:NSWindowAbove relativeTo:nil];
-        [childViewController viewDidAppear];
-    }
+    [self ATAttachTitlebarAccessoryViewController:childViewController];
 }
 
 - (void)removeTitlebarAccessoryViewControllerAtIndex:(NSInteger)index

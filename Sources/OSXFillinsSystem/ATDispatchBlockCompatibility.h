@@ -12,14 +12,15 @@ extern "C" {
 
 typedef qos_class_t dispatch_qos_class_t;
 
-typedef enum : unsigned long {
+enum {
     DISPATCH_BLOCK_BARRIER           = 0x1,
     DISPATCH_BLOCK_DETACHED          = 0x2,
     DISPATCH_BLOCK_ASSIGN_CURRENT    = 0x4,
     DISPATCH_BLOCK_NO_QOS_CLASS      = 0x8,
     DISPATCH_BLOCK_INHERIT_QOS_CLASS = 0x10,
     DISPATCH_BLOCK_ENFORCE_QOS_CLASS = 0x20,
-} dispatch_block_flags_t;
+};
+typedef unsigned long dispatch_block_flags_t;
 
 dispatch_block_t dispatch_block_create(dispatch_block_flags_t flags,
                                        dispatch_block_t block);

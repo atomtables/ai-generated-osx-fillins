@@ -1,12 +1,15 @@
 #include "osxfillins_macho.h"
 
 #include <ctype.h>
+#include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 /* Portable Mach-O constants and structs (zero Apple-only header dependencies). */
@@ -159,6 +162,7 @@ static int ATXCompareVersion(const ATXVersion *a, uint16_t major, uint8_t minor,
     if (a->patch != patch) return (a->patch > patch) ? 1 : -1;
     return 0;
 }
+
 
 static const char * const kATKnown1010Symbols[] = {
     /* libobjc / Swift */
@@ -350,6 +354,7 @@ int ATXResolveExecutablePath(const char *inputPath, char *outPath, size_t outSiz
     return 0;
 }
 
+
 int ATXInspectMachO(const char *path, ATXMachOInfo *outInfo, char *errBuf, size_t errSize)
 {
     if (path == NULL || outInfo == NULL) {
@@ -490,6 +495,9 @@ int ATXInspectMachO(const char *path, ATXMachOInfo *outInfo, char *errBuf, size_
                     if (strstr(outInfo->dylibs[outInfo->dylibCount], "libswift") != NULL) {
                         outInfo->isSwiftBinary = true;
                     }
+                    if (strstr(outInfo->dylibs[outInfo->dylibCount], "libc++.1.dylib") != NULL) {
+                        outInfo->linksLibCpp = true;
+                    }
                     outInfo->dylibCount++;
                 }
             }
@@ -570,6 +578,7 @@ int ATXInspectMachO(const char *path, ATXMachOInfo *outInfo, char *errBuf, size_
     close(fd);
     return 0;
 }
+
 
 int ATXPatchMinOSVersion(const char *path,
                          uint16_t targetMajor,
@@ -659,4 +668,453 @@ int ATXCopyFile(const char *srcPath, const char *dstPath, char *errBuf, size_t e
     close(inFd);
     close(outFd);
     return (n < 0) ? -1 : 0;
+}
+
+static bool ATXParseSimpleVersion(const char *str, long *outMajor, long *outMinor, long *outPatch)
+{
+    if (str == NULL || str[0] == '\0') {
+        return false;
+    }
+    while (*str == ' ' || *str == '\t') {
+        str++;
+    }
+    char *end = NULL;
+    long maj = strtol(str, &end, 10);
+    if (end == str || maj < 0) {
+        return false;
+    }
+    long min = 0;
+    long pat = 0;
+    if (*end == '.') {
+        const char *p = end + 1;
+        min = strtol(p, &end, 10);
+        if (end == p || min < 0) {
+            return false;
+        }
+        if (*end == '.') {
+            p = end + 1;
+            pat = strtol(p, &end, 10);
+            if (end == p || pat < 0) {
+                return false;
+            }
+        }
+    }
+    if (outMajor != NULL) *outMajor = maj;
+    if (outMinor != NULL) *outMinor = min;
+    if (outPatch != NULL) *outPatch = pat;
+    return true;
+}
+
+static char *ATXReadWholeFile(const char *path, size_t *outLen, char *errBuf, size_t errSize)
+{
+    FILE *fp = fopen(path, "rb");
+    if (fp == NULL) {
+        ATXSetError(errBuf, errSize, strerror(errno));
+        return NULL;
+    }
+    if (fseek(fp, 0, SEEK_END) != 0) {
+        fclose(fp);
+        ATXSetError(errBuf, errSize, "Failed to seek file.");
+        return NULL;
+    }
+    long len = ftell(fp);
+    if (len < 0 || len > 4 * 1024 * 1024) {
+        fclose(fp);
+        ATXSetError(errBuf, errSize, "Plist file size out of range.");
+        return NULL;
+    }
+    rewind(fp);
+    char *buf = (char *)malloc((size_t)len + 1);
+    if (buf == NULL) {
+        fclose(fp);
+        ATXSetError(errBuf, errSize, "Out of memory.");
+        return NULL;
+    }
+    size_t nread = fread(buf, 1, (size_t)len, fp);
+    fclose(fp);
+    buf[nread] = '\0';
+    if (outLen != NULL) {
+        *outLen = nread;
+    }
+    return buf;
+}
+
+static int ATXWriteWholeFile(const char *path, const char *buf, size_t len, char *errBuf, size_t errSize)
+{
+    int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd < 0) {
+        ATXSetError(errBuf, errSize, strerror(errno));
+        return -1;
+    }
+    size_t written = 0;
+    while (written < len) {
+        ssize_t w = write(fd, buf + written, len - written);
+        if (w < 0) {
+            int saved = errno;
+            close(fd);
+            ATXSetError(errBuf, errSize, strerror(saved));
+            return -1;
+        }
+        written += (size_t)w;
+    }
+    close(fd);
+    return 0;
+}
+
+
+int ATXPatchInfoPlistMinOS(const char *plistPath,
+                           const char *targetVersion,
+                           char *errBuf,
+                           size_t errSize)
+{
+    if (plistPath == NULL || targetVersion == NULL || targetVersion[0] == '\0') {
+        ATXSetError(errBuf, errSize, "Invalid argument.");
+        return -1;
+    }
+
+    size_t len = 0;
+    char *buf = ATXReadWholeFile(plistPath, &len, errBuf, errSize);
+    if (buf == NULL) {
+        return -1;
+    }
+
+#if defined(__APPLE__)
+    if (len >= 6 && memcmp(buf, "bplist", 6) == 0) {
+        free(buf);
+        pid_t pid = fork();
+        if (pid < 0) {
+            ATXSetError(errBuf, errSize, strerror(errno));
+            return -1;
+        }
+        if (pid == 0) {
+            char *args[] = { "/usr/bin/plutil", "-convert", "xml1", (char *)plistPath, NULL };
+            execv("/usr/bin/plutil", args);
+            _exit(127);
+        }
+        int status = 0;
+        if (waitpid(pid, &status, 0) < 0 || !WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+            ATXSetError(errBuf, errSize, "Failed to convert binary plist to XML.");
+            return -1;
+        }
+        buf = ATXReadWholeFile(plistPath, &len, errBuf, errSize);
+        if (buf == NULL) {
+            return -1;
+        }
+    }
+#endif
+
+    bool modified = false;
+    const char *minKey = "<key>LSMinimumSystemVersion</key>";
+    char *keyPos = strstr(buf, minKey);
+    if (keyPos != NULL) {
+        char *sStart = strstr(keyPos + strlen(minKey), "<string>");
+        char *sEnd = (sStart != NULL) ? strstr(sStart, "</string>") : NULL;
+        if (sStart != NULL && sEnd != NULL && sEnd > sStart) {
+            char *valStart = sStart + strlen("<string>");
+            size_t valLen = (size_t)(sEnd - valStart);
+            char verBuf[64];
+            if (valLen < sizeof(verBuf)) {
+                memcpy(verBuf, valStart, valLen);
+                verBuf[valLen] = '\0';
+                long maj = 0, min = 0, pat = 0;
+                if (ATXParseSimpleVersion(verBuf, &maj, &min, &pat) &&
+                    (maj > 10 || (maj == 10 && min > 9))) {
+                    size_t repLen = strlen(targetVersion);
+                    size_t prefixLen = (size_t)(valStart - buf);
+                    size_t suffixLen = len - (size_t)(sEnd - buf);
+                    size_t newLen = prefixLen + repLen + suffixLen;
+                    char *newBuf = (char *)malloc(newLen + 1);
+                    if (newBuf == NULL) {
+                        free(buf);
+                        ATXSetError(errBuf, errSize, "Out of memory.");
+                        return -1;
+                    }
+                    memcpy(newBuf, buf, prefixLen);
+                    memcpy(newBuf + prefixLen, targetVersion, repLen);
+                    memcpy(newBuf + prefixLen + repLen, sEnd, suffixLen + 1);
+                    free(buf);
+                    buf = newBuf;
+                    len = newLen;
+                    modified = true;
+                }
+            }
+        }
+    }
+
+    const char *buildKey = "<key>LSMinimumProductBuildVersion</key>";
+    char *bKeyPos = strstr(buf, buildKey);
+    if (bKeyPos != NULL) {
+        char *sStart = strstr(bKeyPos + strlen(buildKey), "<string>");
+        char *sEnd = (sStart != NULL) ? strstr(sStart, "</string>") : NULL;
+        if (sStart != NULL && sEnd != NULL && sEnd > sStart) {
+            char *endAfter = sEnd + strlen("</string>");
+            size_t prefixLen = (size_t)(bKeyPos - buf);
+            size_t suffixLen = len - (size_t)(endAfter - buf);
+            memmove(buf + prefixLen, endAfter, suffixLen + 1);
+            len = prefixLen + suffixLen;
+            modified = true;
+        }
+    }
+
+    int rc = 0;
+    if (modified) {
+        if (ATXWriteWholeFile(plistPath, buf, len, errBuf, errSize) != 0) {
+            rc = -1;
+        } else {
+            rc = 1;
+        }
+    }
+    free(buf);
+    return rc;
+}
+
+static int ATXEnsureDir(const char *path, char *errBuf, size_t errSize)
+{
+    if (mkdir(path, 0755) == 0 || errno == EEXIST) {
+        return 0;
+    }
+    ATXSetError(errBuf, errSize, strerror(errno));
+    return -1;
+}
+
+static int ATXReplaceSymlink(const char *target, const char *linkPath, char *errBuf, size_t errSize)
+{
+    struct stat st;
+    if (lstat(linkPath, &st) == 0) {
+        if (S_ISLNK(st.st_mode)) {
+            if (unlink(linkPath) != 0) {
+                ATXSetError(errBuf, errSize, strerror(errno));
+                return -1;
+            }
+        } else {
+            return 0;
+        }
+    }
+    if (symlink(target, linkPath) != 0) {
+        ATXSetError(errBuf, errSize, strerror(errno));
+        return -1;
+    }
+    return 0;
+}
+
+
+int ATXPreparePatchedAppBundle(const char *origAppPath,
+                               char *outPatchedAppPath,
+                               size_t outAppSize,
+                               char *outExePath,
+                               size_t outExeSize,
+                               char *errBuf,
+                               size_t errSize)
+{
+    if (origAppPath == NULL || outPatchedAppPath == NULL || outExePath == NULL ||
+        outAppSize == 0 || outExeSize == 0) {
+        ATXSetError(errBuf, errSize, "Invalid argument.");
+        return -1;
+    }
+
+    char cleanOrig[ATX_MAX_PATH_LEN];
+    snprintf(cleanOrig, sizeof(cleanOrig), "%s", origAppPath);
+    size_t clen = strlen(cleanOrig);
+    while (clen > 1 && cleanOrig[clen - 1] == '/') {
+        cleanOrig[--clen] = '\0';
+    }
+
+    char absOrig[PATH_MAX];
+    if (realpath(cleanOrig, absOrig) == NULL) {
+        ATXSetError(errBuf, errSize, strerror(errno));
+        return -1;
+    }
+
+    if (clen > 4 && strcmp(absOrig + strlen(absOrig) - 4, ".app") == 0) {
+        size_t baseLen = strlen(absOrig) - 4;
+        if (baseLen + strlen(".10_9_patched.app") >= outAppSize) {
+            ATXSetError(errBuf, errSize, "Patched app path too long.");
+            return -1;
+        }
+        memcpy(outPatchedAppPath, absOrig, baseLen);
+        strcpy(outPatchedAppPath + baseLen, ".10_9_patched.app");
+    } else {
+        int n = snprintf(outPatchedAppPath, outAppSize, "%s.10_9_patched.app", absOrig);
+        if (n <= 0 || (size_t)n >= outAppSize) {
+            ATXSetError(errBuf, errSize, "Patched app path too long.");
+            return -1;
+        }
+    }
+
+    char origPlist[ATX_MAX_PATH_LEN];
+    char exeName[256];
+    int n = snprintf(origPlist, sizeof(origPlist), "%s/Contents/Info.plist", absOrig);
+    if (n <= 0 || (size_t)n >= sizeof(origPlist) ||
+        !ATXExtractPlistExecutable(origPlist, exeName, sizeof(exeName))) {
+        ATXSetError(errBuf, errSize, "Failed to read CFBundleExecutable from Info.plist.");
+        return -1;
+    }
+
+    char patchedContents[ATX_MAX_PATH_LEN];
+    char patchedMacOS[ATX_MAX_PATH_LEN];
+    char patchedPlist[ATX_MAX_PATH_LEN];
+    char origExe[ATX_MAX_PATH_LEN];
+    char origContents[ATX_MAX_PATH_LEN];
+    char origMacOS[ATX_MAX_PATH_LEN];
+
+    snprintf(patchedContents, sizeof(patchedContents), "%s/Contents", outPatchedAppPath);
+    snprintf(patchedMacOS, sizeof(patchedMacOS), "%s/Contents/MacOS", outPatchedAppPath);
+    snprintf(patchedPlist, sizeof(patchedPlist), "%s/Contents/Info.plist", outPatchedAppPath);
+    snprintf(origContents, sizeof(origContents), "%s/Contents", absOrig);
+    snprintf(origMacOS, sizeof(origMacOS), "%s/Contents/MacOS", absOrig);
+    snprintf(origExe, sizeof(origExe), "%s/Contents/MacOS/%s", absOrig, exeName);
+    char realExeName[280];
+    snprintf(realExeName, sizeof(realExeName), "%s.real", exeName);
+    n = snprintf(outExePath, outExeSize, "%s/Contents/MacOS/%s", outPatchedAppPath, realExeName);
+    if (n <= 0 || (size_t)n >= outExeSize) {
+        ATXSetError(errBuf, errSize, "Patched executable path too long.");
+        return -1;
+    }
+
+    if (ATXEnsureDir(outPatchedAppPath, errBuf, errSize) != 0 ||
+        ATXEnsureDir(patchedContents, errBuf, errSize) != 0 ||
+        ATXEnsureDir(patchedMacOS, errBuf, errSize) != 0) {
+        return -1;
+    }
+
+    if (ATXCopyFile(origPlist, patchedPlist, errBuf, errSize) != 0) {
+        return -1;
+    }
+    if (ATXPatchInfoPlistMinOS(patchedPlist, "10.9.0", errBuf, errSize) < 0) {
+        return -1;
+    }
+
+    if (ATXCopyFile(origExe, outExePath, errBuf, errSize) != 0) {
+        return -1;
+    }
+
+    DIR *cdir = opendir(origContents);
+    if (cdir != NULL) {
+        struct dirent *ent;
+        while ((ent = readdir(cdir)) != NULL) {
+            if (strcmp(ent->d_name, ".") == 0 ||
+                strcmp(ent->d_name, "..") == 0 ||
+                strcmp(ent->d_name, "MacOS") == 0 ||
+                strcmp(ent->d_name, "Info.plist") == 0 ||
+                strcmp(ent->d_name, "_CodeSignature") == 0) {
+                continue;
+            }
+            char srcItem[ATX_MAX_PATH_LEN];
+            char dstItem[ATX_MAX_PATH_LEN];
+            snprintf(srcItem, sizeof(srcItem), "%s/%s", origContents, ent->d_name);
+            snprintf(dstItem, sizeof(dstItem), "%s/%s", patchedContents, ent->d_name);
+            if (ATXReplaceSymlink(srcItem, dstItem, errBuf, errSize) != 0) {
+                closedir(cdir);
+                return -1;
+            }
+        }
+        closedir(cdir);
+    }
+
+    DIR *mdir = opendir(origMacOS);
+    if (mdir != NULL) {
+        struct dirent *ent;
+        while ((ent = readdir(mdir)) != NULL) {
+            if (strcmp(ent->d_name, ".") == 0 ||
+                strcmp(ent->d_name, "..") == 0 ||
+                strcmp(ent->d_name, exeName) == 0 ||
+                strcmp(ent->d_name, realExeName) == 0) {
+                continue;
+            }
+            char srcItem[ATX_MAX_PATH_LEN];
+            char dstItem[ATX_MAX_PATH_LEN];
+            snprintf(srcItem, sizeof(srcItem), "%s/%s", origMacOS, ent->d_name);
+            snprintf(dstItem, sizeof(dstItem), "%s/%s", patchedMacOS, ent->d_name);
+            if (ATXReplaceSymlink(srcItem, dstItem, errBuf, errSize) != 0) {
+                closedir(mdir);
+                return -1;
+            }
+        }
+        closedir(mdir);
+    }
+
+    return 0;
+}
+
+static void ATXWriteSingleQuoted(FILE *fp, const char *str)
+{
+    fputc('\'', fp);
+    for (const char *p = str; *p != '\0'; p++) {
+        if (*p == '\'') {
+            fputs("'\\''", fp);
+        } else {
+            fputc(*p, fp);
+        }
+    }
+    fputc('\'', fp);
+}
+
+int ATXWriteAppLauncherWrapper(const char *patchedAppPath,
+                               const char *dyldFwPath,
+                               const char *dyldLibPath,
+                               const char *dyldInsert,
+                               bool flatNamespace,
+                               const char *spoofOS,
+                               char *errBuf,
+                               size_t errSize)
+{
+    if (patchedAppPath == NULL || dyldFwPath == NULL || dyldLibPath == NULL || dyldInsert == NULL) {
+        ATXSetError(errBuf, errSize, "Invalid argument.");
+        return -1;
+    }
+
+    char plistPath[ATX_MAX_PATH_LEN];
+    char exeName[256];
+    int n = snprintf(plistPath, sizeof(plistPath), "%s/Contents/Info.plist", patchedAppPath);
+    if (n <= 0 || (size_t)n >= sizeof(plistPath) ||
+        !ATXExtractPlistExecutable(plistPath, exeName, sizeof(exeName))) {
+        ATXSetError(errBuf, errSize, "Failed to read CFBundleExecutable from patched Info.plist.");
+        return -1;
+    }
+
+    char wrapperPath[ATX_MAX_PATH_LEN];
+    n = snprintf(wrapperPath, sizeof(wrapperPath), "%s/Contents/MacOS/%s", patchedAppPath, exeName);
+    if (n <= 0 || (size_t)n >= sizeof(wrapperPath)) {
+        ATXSetError(errBuf, errSize, "Wrapper path too long.");
+        return -1;
+    }
+
+    FILE *fp = fopen(wrapperPath, "wb");
+    if (fp == NULL) {
+        ATXSetError(errBuf, errSize, strerror(errno));
+        return -1;
+    }
+
+    fputs("#!/bin/sh\n", fp);
+    fputs("export DYLD_FRAMEWORK_PATH=", fp);
+    ATXWriteSingleQuoted(fp, dyldFwPath);
+    fputc('\n', fp);
+    fputs("export DYLD_LIBRARY_PATH=", fp);
+    ATXWriteSingleQuoted(fp, dyldLibPath);
+    fputc('\n', fp);
+    fputs("export DYLD_INSERT_LIBRARIES=", fp);
+    ATXWriteSingleQuoted(fp, dyldInsert);
+    fputc('\n', fp);
+    if (flatNamespace) {
+        fputs("export DYLD_FORCE_FLAT_NAMESPACE=1\n", fp);
+    }
+    if (spoofOS != NULL && spoofOS[0] != '\0') {
+        fputs("export OSXFILLINS_SPOOF_OS=", fp);
+        ATXWriteSingleQuoted(fp, spoofOS);
+        fputc('\n', fp);
+    }
+    fputs("SELF_DIR=$(dirname \"$0\")\n", fp);
+    fputs("exec \"$SELF_DIR/", fp);
+    fputs(exeName, fp);
+    fputs(".real\" \"$@\"\n", fp);
+
+    if (ferror(fp) != 0 || fclose(fp) != 0) {
+        ATXSetError(errBuf, errSize, "Failed to write launcher wrapper.");
+        return -1;
+    }
+    if (chmod(wrapperPath, 0755) != 0) {
+        ATXSetError(errBuf, errSize, strerror(errno));
+        return -1;
+    }
+    return 0;
 }

@@ -103,6 +103,7 @@ make_lib_shim() {
     local fillin_dylib="$5"
     local compat_ver="$6"
     local curr_ver="$7"
+    local umbrella="${8:-}"
 
     local link_target="/${orig_rel}"
     if [ -n "$ORIG_ROOT" ]; then
@@ -115,16 +116,26 @@ make_lib_shim() {
     orig_install_name="$(get_install_name "$SDKROOT/$orig_rel")"
 
     local extra=()
-    if [ -n "$fillin_dylib" ] && [ -f "$fillin_dylib" ]; then
-        extra+=("-reexport_library" "$fillin_dylib")
+    if [ -n "$umbrella" ]; then
+        extra+=("-umbrella" "$umbrella")
+    fi
+    if [ -n "$fillin_dylib" ]; then
+        local _old_ifs="$IFS"
+        IFS=','
+        for _flib in $fillin_dylib; do
+            if [ -n "$_flib" ] && [ -f "$_flib" ]; then
+                extra+=("-reexport_library" "$_flib")
+            fi
+        done
+        IFS="$_old_ifs"
     fi
 
     "$LD64" -dylib -arch x86_64 "${LD_MIN_VER_FLAGS[@]}" -syslibroot "$SDKROOT" \
-        -install_name "$install_name" \
+        -install_name "@loader_path/osxfillins_shim_${short_id}" \
         -rpath "@loader_path" \
         -compatibility_version "$compat_ver" -current_version "$curr_ver" \
         -reexport_library "$SDKROOT/$orig_rel" \
-        "${extra[@]}" \
+        ${extra[@]+"${extra[@]}"} \
         -o "$OUT_DIR/lib/$shim_name"
 
     "$PYTHON" "$SCRIPT_DIR/patch_shim_paths.py" \
@@ -143,6 +154,7 @@ make_fw_shim() {
     local fillin_dylib="$5"
     local compat_ver="$6"
     local curr_ver="$7"
+    local umbrella="${8:-}"
 
     local fw_dir="$OUT_DIR/Frameworks/${fw_name}.framework/Versions/${version_letter}"
     mkdir -p "$fw_dir"
@@ -160,16 +172,26 @@ make_fw_shim() {
     orig_install_name="$(get_install_name "$SDKROOT/$orig_rel")"
 
     local extra=()
-    if [ -n "$fillin_dylib" ] && [ -f "$fillin_dylib" ]; then
-        extra+=("-reexport_library" "$fillin_dylib")
+    if [ -n "$umbrella" ]; then
+        extra+=("-umbrella" "$umbrella")
+    fi
+    if [ -n "$fillin_dylib" ]; then
+        local _old_ifs="$IFS"
+        IFS=','
+        for _flib in $fillin_dylib; do
+            if [ -n "$_flib" ] && [ -f "$_flib" ]; then
+                extra+=("-reexport_library" "$_flib")
+            fi
+        done
+        IFS="$_old_ifs"
     fi
 
     "$LD64" -dylib -arch x86_64 "${LD_MIN_VER_FLAGS[@]}" -syslibroot "$SDKROOT" \
-        -install_name "/System/Library/Frameworks/${fw_name}.framework/Versions/${version_letter}/${fw_name}" \
+        -install_name "@loader_path/osxfillins_shim_${short_id}" \
         -rpath "@loader_path/../../../../lib" \
         -compatibility_version "$compat_ver" -current_version "$curr_ver" \
         -reexport_library "$SDKROOT/$orig_rel" \
-        "${extra[@]}" \
+        ${extra[@]+"${extra[@]}"} \
         -o "$fw_dir/${fw_name}"
 
     "$PYTHON" "$SCRIPT_DIR/patch_shim_paths.py" \
@@ -193,7 +215,8 @@ make_lib_shim "libsystem_coreservices.dylib" "c" \
     "usr/lib/system/libsystem_c.dylib" \
     "/usr/lib/system/libsystem_coreservices.dylib" \
     "" \
-    "1.0.0" "9.0.0"
+    "1.0.0" "9.0.0" \
+    "System"
 
 make_lib_shim "libobjc.A.dylib" "obj" \
     "usr/lib/libobjc.A.dylib" \
@@ -210,7 +233,7 @@ make_lib_shim "libc++.1.dylib" "cxx" \
 # libextension.dylib (new in 10.10; hosts NSExtensionItem / NSItemProvider)
 if [ -f "$LIB_DIR/libOSXFillinsFoundation.dylib" ]; then
     "$LD64" -dylib -arch x86_64 "${LD_MIN_VER_FLAGS[@]}" -syslibroot "$SDKROOT" \
-        -install_name "/usr/lib/libextension.dylib" \
+        -install_name "@loader_path/osxfillins_shim_ext" \
         -rpath "@loader_path" \
         -compatibility_version 1.0.0 -current_version 1.0.0 \
         -reexport_library "$LIB_DIR/libOSXFillinsFoundation.dylib" \
@@ -220,7 +243,7 @@ fi
 
 # Framework shims (including CoreServices/CoreText/CoreGraphics/ImageIO/QuartzCore)
 make_fw_shim "CoreFoundation" "cf"   "A" "System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation" "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "150.0.0" "1151.16.0"
-make_fw_shim "CoreServices"   "cs"   "A" "System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices"     "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "1.0.0"   "62.0.0"
+make_fw_shim "CoreServices"   "cs"   "A" "System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices"     "$LIB_DIR/libOSXFillinsCoreFoundation.dylib,$LIB_DIR/libOSXFillinsFoundation.dylib" "1.0.0"   "62.0.0"
 make_fw_shim "CoreText"       "ct"   "A" "System/Library/Frameworks/CoreText.framework/Versions/A/CoreText"             "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "1.0.0"   "1.0.0"
 make_fw_shim "CoreGraphics"   "cg"   "A" "System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics"     "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "64.0.0"  "600.0.0"
 make_fw_shim "ImageIO"        "iio"  "A" "System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO"               "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "1.0.0"   "1.0.0"
@@ -236,7 +259,7 @@ make_fw_shim "SceneKit"       "scn"  "A" "System/Library/Frameworks/SceneKit.fra
 make_fw_shim "Security"       "sec"  "A" "System/Library/Frameworks/Security.framework/Versions/A/Security"             "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "1.0.0"   "57031.1.35"
 
 # CoreBluetooth relocated from IOBluetooth/Frameworks/CoreBluetooth in OS X 10.10
-make_fw_shim "CoreBluetooth"  "cb"   "A" "System/Library/Frameworks/IOBluetooth.framework/Versions/A/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth" "" "1.0.0" "1.0.0"
+make_fw_shim "CoreBluetooth"  "cb"   "A" "System/Library/Frameworks/IOBluetooth.framework/Versions/A/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth" "" "1.0.0" "1.0.0" "IOBluetooth"
 
 # New 10.10 frameworks with compatibility implementations
 for fw in LocalAuthentication NotificationCenter; do
@@ -248,7 +271,7 @@ for fw in LocalAuthentication NotificationCenter; do
     ln -sf "A" "$OUT_DIR/Frameworks/${fw}.framework/Versions/Current"
     ln -sf "Versions/Current/${fw}" "$OUT_DIR/Frameworks/${fw}.framework/${fw}"
     "$LD64" -dylib -arch x86_64 "${LD_MIN_VER_FLAGS[@]}" -syslibroot "$SDKROOT" \
-        -install_name "/System/Library/Frameworks/${fw}.framework/Versions/A/${fw}" \
+        -install_name "@loader_path/osxfillins_shim_${fw}" \
         -rpath "@loader_path/../../../../lib" \
         -compatibility_version 1.0.0 -current_version 1.0.0 \
         -reexport_library "$src_lib" \
@@ -272,5 +295,17 @@ with open(sys.argv[2], "w") as f:
     f.write("\n")
 PY
 rm -f "$MANIFEST_TMP"
+
+# Mirror shims/lib/ without libc++.1.dylib so non-C++/non-Swift apps do not
+# hijack private framework libc++.1.dylib copies (e.g. WebKit/JavaScriptCore).
+mkdir -p "$OUT_DIR/lib-no-cxx"
+for entry in "$OUT_DIR/lib"/*; do
+    [ -e "$entry" ] || [ -L "$entry" ] || continue
+    base="$(basename "$entry")"
+    if [ "$base" = "libc++.1.dylib" ]; then
+        continue
+    fi
+    ln -sf "../lib/$base" "$OUT_DIR/lib-no-cxx/$base"
+done
 
 echo "Done. Shims written to $OUT_DIR"

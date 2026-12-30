@@ -1,8 +1,10 @@
 #include "osxfillins_macho.h"
 
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <unistd.h>
 
 extern char **environ;
@@ -130,10 +132,66 @@ int main(int argc, char *argv[])
         return 1;
     }
 
+    char absShimsBuf[PATH_MAX];
+    char absLibBuf[PATH_MAX];
+    const char *effShimsDir = (realpath(shimsDir, absShimsBuf) != NULL) ? absShimsBuf : shimsDir;
+    const char *effLibDir = (realpath(libDir, absLibBuf) != NULL) ? absLibBuf : libDir;
+
+    char dyldFwPath[ATX_MAX_PATH_LEN];
+    char dyldLibPath[ATX_MAX_PATH_LEN];
+    char dyldInsert[ATX_MAX_PATH_LEN];
+    snprintf(dyldFwPath, sizeof(dyldFwPath), "%s/Frameworks", effShimsDir);
+    if (!(info.linksLibCpp || info.isSwiftBinary)) {
+        char noCxxDir[ATX_MAX_PATH_LEN];
+        snprintf(noCxxDir, sizeof(noCxxDir), "%s/lib-no-cxx", effShimsDir);
+        if (access(noCxxDir, R_OK | X_OK) == 0) {
+            snprintf(dyldLibPath, sizeof(dyldLibPath), "%s:%s", noCxxDir, effLibDir);
+        } else {
+            snprintf(dyldLibPath, sizeof(dyldLibPath), "%s/lib:%s", effShimsDir, effLibDir);
+        }
+    } else {
+        snprintf(dyldLibPath, sizeof(dyldLibPath), "%s/lib:%s", effShimsDir, effLibDir);
+    }
+    snprintf(dyldInsert, sizeof(dyldInsert), "%s/libOSXFillins.dylib", effLibDir);
+
+    struct stat targetStat;
+    bool isAppBundle = (stat(targetArg, &targetStat) == 0 && S_ISDIR(targetStat.st_mode));
+
     if (patchMinOS) {
         char patchPath[ATX_MAX_PATH_LEN];
+        char patchedAppPath[ATX_MAX_PATH_LEN];
+        bool isShadowAppBundle = false;
         if (inPlace) {
             snprintf(patchPath, sizeof(patchPath), "%s", resolvedExe);
+            if (isAppBundle) {
+                char plistPath[ATX_MAX_PATH_LEN];
+                snprintf(plistPath, sizeof(plistPath), "%s/Contents/Info.plist", targetArg);
+                int prc = ATXPatchInfoPlistMinOS(plistPath, "10.9.0", errBuf, sizeof(errBuf));
+                if (prc < 0) {
+                    fprintf(stderr, "error: failed to patch Info.plist: %s\n", errBuf);
+                    return 1;
+                }
+                if (prc > 0) {
+                    printf("patched_info_plist: %s -> 10.9.0\n", plistPath);
+                }
+            }
+        } else if (isAppBundle) {
+            if (ATXPreparePatchedAppBundle(targetArg,
+                                           patchedAppPath, sizeof(patchedAppPath),
+                                           patchPath, sizeof(patchPath),
+                                           errBuf, sizeof(errBuf)) != 0) {
+                fprintf(stderr, "error: failed to prepare patched app bundle: %s\n", errBuf);
+                return 1;
+            }
+            if (ATXWriteAppLauncherWrapper(patchedAppPath,
+                                           dyldFwPath, dyldLibPath, dyldInsert,
+                                           flatNamespace, spoofOS,
+                                           errBuf, sizeof(errBuf)) != 0) {
+                fprintf(stderr, "error: failed to write app launcher wrapper: %s\n", errBuf);
+                return 1;
+            }
+            printf("patched_app_bundle: %s\n", patchedAppPath);
+            isShadowAppBundle = true;
         } else {
             snprintf(patchPath, sizeof(patchPath), "%s.10_9_patched", resolvedExe);
             if (ATXCopyFile(resolvedExe, patchPath, errBuf, sizeof(errBuf)) != 0) {
@@ -156,6 +214,9 @@ int main(int argc, char *argv[])
             snprintf(resolvedExe, sizeof(resolvedExe), "%s", patchPath);
         } else {
             printf("patched_min_os: unchanged (already <= 10.9.0)\n");
+            if (isShadowAppBundle) {
+                snprintf(resolvedExe, sizeof(resolvedExe), "%s", patchPath);
+            }
         }
         if (inspectOnly) {
             if (ATXInspectMachO(resolvedExe, &info, errBuf, sizeof(errBuf)) != 0) {
@@ -169,13 +230,6 @@ int main(int argc, char *argv[])
         ATXPrintReport(&info);
         return 0;
     }
-
-    char dyldFwPath[ATX_MAX_PATH_LEN];
-    char dyldLibPath[ATX_MAX_PATH_LEN];
-    char dyldInsert[ATX_MAX_PATH_LEN];
-    snprintf(dyldFwPath, sizeof(dyldFwPath), "%s/Frameworks", shimsDir);
-    snprintf(dyldLibPath, sizeof(dyldLibPath), "%s/lib:%s", shimsDir, libDir);
-    snprintf(dyldInsert, sizeof(dyldInsert), "%s/libOSXFillins.dylib", libDir);
 
     if (dryRun) {
         ATXPrintReport(&info);

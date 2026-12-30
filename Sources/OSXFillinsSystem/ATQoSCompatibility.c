@@ -190,25 +190,32 @@ static void ATApplySchedulingHint(qos_class_t qosClass, int relPri)
 
 static void ATRecomputeEffectiveQoSLocked(ATThreadQoSEntry *entry)
 {
+    bool hasOverride = false;
     qos_class_t bestQoS = entry->baseQoS;
     int bestRelPri = entry->baseRelPri;
-    int bestRank = ATQoSClassRank(bestQoS);
+    int bestRank = -1;
 
     struct pthread_override_s *ov = gATOverridesList;
     while (ov != NULL) {
         if (pthread_equal(ov->target, entry->thread)) {
             int rank = ATQoSClassRank(ov->qosClass);
-            if (rank > bestRank || (rank == bestRank && ov->relPri > bestRelPri)) {
+            if (!hasOverride || rank > bestRank || (rank == bestRank && ov->relPri > bestRelPri)) {
                 bestQoS = ov->qosClass;
                 bestRelPri = ov->relPri;
                 bestRank = rank;
+                hasOverride = true;
             }
         }
         ov = ov->next;
     }
 
-    entry->effectiveQoS = bestQoS;
-    entry->effectiveRelPri = bestRelPri;
+    if (hasOverride) {
+        entry->effectiveQoS = bestQoS;
+        entry->effectiveRelPri = bestRelPri;
+    } else {
+        entry->effectiveQoS = entry->baseQoS;
+        entry->effectiveRelPri = entry->baseRelPri;
+    }
 }
 
 qos_class_t qos_class_main(void)

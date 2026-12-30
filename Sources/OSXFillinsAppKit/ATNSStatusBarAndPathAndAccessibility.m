@@ -19,11 +19,19 @@ NSString * const kCIInputNoiseReductionSharpnessAmountKey = @"inputNoiseReductio
 
 /* NSStatusBarButton & NSStatusItem.button */
 
-@implementation NSStatusBarButton
+static char ATNSStatusBarButtonAppearsDisabledKey;
+
+@implementation NSStatusBarButton (ATOSXFillins)
+
+- (BOOL)appearsDisabled
+{
+    NSNumber *val = objc_getAssociatedObject(self, &ATNSStatusBarButtonAppearsDisabledKey);
+    return val != nil && [val boolValue];
+}
 
 - (void)setAppearsDisabled:(BOOL)appearsDisabled
 {
-    _appearsDisabled = appearsDisabled;
+    objc_setAssociatedObject(self, &ATNSStatusBarButtonAppearsDisabledKey, @(appearsDisabled), OBJC_ASSOCIATION_RETAIN);
     [self setAlphaValue:appearsDisabled ? 0.45 : 1.0];
 }
 
@@ -39,13 +47,25 @@ static char ATNSStatusItemButtonKey;
     if (button == nil) {
         CGFloat height = [[self statusBar] thickness];
         if (height <= 0.0) height = 22.0;
-        button = [[NSStatusBarButton alloc] initWithFrame:NSMakeRect(0.0, 0.0, height, height)];
+        CGFloat width = MAX(height, 36.0);
+        Class btnClass = NSClassFromString(@"NSStatusBarButton") ?: [NSButton class];
+        button = [[btnClass alloc] initWithFrame:NSMakeRect(0.0, 0.0, width, height)];
         [button setBezelStyle:NSTexturedRoundedBezelStyle];
         [button setBordered:NO];
+        [button setTarget:self];
+        [button setAction:@selector(ATStatusBarButtonClicked:)];
         objc_setAssociatedObject(self, &ATNSStatusItemButtonKey, button, OBJC_ASSOCIATION_RETAIN);
         [self setView:button];
     }
     return button;
+}
+
+- (void)ATStatusBarButtonClicked:(__unused id)sender
+{
+    NSMenu *menu = [self menu];
+    if (menu != nil) {
+        [self popUpStatusItemMenu:menu];
+    }
 }
 
 @end

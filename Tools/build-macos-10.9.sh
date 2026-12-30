@@ -104,7 +104,7 @@ clang -arch x86_64 -isysroot "$SDK109" -mmacosx-version-min=10.9 -dynamiclib \
     -Wl,-reexport_library,build/lib/libOSXFillinsFoundation.dylib \
     -Wl,-reexport_library,build/lib/libOSXFillinsAppKit.dylib \
     -Wl,-reexport_library,build/lib/libOSXFillinsSwiftSupport.dylib \
-    -lobjc -framework Foundation \
+    -lobjc -framework Foundation -framework CoreFoundation \
     -o build/lib/libOSXFillins.dylib
 
 clang $COMMON_C Tools/osxfillins-run/osxfillins_macho.c Tools/osxfillins-run/main.c \
@@ -119,13 +119,13 @@ clang $COMMON_C -ISources/OSXFillinsSystem -ISources/OSXFillinsSwiftSupport \
     build/lib/libOSXFillinsSystem.dylib build/lib/libOSXFillinsSwiftSupport.dylib \
     -Wl,-rpath,"$ROOT_DIR/build/lib" \
     -lm -lpthread -o build/native/test_system_c
-./build/native/test_system_c
+(unset DYLD_INSERT_LIBRARIES DYLD_FORCE_FLAT_NAMESPACE; ./build/native/test_system_c)
 
 clang $COMMON_C -ITools/osxfillins-run \
     Tests/NativeTests/test_osxfillins_run.c \
     Tools/osxfillins-run/osxfillins_macho.c \
     -o build/native/test_osxfillins_run
-./build/native/test_osxfillins_run ./build/lib/osxfillins-run
+(unset DYLD_INSERT_LIBRARIES DYLD_FORCE_FLAT_NAMESPACE; ./build/native/test_osxfillins_run ./build/lib/osxfillins-run)
 
 echo ""
 echo "OS X 10.9 BUILD & NATIVE TESTS COMPLETE!"

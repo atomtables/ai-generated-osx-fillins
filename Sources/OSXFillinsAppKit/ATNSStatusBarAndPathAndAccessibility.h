@@ -3,6 +3,9 @@
 
 /* NSStatusBarButton & NSStatusItem.button */
 @interface NSStatusBarButton : NSButton
+@end
+
+@interface NSStatusBarButton (ATOSXFillins)
 @property (nonatomic) BOOL appearsDisabled;
 @end
 
