@@ -139,6 +139,111 @@
 			remoteGlobalIDString = AA0000000000000000000143;
 			remoteInfo = OSXFillins;
 		};
+		AA0000000000000000000201 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA00000000000000000000A9;
+			remoteInfo = OSXFillinsFoundation;
+		};
+		AA0000000000000000000203 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA000000000000000000007E;
+			remoteInfo = OSXFillinsSystem;
+		};
+		AA0000000000000000000211 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA000000000000000000007E;
+			remoteInfo = OSXFillinsSystem;
+		};
+		AA0000000000000000000213 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000000000000090;
+			remoteInfo = OSXFillinsCoreFoundation;
+		};
+		AA0000000000000000000215 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA00000000000000000000A9;
+			remoteInfo = OSXFillinsFoundation;
+		};
+		AA0000000000000000000217 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA00000000000000000000C9;
+			remoteInfo = OSXFillinsAppKit;
+		};
+		AA0000000000000000000219 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA00000000000000000000E0;
+			remoteInfo = OSXFillinsCoreData;
+		};
+		AA000000000000000000021B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA00000000000000000000EB;
+			remoteInfo = OSXFillinsAVFoundation;
+		};
+		AA000000000000000000021D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA00000000000000000000F6;
+			remoteInfo = OSXFillinsCoreLocation;
+		};
+		AA000000000000000000021F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000000000000101;
+			remoteInfo = OSXFillinsCoreWLAN;
+		};
+		AA0000000000000000000221 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA000000000000000000010C;
+			remoteInfo = OSXFillinsSpriteKit;
+		};
+		AA0000000000000000000223 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000000000000118;
+			remoteInfo = OSXFillinsSceneKit;
+		};
+		AA0000000000000000000225 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000000000000124;
+			remoteInfo = OSXFillinsLocalAuth;
+		};
+		AA0000000000000000000227 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA000000000000000000012D;
+			remoteInfo = OSXFillinsNotificationCenter;
+		};
+		AA0000000000000000000229 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA000000000000000000017B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000000000000137;
+			remoteInfo = OSXFillinsSwiftSupport;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
@@ -854,6 +959,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				AA0000000000000000000202 /* PBXTargetDependency */,
 			);
 			name = OSXFillinsAppKit;
 			productName = OSXFillinsAppKit;
@@ -998,6 +1104,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				AA0000000000000000000204 /* PBXTargetDependency */,
 			);
 			name = OSXFillinsSwiftSupport;
 			productName = OSXFillinsSwiftSupport;
@@ -1014,6 +1121,19 @@
 			buildRules = (
 			);
 			dependencies = (
+				AA0000000000000000000212 /* PBXTargetDependency */,
+				AA0000000000000000000214 /* PBXTargetDependency */,
+				AA0000000000000000000216 /* PBXTargetDependency */,
+				AA0000000000000000000218 /* PBXTargetDependency */,
+				AA000000000000000000021A /* PBXTargetDependency */,
+				AA000000000000000000021C /* PBXTargetDependency */,
+				AA000000000000000000021E /* PBXTargetDependency */,
+				AA0000000000000000000220 /* PBXTargetDependency */,
+				AA0000000000000000000222 /* PBXTargetDependency */,
+				AA0000000000000000000224 /* PBXTargetDependency */,
+				AA0000000000000000000226 /* PBXTargetDependency */,
+				AA0000000000000000000228 /* PBXTargetDependency */,
+				AA000000000000000000022A /* PBXTargetDependency */,
 			);
 			name = OSXFillins;
 			productName = OSXFillins;
@@ -1290,6 +1410,81 @@
 			target = AA0000000000000000000143 /* OSXFillins */;
 			targetProxy = AA000000000000000000017C /* PBXContainerItemProxy */;
 		};
+		AA0000000000000000000202 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA00000000000000000000A9 /* OSXFillinsFoundation */;
+			targetProxy = AA0000000000000000000201 /* PBXContainerItemProxy */;
+		};
+		AA0000000000000000000204 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA000000000000000000007E /* OSXFillinsSystem */;
+			targetProxy = AA0000000000000000000203 /* PBXContainerItemProxy */;
+		};
+		AA0000000000000000000212 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA000000000000000000007E /* OSXFillinsSystem */;
+			targetProxy = AA0000000000000000000211 /* PBXContainerItemProxy */;
+		};
+		AA0000000000000000000214 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000000000000090 /* OSXFillinsCoreFoundation */;
+			targetProxy = AA0000000000000000000213 /* PBXContainerItemProxy */;
+		};
+		AA0000000000000000000216 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA00000000000000000000A9 /* OSXFillinsFoundation */;
+			targetProxy = AA0000000000000000000215 /* PBXContainerItemProxy */;
+		};
+		AA0000000000000000000218 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA00000000000000000000C9 /* OSXFillinsAppKit */;
+			targetProxy = AA0000000000000000000217 /* PBXContainerItemProxy */;
+		};
+		AA000000000000000000021A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA00000000000000000000E0 /* OSXFillinsCoreData */;
+			targetProxy = AA0000000000000000000219 /* PBXContainerItemProxy */;
+		};
+		AA000000000000000000021C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA00000000000000000000EB /* OSXFillinsAVFoundation */;
+			targetProxy = AA000000000000000000021B /* PBXContainerItemProxy */;
+		};
+		AA000000000000000000021E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA00000000000000000000F6 /* OSXFillinsCoreLocation */;
+			targetProxy = AA000000000000000000021D /* PBXContainerItemProxy */;
+		};
+		AA0000000000000000000220 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000000000000101 /* OSXFillinsCoreWLAN */;
+			targetProxy = AA000000000000000000021F /* PBXContainerItemProxy */;
+		};
+		AA0000000000000000000222 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA000000000000000000010C /* OSXFillinsSpriteKit */;
+			targetProxy = AA0000000000000000000221 /* PBXContainerItemProxy */;
+		};
+		AA0000000000000000000224 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000000000000118 /* OSXFillinsSceneKit */;
+			targetProxy = AA0000000000000000000223 /* PBXContainerItemProxy */;
+		};
+		AA0000000000000000000226 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000000000000124 /* OSXFillinsLocalAuth */;
+			targetProxy = AA0000000000000000000225 /* PBXContainerItemProxy */;
+		};
+		AA0000000000000000000228 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA000000000000000000012D /* OSXFillinsNotificationCenter */;
+			targetProxy = AA0000000000000000000227 /* PBXContainerItemProxy */;
+		};
+		AA000000000000000000022A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000000000000137 /* OSXFillinsSwiftSupport */;
+			targetProxy = AA0000000000000000000229 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -1301,7 +1496,24 @@
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1319,7 +1531,24 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1337,7 +1566,24 @@
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1355,7 +1601,24 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1373,7 +1636,24 @@
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1391,7 +1671,24 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1404,12 +1701,32 @@
 		AA00000000000000000000DD /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				OTHER_LDFLAGS = (
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsFoundation.dylib",
+				);
 				CLANG_ENABLE_OBJC_ARC = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1423,11 +1740,31 @@
 		AA00000000000000000000DE /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				OTHER_LDFLAGS = (
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsFoundation.dylib",
+				);
 				CLANG_ENABLE_OBJC_ARC = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1445,7 +1782,24 @@
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1463,7 +1817,24 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1481,7 +1852,24 @@
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1499,7 +1887,24 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1517,7 +1922,24 @@
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1535,7 +1957,24 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1553,7 +1992,24 @@
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1571,7 +2027,24 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1589,7 +2062,24 @@
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1607,7 +2097,24 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1625,7 +2132,24 @@
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1643,7 +2167,24 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1661,7 +2202,24 @@
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1679,7 +2237,24 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1697,7 +2272,24 @@
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1715,7 +2307,24 @@
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1728,12 +2337,32 @@
 		AA0000000000000000000140 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				OTHER_LDFLAGS = (
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsSystem.dylib",
+				);
 				CLANG_ENABLE_OBJC_ARC = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1747,11 +2376,31 @@
 		AA0000000000000000000141 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				OTHER_LDFLAGS = (
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsSystem.dylib",
+				);
 				CLANG_ENABLE_OBJC_ARC = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1764,12 +2413,37 @@
 		AA0000000000000000000149 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				OTHER_LDFLAGS = (
+					"-Wl,-rpath,@loader_path",
+					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsSystem.dylib",
+					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsCoreFoundation.dylib",
+					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsFoundation.dylib",
+					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsAppKit.dylib",
+					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsSwiftSupport.dylib",
+				);
 				CLANG_ENABLE_OBJC_ARC = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1783,11 +2457,36 @@
 		AA000000000000000000014A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				OTHER_LDFLAGS = (
+					"-Wl,-rpath,@loader_path",
+					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsSystem.dylib",
+					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsCoreFoundation.dylib",
+					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsFoundation.dylib",
+					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsAppKit.dylib",
+					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsSwiftSupport.dylib",
+				);
 				CLANG_ENABLE_OBJC_ARC = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = "mh_dylib";
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
@@ -1802,7 +2501,24 @@
 			buildSettings = {
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_NAME = "osxfillins-run";
 				SDKROOT = macosx10.9;
@@ -1813,7 +2529,24 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				GCC_C_LANGUAGE_STANDARD = gnu99;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_NAME = "osxfillins-run";
 				SDKROOT = macosx10.9;
@@ -1823,9 +2556,41 @@
 		AA0000000000000000000178 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				OTHER_LDFLAGS = (
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillins.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsCoreData.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsAVFoundation.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsCoreLocation.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsCoreWLAN.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsSpriteKit.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsSceneKit.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsLocalAuth.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsNotificationCenter.dylib",
+				);
 				CLANG_ENABLE_OBJC_ARC = YES;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/../../..";
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@loader_path/../../..",
+					"$(BUILT_PRODUCTS_DIR)",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1837,9 +2602,41 @@
 		AA0000000000000000000179 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				OTHER_LDFLAGS = (
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillins.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsCoreData.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsAVFoundation.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsCoreLocation.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsCoreWLAN.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsSpriteKit.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsSceneKit.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsLocalAuth.dylib",
+					"$(BUILT_PRODUCTS_DIR)/libOSXFillinsNotificationCenter.dylib",
+				);
 				CLANG_ENABLE_OBJC_ARC = YES;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @loader_path/../../..";
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@loader_path/../../..",
+					"$(BUILT_PRODUCTS_DIR)",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1853,7 +2650,24 @@
 			buildSettings = {
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx10.9;
@@ -1865,7 +2679,24 @@
 			buildSettings = {
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				HEADER_SEARCH_PATHS = ("$(SRCROOT)/Sources/OSXFillins" "$(SRCROOT)/Sources/OSXFillinsCommon" "$(SRCROOT)/Sources/OSXFillinsSystem" "$(SRCROOT)/Sources/OSXFillinsCoreFoundation" "$(SRCROOT)/Sources/OSXFillinsFoundation" "$(SRCROOT)/Sources/OSXFillinsAppKit" "$(SRCROOT)/Sources/OSXFillinsCoreData" "$(SRCROOT)/Sources/OSXFillinsAVFoundation" "$(SRCROOT)/Sources/OSXFillinsCoreLocation" "$(SRCROOT)/Sources/OSXFillinsCoreWLAN" "$(SRCROOT)/Sources/OSXFillinsSpriteKit" "$(SRCROOT)/Sources/OSXFillinsSceneKit" "$(SRCROOT)/Sources/OSXFillinsLocalAuth" "$(SRCROOT)/Sources/OSXFillinsNotificationCenter" "$(SRCROOT)/Sources/OSXFillinsSwiftSupport" "$(SRCROOT)/Tools/osxfillins-run");
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillins",
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsSystem",
+					"$(SRCROOT)/Sources/OSXFillinsCoreFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsAppKit",
+					"$(SRCROOT)/Sources/OSXFillinsCoreData",
+					"$(SRCROOT)/Sources/OSXFillinsAVFoundation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreLocation",
+					"$(SRCROOT)/Sources/OSXFillinsCoreWLAN",
+					"$(SRCROOT)/Sources/OSXFillinsSpriteKit",
+					"$(SRCROOT)/Sources/OSXFillinsSceneKit",
+					"$(SRCROOT)/Sources/OSXFillinsLocalAuth",
+					"$(SRCROOT)/Sources/OSXFillinsNotificationCenter",
+					"$(SRCROOT)/Sources/OSXFillinsSwiftSupport",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx10.9;

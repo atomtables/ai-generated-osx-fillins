@@ -77,6 +77,10 @@ def main():
                 if bid not in target_ids:
                     errors.append(f"Scheme {fn} BlueprintIdentifier {bid} not found in PBXNativeTarget section")
 
+    # 7. Ensure no space-separated quoted items inside OpenStep (...) arrays
+    if re.search(r'"\s+"', text):
+        errors.append("Found space-separated quoted array items (missing commas) in project.pbxproj")
+
     if errors:
         print(f"FAIL ({len(errors)} issues):")
         for e in errors:

@@ -2,6 +2,8 @@
 set -euo pipefail
 
 # Builds two-level namespace Mach-O proxy framework and library shims for OS X 10.9.
+# Works natively on both OS X 10.9 Mavericks (Xcode 5 ld, otool, Python 2.7/3)
+# and Linux cross-compilation hosts (ld64.lld-19, llvm-otool-19, python3).
 #
 # To avoid DYLD_FRAMEWORK_PATH / DYLD_LIBRARY_PATH self-recursion traps on real
 # OS X 10.9 dyld:
@@ -22,15 +24,47 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 SDKROOT="${SDKROOT:-}"
+if [ -z "$SDKROOT" ] && command -v xcrun >/dev/null 2>&1; then
+    SDKROOT="$(xcrun --sdk macosx10.9 --show-sdk-path 2>/dev/null || xcrun --show-sdk-path 2>/dev/null || true)"
+fi
 if [ -z "$SDKROOT" ]; then
     echo "error: set SDKROOT to a MacOSX10.9.sdk directory" >&2
     exit 1
 fi
 
-LD64="${LD64:-ld64.lld-19}"
-if ! command -v "$LD64" >/dev/null 2>&1; then
-    LD64="ld"
+if [ -z "${LD64:-}" ]; then
+    if command -v ld64.lld-19 >/dev/null 2>&1; then
+        LD64="ld64.lld-19"
+    else
+        LD64="ld"
+    fi
 fi
+
+if [ -z "${OTOOL:-}" ]; then
+    if command -v llvm-otool-19 >/dev/null 2>&1; then
+        OTOOL="llvm-otool-19"
+    else
+        OTOOL="otool"
+    fi
+fi
+
+if [ -z "${PYTHON:-}" ]; then
+    if command -v python3 >/dev/null 2>&1; then
+        PYTHON="python3"
+    else
+        PYTHON="python"
+    fi
+fi
+
+# ld64.lld uses -platform_version; Apple Xcode 5 ld uses -macosx_version_min.
+case "$LD64" in
+    *lld*)
+        LD_MIN_VER_FLAGS=(-platform_version macos 10.9 10.9)
+        ;;
+    *)
+        LD_MIN_VER_FLAGS=(-macosx_version_min 10.9)
+        ;;
+esac
 
 OUT_DIR="${OUT_DIR:-$ROOT_DIR/shims}"
 LIB_DIR="${LIB_DIR:-$ROOT_DIR/build/lib}"
@@ -58,7 +92,7 @@ record_manifest() {
 
 get_install_name() {
     local sdk_bin="$1"
-    llvm-otool-19 -D "$sdk_bin" | awk 'NR==2 {print $1}'
+    "$OTOOL" -D "$sdk_bin" | awk '!/:/ && /^[[:space:]]*[\/@]/ {print $1; exit}'
 }
 
 make_lib_shim() {
@@ -85,7 +119,7 @@ make_lib_shim() {
         extra+=("-reexport_library" "$fillin_dylib")
     fi
 
-    "$LD64" -dylib -arch x86_64 -platform_version macos 10.9 10.9 -syslibroot "$SDKROOT" \
+    "$LD64" -dylib -arch x86_64 "${LD_MIN_VER_FLAGS[@]}" -syslibroot "$SDKROOT" \
         -install_name "$install_name" \
         -rpath "@loader_path" \
         -compatibility_version "$compat_ver" -current_version "$curr_ver" \
@@ -93,7 +127,7 @@ make_lib_shim() {
         "${extra[@]}" \
         -o "$OUT_DIR/lib/$shim_name"
 
-    python3 "$SCRIPT_DIR/patch_shim_paths.py" \
+    "$PYTHON" "$SCRIPT_DIR/patch_shim_paths.py" \
         "$OUT_DIR/lib/$shim_name" \
         "$orig_install_name" \
         "@loader_path/../o/${short_id}.d"
@@ -130,7 +164,7 @@ make_fw_shim() {
         extra+=("-reexport_library" "$fillin_dylib")
     fi
 
-    "$LD64" -dylib -arch x86_64 -platform_version macos 10.9 10.9 -syslibroot "$SDKROOT" \
+    "$LD64" -dylib -arch x86_64 "${LD_MIN_VER_FLAGS[@]}" -syslibroot "$SDKROOT" \
         -install_name "/System/Library/Frameworks/${fw_name}.framework/Versions/${version_letter}/${fw_name}" \
         -rpath "@loader_path/../../../../lib" \
         -compatibility_version "$compat_ver" -current_version "$curr_ver" \
@@ -138,7 +172,7 @@ make_fw_shim() {
         "${extra[@]}" \
         -o "$fw_dir/${fw_name}"
 
-    python3 "$SCRIPT_DIR/patch_shim_paths.py" \
+    "$PYTHON" "$SCRIPT_DIR/patch_shim_paths.py" \
         "$fw_dir/${fw_name}" \
         "$orig_install_name" \
         "@loader_path/../../../../o/${short_id}.d"
@@ -175,7 +209,7 @@ make_lib_shim "libc++.1.dylib" "cxx" \
 
 # libextension.dylib (new in 10.10; hosts NSExtensionItem / NSItemProvider)
 if [ -f "$LIB_DIR/libOSXFillinsFoundation.dylib" ]; then
-    "$LD64" -dylib -arch x86_64 -platform_version macos 10.9 10.9 -syslibroot "$SDKROOT" \
+    "$LD64" -dylib -arch x86_64 "${LD_MIN_VER_FLAGS[@]}" -syslibroot "$SDKROOT" \
         -install_name "/usr/lib/libextension.dylib" \
         -rpath "@loader_path" \
         -compatibility_version 1.0.0 -current_version 1.0.0 \
@@ -213,7 +247,7 @@ for fw in LocalAuthentication NotificationCenter; do
     mkdir -p "$fw_dir"
     ln -sf "A" "$OUT_DIR/Frameworks/${fw}.framework/Versions/Current"
     ln -sf "Versions/Current/${fw}" "$OUT_DIR/Frameworks/${fw}.framework/${fw}"
-    "$LD64" -dylib -arch x86_64 -platform_version macos 10.9 10.9 -syslibroot "$SDKROOT" \
+    "$LD64" -dylib -arch x86_64 "${LD_MIN_VER_FLAGS[@]}" -syslibroot "$SDKROOT" \
         -install_name "/System/Library/Frameworks/${fw}.framework/Versions/A/${fw}" \
         -rpath "@loader_path/../../../../lib" \
         -compatibility_version 1.0.0 -current_version 1.0.0 \
@@ -223,17 +257,17 @@ for fw in LocalAuthentication NotificationCenter; do
 done
 
 # Emit JSON manifest mapping shims/o/<id>.d -> relative path inside MacOSX10.9.sdk
-python3 - "$MANIFEST_TMP" "$OUT_DIR/o/manifest.json" <<'PY'
+"$PYTHON" - "$MANIFEST_TMP" "$OUT_DIR/o/manifest.json" <<'PY'
 import json, sys
 mapping = {}
-with open(sys.argv[1], "r", encoding="utf-8") as f:
+with open(sys.argv[1], "r") as f:
     for line in f:
         line = line.strip()
         if not line:
             continue
         k, v = line.split("\t", 1)
         mapping[k] = v
-with open(sys.argv[2], "w", encoding="utf-8") as f:
+with open(sys.argv[2], "w") as f:
     json.dump(mapping, f, indent=2, sort_keys=True)
     f.write("\n")
 PY

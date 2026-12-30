@@ -1,5 +1,8 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """Rewrites LC_LOAD_DYLIB / LC_REEXPORT_DYLIB paths in a Mach-O 64 shim in place.
+
+Compatible with both Python 2.7 (stock OS X 10.9 Mavericks /usr/bin/python)
+and Python 3.x.
 
 Replaces an exact system install name (e.g.
 '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation') with a
@@ -8,6 +11,7 @@ original string, zero-padding the remainder without shifting any segments or
 changing cmdsize. Never modifies LC_ID_DYLIB.
 """
 
+from __future__ import print_function
 import struct
 import sys
 
@@ -18,43 +22,43 @@ LC_LOAD_WEAK_DYLIB = 0x80000018
 LC_LAZY_LOAD_DYLIB = 0x00000020
 LC_LOAD_UPWARD_DYLIB = 0x80000023
 
-PATCHABLE_CMDS = {
+PATCHABLE_CMDS = set([
     LC_LOAD_DYLIB,
     LC_REEXPORT_DYLIB,
     LC_LOAD_WEAK_DYLIB,
     LC_LAZY_LOAD_DYLIB,
     LC_LOAD_UPWARD_DYLIB,
-}
+])
 
 
-def patch_macho64_dylib_path(path: str, old_str: str, new_str: str) -> int:
-    old_b = old_str.encode("utf-8")
-    new_b = new_str.encode("utf-8")
+def patch_macho64_dylib_path(path, old_str, new_str):
+    old_b = old_str.encode("utf-8") if not isinstance(old_str, bytes) else old_str
+    new_b = new_str.encode("utf-8") if not isinstance(new_str, bytes) else new_str
 
     with open(path, "rb") as f:
         data = bytearray(f.read())
 
     if len(data) < 32:
-        raise ValueError(f"{path}: file too small for Mach-O 64 header")
+        raise ValueError("%s: file too small for Mach-O 64 header" % path)
 
     magic, _cputype, _cpusubtype, _filetype, ncmds, sizeofcmds, _flags, _reserved = struct.unpack_from(
         "<IIIIIIII", data, 0
     )
     if magic != MH_MAGIC_64:
-        raise ValueError(f"{path}: expected MH_MAGIC_64 (0xfeedfacf), got {hex(magic)}")
+        raise ValueError("%s: expected MH_MAGIC_64 (0xfeedfacf), got %s" % (path, hex(magic)))
 
     offset = 32
     end = 32 + sizeofcmds
     if end > len(data):
-        raise ValueError(f"{path}: sizeofcmds exceeds file size")
+        raise ValueError("%s: sizeofcmds exceeds file size" % path)
 
     replaced = 0
     for _ in range(ncmds):
         if offset + 8 > end:
-            raise ValueError(f"{path}: truncated load command header at offset {offset}")
+            raise ValueError("%s: truncated load command header at offset %d" % (path, offset))
         cmd, cmdsize = struct.unpack_from("<II", data, offset)
         if cmdsize < 8 or offset + cmdsize > end:
-            raise ValueError(f"{path}: invalid cmdsize {cmdsize} at offset {offset}")
+            raise ValueError("%s: invalid cmdsize %d at offset %d" % (path, cmdsize, offset))
 
         if cmd in PATCHABLE_CMDS and cmdsize >= 24:
             str_offset = struct.unpack_from("<I", data, offset + 8)[0]
@@ -68,25 +72,27 @@ def patch_macho64_dylib_path(path: str, old_str: str, new_str: str) -> int:
                     max_len = (slot_end - slot_start) - 1  # reserve trailing NUL
                     if len(new_b) > max_len:
                         raise ValueError(
-                            f"{path}: replacement '{new_str}' ({len(new_b)}B) exceeds "
-                            f"load command slot ({max_len}B) for '{old_str}'"
+                            "%s: replacement '%s' (%dB) exceeds load command slot (%dB) for '%s'"
+                            % (path, new_str, len(new_b), max_len, old_str)
                         )
-                    data[slot_start:slot_end] = new_b + b"\x00" * ((slot_end - slot_start) - len(new_b))
+                    padded = new_b + (b"\x00" * ((slot_end - slot_start) - len(new_b)))
+                    data[slot_start:slot_end] = bytearray(padded)
                     replaced += 1
 
         offset += cmdsize
 
     if replaced == 0:
-        raise ValueError(f"{path}: no LC_LOAD/REEXPORT_DYLIB matching '{old_str}' found")
+        raise ValueError("%s: no LC_LOAD/REEXPORT_DYLIB matching '%s' found" % (path, old_str))
 
     with open(path, "wb") as f:
         f.write(data)
     return replaced
 
 
-def main() -> int:
+def main():
     if len(sys.argv) != 4:
-        print(f"usage: {sys.argv[0]} <shim-macho64> <old-install-name> <new-loader-path>", file=sys.stderr)
+        print("usage: %s <shim-macho64> <old-install-name> <new-loader-path>" % sys.argv[0],
+              file=sys.stderr)
         return 2
     path, old_str, new_str = sys.argv[1], sys.argv[2], sys.argv[3]
     count = patch_macho64_dylib_path(path, old_str, new_str)
