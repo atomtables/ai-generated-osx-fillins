@@ -115,11 +115,11 @@ clang -arch x86_64 -isysroot "$SDK109" -mmacosx-version-min=10.9 -dynamiclib \
     -o build/lib/libOSXFillinsAudioToolbox.dylib
 
 mkdir -p build/obj/CFNetwork
-clang $COMMON_C -ISources/OSXFillinsCFNetwork -c Sources/OSXFillinsCFNetwork/ATCFNetworkCompatibility.c -o build/obj/CFNetwork/ATCFNetworkCompatibility.o
-clang -arch x86_64 -isysroot "$SDK109" -mmacosx-version-min=10.9 -dynamiclib \
+clang -arch x86_64 -isysroot "$SDK109" -mmacosx-version-min=10.9 -fno-objc-arc -fvisibility=hidden \
+    -dynamiclib Sources/OSXFillinsCFNetwork/ATCFNetworkCompatibility.m \
     -install_name @rpath/libOSXFillinsCFNetwork.dylib -compatibility_version 1.0.0 -current_version 1.0.0 \
-    build/obj/CFNetwork/*.o -framework Foundation \
-    -Wl,-reexported_symbols_list,"$ROOT_DIR/Sources/OSXFillinsCFNetwork/CFNetworkReexports.exp" \
+    -framework Foundation -framework CoreFoundation -framework Security -framework CFNetwork \
+    -Wl,-reexported_symbols_list,"$ROOT_DIR/Sources/OSXFillinsCFNetwork/ATCFNetworkReexports.exp" \
     -o build/lib/libOSXFillinsCFNetwork.dylib
 
 clang $COMMON_C -ISources/OSXFillinsSwiftSupport -c Sources/OSXFillinsSwiftSupport/ATSwiftCompilerRT.c -o build/obj/SwiftSupport/ATSwiftCompilerRT.o

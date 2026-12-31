@@ -7,8 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		33AADC4730E6CC1400BEE203 /* ATCFNetworkCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = 33AADC4630E6CC1400BEE203 /* ATCFNetworkCompatibility.c */; };
 		33AADC4A30E6CEB700BEE203 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		33AADC4C30E6E32700BEE203 /* ATCFNetworkCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 33AADC4B30E6E32700BEE203 /* ATCFNetworkCompatibility.m */; };
+		33AADC4D30E6EA9500BEE203 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A4 /* Security.framework */; };
+		33AADC4E30E6EA9B00BEE203 /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000098 /* CoreFoundation.framework */; };
+		33AADC5030E7134300BEE203 /* ATSystemReexports.exp in Sources */ = {isa = PBXBuildFile; fileRef = 33AADC4F30E7134300BEE203 /* ATSystemReexports.exp */; };
 		AA0000000000000000000080 /* Sources/OSXFillinsSystem/ATASLCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000005 /* Sources/OSXFillinsSystem/ATASLCompatibility.c */; };
 		AA0000000000000000000081 /* Sources/OSXFillinsSystem/ATCommonCryptoAndXattrCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000007 /* Sources/OSXFillinsSystem/ATCommonCryptoAndXattrCompatibility.c */; };
 		AA0000000000000000000082 /* Sources/OSXFillinsSystem/ATDispatchBlockCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000009 /* Sources/OSXFillinsSystem/ATDispatchBlockCompatibility.c */; };
@@ -270,8 +273,9 @@
 
 /* Begin PBXFileReference section */
 		33AADC4130E6CB0700BEE203 /* libOSXFillinsCFNetwork.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libOSXFillinsCFNetwork.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
-		33AADC4630E6CC1400BEE203 /* ATCFNetworkCompatibility.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = ATCFNetworkCompatibility.c; path = Sources/OSXFillinsCFNetwork/ATCFNetworkCompatibility.c; sourceTree = "<group>"; };
-		33AADC4830E6CC4100BEE203 /* CFNetworkReexports.exp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.exports; name = CFNetworkReexports.exp; path = Sources/OSXFillinsCFNetwork/CFNetworkReexports.exp; sourceTree = "<group>"; };
+		33AADC4830E6CC4100BEE203 /* ATCFNetworkReexports.exp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.exports; name = ATCFNetworkReexports.exp; path = Sources/OSXFillinsCFNetwork/ATCFNetworkReexports.exp; sourceTree = "<group>"; };
+		33AADC4B30E6E32700BEE203 /* ATCFNetworkCompatibility.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ATCFNetworkCompatibility.m; path = Sources/OSXFillinsCFNetwork/ATCFNetworkCompatibility.m; sourceTree = "<group>"; };
+		33AADC4F30E7134300BEE203 /* ATSystemReexports.exp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.exports; name = ATSystemReexports.exp; path = Sources/OSXFillinsSystem/ATSystemReexports.exp; sourceTree = "<group>"; };
 		AA0000000000000000000001 /* Sources/OSXFillinsCommon/ATCompatibilityMacros.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsCommon/ATCompatibilityMacros.h; sourceTree = "<group>"; };
 		AA0000000000000000000002 /* Sources/OSXFillinsCommon/ATRuntimeObjCSupport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsCommon/ATRuntimeObjCSupport.m; sourceTree = "<group>"; };
 		AA0000000000000000000003 /* Sources/OSXFillinsCommon/ATRuntimeSupport.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsCommon/ATRuntimeSupport.c; sourceTree = "<group>"; };
@@ -468,6 +472,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				33AADC4E30E6EA9B00BEE203 /* CoreFoundation.framework in Frameworks */,
+				33AADC4D30E6EA9500BEE203 /* Security.framework in Frameworks */,
 				33AADC4A30E6CEB700BEE203 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -696,8 +702,8 @@
 		33EDBA9430E6275500B8AB88 /* OSXFillinsCFNetwork */ = {
 			isa = PBXGroup;
 			children = (
-				33AADC4630E6CC1400BEE203 /* ATCFNetworkCompatibility.c */,
-				33AADC4830E6CC4100BEE203 /* CFNetworkReexports.exp */,
+				33AADC4830E6CC4100BEE203 /* ATCFNetworkReexports.exp */,
+				33AADC4B30E6E32700BEE203 /* ATCFNetworkCompatibility.m */,
 			);
 			name = OSXFillinsCFNetwork;
 			sourceTree = "<group>";
@@ -1030,6 +1036,7 @@
 		AA0000000000000000000195 /* OSXFillinsSystem */ = {
 			isa = PBXGroup;
 			children = (
+				33AADC4F30E7134300BEE203 /* ATSystemReexports.exp */,
 				AA0000000000000000000005 /* Sources/OSXFillinsSystem/ATASLCompatibility.c */,
 				AA0000000000000000000006 /* Sources/OSXFillinsSystem/ATASLCompatibility.h */,
 				AA0000000000000000000007 /* Sources/OSXFillinsSystem/ATCommonCryptoAndXattrCompatibility.c */,
@@ -1583,7 +1590,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				33AADC4730E6CC1400BEE203 /* ATCFNetworkCompatibility.c in Sources */,
+				33AADC4C30E6E32700BEE203 /* ATCFNetworkCompatibility.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1597,6 +1604,7 @@
 				AA0000000000000000000083 /* Sources/OSXFillinsSystem/ATMachOSwapAndSimdCompatibility.c in Sources */,
 				AA0000000000000000000084 /* Sources/OSXFillinsSystem/ATObjCRuntimeCompatibility.c in Sources */,
 				AA0000000000000000000085 /* Sources/OSXFillinsSystem/ATPosixAtCompatibility.c in Sources */,
+				33AADC5030E7134300BEE203 /* ATSystemReexports.exp in Sources */,
 				AA0000000000000000000086 /* Sources/OSXFillinsSystem/ATQoSCompatibility.c in Sources */,
 				AA0000000000000000000087 /* Sources/OSXFillinsSystem/ATTraceActivityCompatibility.c in Sources */,
 				AA0000000000000000000088 /* Sources/OSXFillinsCommon/ATRuntimeSupport.c in Sources */,
@@ -1922,12 +1930,13 @@
 		33AADC3F30E6CB0700BEE203 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_ARC = NO;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				EXECUTABLE_PREFIX = lib;
 				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_SYMBOLS_PRIVATE_EXTERN = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/Sources/OSXFillins",
 					"$(SRCROOT)/Sources/OSXFillinsCommon",
@@ -1950,7 +1959,7 @@
 				MACH_O_TYPE = mh_dylib;
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
-				OTHER_LDFLAGS = "-Wl,-reexported_symbols_list,$(SRCROOT)/Sources/OSXFillinsCFNetwork/CFNetworkReexports.exp";
+				OTHER_LDFLAGS = "-Wl,-reexported_symbols_list,$(SRCROOT)/Sources/OSXFillinsCFNetwork/ATCFNetworkReexports.exp";
 				PRODUCT_BUNDLE_IDENTIFIER = com.atomtables.OSXFillinsCFNetwork;
 				PRODUCT_NAME = OSXFillinsCFNetwork;
 				SDKROOT = macosx10.9;
@@ -1960,11 +1969,12 @@
 		33AADC4030E6CB0700BEE203 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_ARC = NO;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				EXECUTABLE_PREFIX = lib;
+				GCC_SYMBOLS_PRIVATE_EXTERN = YES;
 				HEADER_SEARCH_PATHS = (
 					"$(SRCROOT)/Sources/OSXFillins",
 					"$(SRCROOT)/Sources/OSXFillinsCommon",
@@ -1986,7 +1996,7 @@
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = mh_dylib;
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
-				OTHER_LDFLAGS = "-Wl,-reexported_symbols_list,$(SRCROOT)/Sources/OSXFillinsCFNetwork/CFNetworkReexports.exp";
+				OTHER_LDFLAGS = "-Wl,-reexported_symbols_list,$(SRCROOT)/Sources/OSXFillinsCFNetwork/ATCFNetworkReexports.exp";
 				PRODUCT_BUNDLE_IDENTIFIER = com.atomtables.OSXFillinsCFNetwork;
 				PRODUCT_NAME = OSXFillinsCFNetwork;
 				SDKROOT = macosx10.9;
@@ -2386,6 +2396,7 @@
 				MACH_O_TYPE = mh_dylib;
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.atomtables.OSXFillinsAVFoundation;
 				PRODUCT_NAME = OSXFillinsAVFoundation;
 				SDKROOT = macosx10.9;
@@ -2421,6 +2432,7 @@
 				INSTALL_PATH = "@rpath";
 				MACH_O_TYPE = mh_dylib;
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				OTHER_LDFLAGS = "";
 				PRODUCT_BUNDLE_IDENTIFIER = com.atomtables.OSXFillinsAVFoundation;
 				PRODUCT_NAME = OSXFillinsAVFoundation;
 				SDKROOT = macosx10.9;
