@@ -1,0 +1,53 @@
+#  CFNetworkReexports.exp
+#  OSXFillins
+#
+#  Created by Adithiya Venkatakrishnan on 31/12/2026.
+#  Copyright (c) 2026 atomtables. All rights reserved.
+
+# Classes & metaclasses (include METACLASS so subclassing works)
+_OBJC_CLASS_$_NSURLRequest
+_OBJC_METACLASS_$_NSURLRequest
+_OBJC_CLASS_$_NSMutableURLRequest
+_OBJC_METACLASS_$_NSMutableURLRequest
+_OBJC_CLASS_$_NSURLResponse
+_OBJC_METACLASS_$_NSURLResponse
+_OBJC_CLASS_$_NSHTTPURLResponse
+_OBJC_METACLASS_$_NSHTTPURLResponse
+_OBJC_CLASS_$_NSCachedURLResponse
+_OBJC_METACLASS_$_NSCachedURLResponse
+_OBJC_CLASS_$_NSURLCache
+_OBJC_METACLASS_$_NSURLCache
+_OBJC_CLASS_$_NSURLConnection
+_OBJC_METACLASS_$_NSURLConnection
+_OBJC_CLASS_$_NSURLProtocol
+_OBJC_METACLASS_$_NSURLProtocol
+_OBJC_CLASS_$_NSURLProtectionSpace
+_OBJC_METACLASS_$_NSURLProtectionSpace
+_OBJC_CLASS_$_NSURLCredential
+_OBJC_METACLASS_$_NSURLCredential
+_OBJC_CLASS_$_NSURLCredentialStorage
+_OBJC_METACLASS_$_NSURLCredentialStorage
+_OBJC_CLASS_$_NSURLAuthenticationChallenge
+_OBJC_METACLASS_$_NSURLAuthenticationChallenge
+_OBJC_CLASS_$_NSHTTPCookie
+_OBJC_METACLASS_$_NSHTTPCookie
+_OBJC_CLASS_$_NSHTTPCookieStorage
+_OBJC_METACLASS_$_NSHTTPCookieStorage
+_OBJC_CLASS_$_NSURLSession
+_OBJC_METACLASS_$_NSURLSession
+_OBJC_CLASS_$_NSURLSessionConfiguration
+_OBJC_METACLASS_$_NSURLSessionConfiguration
+_OBJC_CLASS_$_NSURLSessionTask
+_OBJC_METACLASS_$_NSURLSessionTask
+_OBJC_CLASS_$_NSURLSessionDataTask
+_OBJC_METACLASS_$_NSURLSessionDataTask
+_OBJC_CLASS_$_NSURLSessionUploadTask
+_OBJC_METACLASS_$_NSURLSessionUploadTask
+_OBJC_CLASS_$_NSURLSessionDownloadTask
+_OBJC_METACLASS_$_NSURLSessionDownloadTask
+
+# Common constants that moved alongside them (wildcards are supported by ld64)
+_NSURLAuthenticationMethod*
+_NSURLCredentialStorage*
+_NSHTTPCookie*
+_NSURLProtectionSpace*

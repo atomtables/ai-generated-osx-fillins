@@ -255,7 +255,7 @@ make_fw_shim "CoreMedia"      "cm"   "A" "System/Library/Frameworks/CoreMedia.fr
 make_fw_shim "CoreVideo"      "cv"   "A" "System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo"           "$LIB_DIR/libOSXFillinsCoreVideo.dylib"      "1.2.0"   "1.8.0"
 make_fw_shim "Accelerate"     "acc"  "A" "System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate"         "$LIB_DIR/libOSXFillinsAccelerate.dylib"     "1.0.0"   "4.0.0"
 make_fw_shim "AudioToolbox"   "atb"  "A" "System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox"     "$LIB_DIR/libOSXFillinsAudioToolbox.dylib"   "1.0.0"   "492.0.0"
-make_fw_shim "CFNetwork"      "cfn"  "A" "System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork"           "$LIB_DIR/libOSXFillinsCoreFoundation.dylib" "1.0.0"   "720.0.4"
+make_fw_shim "CFNetwork"      "cfn"  "A" "System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork"           "$LIB_DIR/libOSXFillinsCoreFoundation.dylib,$LIB_DIR/libOSXFillinsCFNetwork.dylib" "1.0.0"   "720.0.4"
 make_fw_shim "MediaLibrary"   "ml"   "A" "System/Library/Frameworks/MediaLibrary.framework/Versions/A/MediaLibrary"     "$LIB_DIR/libOSXFillinsMediaLibrary.dylib"   "1.0.0"   "1.0.0"
 make_fw_shim "iLifeMediaBrowser" "ilmb" "A" "System/Library/PrivateFrameworks/iLifeMediaBrowser.framework/Versions/A/iLifeMediaBrowser" "$LIB_DIR/libOSXFillinsMediaLibrary.dylib" "1.0.0" "675.0.0"
 make_fw_shim "AVFoundation"   "avf"  "A" "System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation"     "$LIB_DIR/libOSXFillinsAVFoundation.dylib"   "1.0.0"   "2.0.0"

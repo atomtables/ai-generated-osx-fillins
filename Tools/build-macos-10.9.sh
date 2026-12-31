@@ -114,6 +114,14 @@ clang -arch x86_64 -isysroot "$SDK109" -mmacosx-version-min=10.9 -dynamiclib \
     build/obj/AudioToolbox/*.o -framework AudioToolbox \
     -o build/lib/libOSXFillinsAudioToolbox.dylib
 
+mkdir -p build/obj/CFNetwork
+clang $COMMON_C -ISources/OSXFillinsCFNetwork -c Sources/OSXFillinsCFNetwork/ATCFNetworkCompatibility.c -o build/obj/CFNetwork/ATCFNetworkCompatibility.o
+clang -arch x86_64 -isysroot "$SDK109" -mmacosx-version-min=10.9 -dynamiclib \
+    -install_name @rpath/libOSXFillinsCFNetwork.dylib -compatibility_version 1.0.0 -current_version 1.0.0 \
+    build/obj/CFNetwork/*.o -framework Foundation \
+    -Wl,-reexported_symbols_list,"$ROOT_DIR/Sources/OSXFillinsCFNetwork/CFNetworkReexports.exp" \
+    -o build/lib/libOSXFillinsCFNetwork.dylib
+
 clang $COMMON_C -ISources/OSXFillinsSwiftSupport -c Sources/OSXFillinsSwiftSupport/ATSwiftCompilerRT.c -o build/obj/SwiftSupport/ATSwiftCompilerRT.o
 clang $COMMON_C -ISources/OSXFillinsSwiftSupport -c Sources/OSXFillinsSwiftSupport/ATLibCppTimeGetStorage.c -o build/obj/SwiftSupport/ATLibCppTimeGetStorage.o
 clang $COMMON_M -ISources/OSXFillinsSwiftSupport -c Sources/OSXFillinsSwiftSupport/ATSwiftSupport.m -o build/obj/SwiftSupport/ATSwiftSupport.o
