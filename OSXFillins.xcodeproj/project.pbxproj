@@ -61,6 +61,7 @@
 		AA00000000000000000000D1 /* ATNSStoryboard.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000050 /* ATNSStoryboard.m */; };
 		AA00000000000000000000D2 /* ATNSViewControllerCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000052 /* ATNSViewControllerCompatibility.m */; };
 		AA00000000000000000000D3 /* ATNSVisualEffectView.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000054 /* ATNSVisualEffectView.m */; };
+		AA0000000000000000000332 /* ATNSWindowFullSizeAndShadowCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000331 /* ATNSWindowFullSizeAndShadowCompatibility.m */; };
 		AA00000000000000000000D4 /* ATRuntimeSupport.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000003 /* ATRuntimeSupport.c */; };
 		AA00000000000000000000D5 /* ATRuntimeObjCSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000002 /* ATRuntimeObjCSupport.m */; };
 		AA00000000000000000000D7 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
@@ -129,6 +130,25 @@
 		AA0000000000000000000174 /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A0 /* CoreText.framework */; };
 		AA0000000000000000000175 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000A4 /* Security.framework */; };
 		AA0000000000000000000176 /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA000000000000000000009A /* CoreServices.framework */; };
+		AA0000000000000000000305 /* ATAppPatcher.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000301 /* ATAppPatcher.m */; };
+		AA0000000000000000000306 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000302 /* main.m */; };
+		AA0000000000000000000307 /* osxfillins_macho.c in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000006D /* osxfillins_macho.c */; };
+		AA0000000000000000000308 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA0000000000000000000309 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000D9 /* AppKit.framework */; };
+		AA0000000000000000000324 /* ATCoreMediaCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000321 /* ATCoreMediaCompatibility.c */; };
+		AA0000000000000000000325 /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000098 /* CoreFoundation.framework */; };
+		AA0000000000000000000326 /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000323 /* CoreMedia.framework */; };
+		AA0000000000000000000344 /* ATPlugInKitCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000341 /* ATPlugInKitCompatibility.m */; };
+		AA0000000000000000000345 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
+		AA0000000000000000000354 /* ATCoreVideoCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000351 /* ATCoreVideoCompatibility.c */; };
+		AA0000000000000000000355 /* CoreFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000098 /* CoreFoundation.framework */; };
+		AA0000000000000000000356 /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000353 /* CoreVideo.framework */; };
+		AA0000000000000000000364 /* ATAccelerateVImageCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000361 /* ATAccelerateVImageCompatibility.c */; };
+		AA0000000000000000000366 /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000363 /* Accelerate.framework */; };
+		AA0000000000000000000374 /* ATAudioToolboxCompatibility.c in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000371 /* ATAudioToolboxCompatibility.c */; };
+		AA0000000000000000000376 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000373 /* AudioToolbox.framework */; };
+		AA0000000000000000000384 /* ATMediaLibraryCompatibility.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000381 /* ATMediaLibraryCompatibility.m */; };
+		AA0000000000000000000385 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000C2 /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -269,6 +289,8 @@
 		AA0000000000000000000052 /* ATNSViewControllerCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsAppKit/ATNSViewControllerCompatibility.m; sourceTree = "<group>"; };
 		AA0000000000000000000053 /* ATNSVisualEffectView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAppKit/ATNSVisualEffectView.h; sourceTree = "<group>"; };
 		AA0000000000000000000054 /* ATNSVisualEffectView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsAppKit/ATNSVisualEffectView.m; sourceTree = "<group>"; };
+		AA0000000000000000000330 /* ATNSWindowFullSizeAndShadowCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAppKit/ATNSWindowFullSizeAndShadowCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000331 /* ATNSWindowFullSizeAndShadowCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsAppKit/ATNSWindowFullSizeAndShadowCompatibility.m; sourceTree = "<group>"; };
 		AA0000000000000000000001 /* ATCompatibilityMacros.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsCommon/ATCompatibilityMacros.h; sourceTree = "<group>"; };
 		AA0000000000000000000002 /* ATRuntimeObjCSupport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsCommon/ATRuntimeObjCSupport.m; sourceTree = "<group>"; };
 		AA0000000000000000000003 /* ATRuntimeSupport.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsCommon/ATRuntimeSupport.c; sourceTree = "<group>"; };
@@ -407,6 +429,33 @@
 		AA000000000000000000011E /* SceneKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SceneKit.framework; path = System/Library/Frameworks/SceneKit.framework; sourceTree = SDKROOT; };
 		AA0000000000000000000168 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
 		AA000000000000000000016C /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
+		AA0000000000000000000300 /* ATAppPatcher.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Tools/OSXFillinsPatcher/ATAppPatcher.h; sourceTree = "<group>"; };
+		AA0000000000000000000301 /* ATAppPatcher.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tools/OSXFillinsPatcher/ATAppPatcher.m; sourceTree = "<group>"; };
+		AA0000000000000000000302 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tools/OSXFillinsPatcher/main.m; sourceTree = "<group>"; };
+		AA0000000000000000000303 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Tools/OSXFillinsPatcher/Info.plist; sourceTree = "<group>"; };
+		AA0000000000000000000304 /* OSXFillinsPatcher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OSXFillinsPatcher.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000320 /* ATCoreMediaCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsCoreMedia/ATCoreMediaCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000321 /* ATCoreMediaCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsCoreMedia/ATCoreMediaCompatibility.c; sourceTree = "<group>"; };
+		AA0000000000000000000322 /* libOSXFillinsCoreMedia.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsCoreMedia.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000323 /* CoreMedia.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMedia.framework; path = System/Library/Frameworks/CoreMedia.framework; sourceTree = SDKROOT; };
+		AA0000000000000000000340 /* ATPlugInKitCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsPlugInKit/ATPlugInKitCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000341 /* ATPlugInKitCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsPlugInKit/ATPlugInKitCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000342 /* libOSXFillinsPlugInKit.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsPlugInKit.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000353 /* CoreVideo.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreVideo.framework; path = System/Library/Frameworks/CoreVideo.framework; sourceTree = SDKROOT; };
+		AA0000000000000000000350 /* ATCoreVideoCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsCoreVideo/ATCoreVideoCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000351 /* ATCoreVideoCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsCoreVideo/ATCoreVideoCompatibility.c; sourceTree = "<group>"; };
+		AA0000000000000000000352 /* libOSXFillinsCoreVideo.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsCoreVideo.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000363 /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
+		AA0000000000000000000360 /* ATAccelerateVImageCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAccelerate/ATAccelerateVImageCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000361 /* ATAccelerateVImageCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsAccelerate/ATAccelerateVImageCompatibility.c; sourceTree = "<group>"; };
+		AA0000000000000000000362 /* libOSXFillinsAccelerate.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsAccelerate.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000373 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
+		AA0000000000000000000370 /* ATAudioToolboxCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsAudioToolbox/ATAudioToolboxCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000371 /* ATAudioToolboxCompatibility.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Sources/OSXFillinsAudioToolbox/ATAudioToolboxCompatibility.c; sourceTree = "<group>"; };
+		AA0000000000000000000372 /* libOSXFillinsAudioToolbox.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsAudioToolbox.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000380 /* ATMediaLibraryCompatibility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sources/OSXFillinsMediaLibrary/ATMediaLibraryCompatibility.h; sourceTree = "<group>"; };
+		AA0000000000000000000381 /* ATMediaLibraryCompatibility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Sources/OSXFillinsMediaLibrary/ATMediaLibraryCompatibility.m; sourceTree = "<group>"; };
+		AA0000000000000000000382 /* libOSXFillinsMediaLibrary.dylib */ = {isa = PBXFileReference; explicitFileType = compiled.mach-o.dylib; includeInIndex = 0; path = libOSXFillinsMediaLibrary.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -569,6 +618,65 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AA000000000000000000030C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000308 /* Foundation.framework in Frameworks */,
+				AA0000000000000000000309 /* AppKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000329 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000325 /* CoreFoundation.framework in Frameworks */,
+				AA0000000000000000000326 /* CoreMedia.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000349 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000345 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000359 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000355 /* CoreFoundation.framework in Frameworks */,
+				AA0000000000000000000356 /* CoreVideo.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000369 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000366 /* Accelerate.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000379 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000376 /* AudioToolbox.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000389 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000385 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -593,6 +701,12 @@
 				AA000000000000000000018B /* OSXFillinsCoreData */,
 				AA000000000000000000018C /* OSXFillinsCoreFoundation */,
 				AA000000000000000000018D /* OSXFillinsCoreLocation */,
+				AA0000000000000000000327 /* OSXFillinsCoreMedia */,
+				AA0000000000000000000347 /* OSXFillinsPlugInKit */,
+				AA0000000000000000000357 /* OSXFillinsCoreVideo */,
+				AA0000000000000000000367 /* OSXFillinsAccelerate */,
+				AA0000000000000000000377 /* OSXFillinsAudioToolbox */,
+				AA0000000000000000000387 /* OSXFillinsMediaLibrary */,
 				AA000000000000000000018E /* OSXFillinsCoreWLAN */,
 				AA000000000000000000018F /* OSXFillinsFoundation */,
 				AA0000000000000000000190 /* OSXFillinsLocalAuth */,
@@ -644,6 +758,8 @@
 				AA0000000000000000000052 /* ATNSViewControllerCompatibility.m */,
 				AA0000000000000000000053 /* ATNSVisualEffectView.h */,
 				AA0000000000000000000054 /* ATNSVisualEffectView.m */,
+				AA0000000000000000000330 /* ATNSWindowFullSizeAndShadowCompatibility.h */,
+				AA0000000000000000000331 /* ATNSWindowFullSizeAndShadowCompatibility.m */,
 			);
 			name = OSXFillinsAppKit;
 			sourceTree = "<group>";
@@ -823,8 +939,20 @@
 				AA000000000000000000006C /* main.c */,
 				AA000000000000000000006D /* osxfillins_macho.c */,
 				AA000000000000000000006E /* osxfillins_macho.h */,
+				AA000000000000000000030A /* OSXFillinsPatcher */,
 			);
 			name = Tools;
+			sourceTree = "<group>";
+		};
+		AA000000000000000000030A /* OSXFillinsPatcher */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000300 /* ATAppPatcher.h */,
+				AA0000000000000000000301 /* ATAppPatcher.m */,
+				AA0000000000000000000302 /* main.m */,
+				AA0000000000000000000303 /* Info.plist */,
+			);
+			name = OSXFillinsPatcher;
 			sourceTree = "<group>";
 		};
 		AA0000000000000000000184 /* Tests */ = {
@@ -858,6 +986,12 @@
 				AA00000000000000000000CA /* libOSXFillinsAppKit.dylib */,
 				AA00000000000000000000E1 /* libOSXFillinsCoreData.dylib */,
 				AA00000000000000000000EC /* libOSXFillinsAVFoundation.dylib */,
+				AA0000000000000000000322 /* libOSXFillinsCoreMedia.dylib */,
+				AA0000000000000000000342 /* libOSXFillinsPlugInKit.dylib */,
+				AA0000000000000000000352 /* libOSXFillinsCoreVideo.dylib */,
+				AA0000000000000000000362 /* libOSXFillinsAccelerate.dylib */,
+				AA0000000000000000000372 /* libOSXFillinsAudioToolbox.dylib */,
+				AA0000000000000000000382 /* libOSXFillinsMediaLibrary.dylib */,
 				AA00000000000000000000F7 /* libOSXFillinsCoreLocation.dylib */,
 				AA0000000000000000000102 /* libOSXFillinsCoreWLAN.dylib */,
 				AA000000000000000000010D /* libOSXFillinsSpriteKit.dylib */,
@@ -867,6 +1001,7 @@
 				AA0000000000000000000138 /* libOSXFillinsSwiftSupport.dylib */,
 				AA0000000000000000000144 /* libOSXFillins.dylib */,
 				AA000000000000000000014D /* osxfillins-run */,
+				AA0000000000000000000304 /* OSXFillinsPatcher.app */,
 				AA0000000000000000000156 /* OSXFillinsTests.xctest */,
 			);
 			name = Products;
@@ -894,8 +1029,66 @@
 				AA000000000000000000011E /* SceneKit.framework */,
 				AA0000000000000000000168 /* XCTest.framework */,
 				AA000000000000000000016C /* Carbon.framework */,
+				AA0000000000000000000323 /* CoreMedia.framework */,
+				AA0000000000000000000353 /* CoreVideo.framework */,
+				AA0000000000000000000363 /* Accelerate.framework */,
+				AA0000000000000000000373 /* AudioToolbox.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000327 /* OSXFillinsCoreMedia */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000320 /* ATCoreMediaCompatibility.h */,
+				AA0000000000000000000321 /* ATCoreMediaCompatibility.c */,
+			);
+			name = OSXFillinsCoreMedia;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000347 /* OSXFillinsPlugInKit */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000340 /* ATPlugInKitCompatibility.h */,
+				AA0000000000000000000341 /* ATPlugInKitCompatibility.m */,
+			);
+			name = OSXFillinsPlugInKit;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000357 /* OSXFillinsCoreVideo */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000350 /* ATCoreVideoCompatibility.h */,
+				AA0000000000000000000351 /* ATCoreVideoCompatibility.c */,
+			);
+			name = OSXFillinsCoreVideo;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000367 /* OSXFillinsAccelerate */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000360 /* ATAccelerateVImageCompatibility.h */,
+				AA0000000000000000000361 /* ATAccelerateVImageCompatibility.c */,
+			);
+			name = OSXFillinsAccelerate;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000377 /* OSXFillinsAudioToolbox */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000370 /* ATAudioToolboxCompatibility.h */,
+				AA0000000000000000000371 /* ATAudioToolboxCompatibility.c */,
+			);
+			name = OSXFillinsAudioToolbox;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000387 /* OSXFillinsMediaLibrary */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000380 /* ATMediaLibraryCompatibility.h */,
+				AA0000000000000000000381 /* ATMediaLibraryCompatibility.m */,
+			);
+			name = OSXFillinsMediaLibrary;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1173,6 +1366,119 @@
 			productReference = AA0000000000000000000156 /* OSXFillinsTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		AA0000000000000000000311 /* OSXFillinsPatcher */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000310 /* Build configuration list for PBXNativeTarget "OSXFillinsPatcher" */;
+			buildPhases = (
+				AA000000000000000000030B /* Sources */,
+				AA000000000000000000030C /* Frameworks */,
+				AA000000000000000000030D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsPatcher;
+			productName = OSXFillinsPatcher;
+			productReference = AA0000000000000000000304 /* OSXFillinsPatcher.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA000000000000000000032D /* OSXFillinsCoreMedia */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000032C /* Build configuration list for PBXNativeTarget "OSXFillinsCoreMedia" */;
+			buildPhases = (
+				AA0000000000000000000328 /* Sources */,
+				AA0000000000000000000329 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsCoreMedia;
+			productName = OSXFillinsCoreMedia;
+			productReference = AA0000000000000000000322 /* libOSXFillinsCoreMedia.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA000000000000000000034D /* OSXFillinsPlugInKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000034C /* Build configuration list for PBXNativeTarget "OSXFillinsPlugInKit" */;
+			buildPhases = (
+				AA0000000000000000000348 /* Sources */,
+				AA0000000000000000000349 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsPlugInKit;
+			productName = OSXFillinsPlugInKit;
+			productReference = AA0000000000000000000342 /* libOSXFillinsPlugInKit.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA000000000000000000035D /* OSXFillinsCoreVideo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000035C /* Build configuration list for PBXNativeTarget "OSXFillinsCoreVideo" */;
+			buildPhases = (
+				AA0000000000000000000358 /* Sources */,
+				AA0000000000000000000359 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsCoreVideo;
+			productName = OSXFillinsCoreVideo;
+			productReference = AA0000000000000000000352 /* libOSXFillinsCoreVideo.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA000000000000000000036D /* OSXFillinsAccelerate */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000036C /* Build configuration list for PBXNativeTarget "OSXFillinsAccelerate" */;
+			buildPhases = (
+				AA0000000000000000000368 /* Sources */,
+				AA0000000000000000000369 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsAccelerate;
+			productName = OSXFillinsAccelerate;
+			productReference = AA0000000000000000000362 /* libOSXFillinsAccelerate.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA000000000000000000037D /* OSXFillinsAudioToolbox */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000037C /* Build configuration list for PBXNativeTarget "OSXFillinsAudioToolbox" */;
+			buildPhases = (
+				AA0000000000000000000378 /* Sources */,
+				AA0000000000000000000379 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsAudioToolbox;
+			productName = OSXFillinsAudioToolbox;
+			productReference = AA0000000000000000000372 /* libOSXFillinsAudioToolbox.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+		AA000000000000000000038D /* OSXFillinsMediaLibrary */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000038C /* Build configuration list for PBXNativeTarget "OSXFillinsMediaLibrary" */;
+			buildPhases = (
+				AA0000000000000000000388 /* Sources */,
+				AA0000000000000000000389 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OSXFillinsMediaLibrary;
+			productName = OSXFillinsMediaLibrary;
+			productReference = AA0000000000000000000382 /* libOSXFillinsMediaLibrary.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -1200,6 +1506,12 @@
 				AA00000000000000000000C9 /* OSXFillinsAppKit */,
 				AA00000000000000000000E0 /* OSXFillinsCoreData */,
 				AA00000000000000000000EB /* OSXFillinsAVFoundation */,
+				AA000000000000000000032D /* OSXFillinsCoreMedia */,
+				AA000000000000000000034D /* OSXFillinsPlugInKit */,
+				AA000000000000000000035D /* OSXFillinsCoreVideo */,
+				AA000000000000000000036D /* OSXFillinsAccelerate */,
+				AA000000000000000000037D /* OSXFillinsAudioToolbox */,
+				AA000000000000000000038D /* OSXFillinsMediaLibrary */,
 				AA00000000000000000000F6 /* OSXFillinsCoreLocation */,
 				AA0000000000000000000101 /* OSXFillinsCoreWLAN */,
 				AA000000000000000000010C /* OSXFillinsSpriteKit */,
@@ -1209,6 +1521,7 @@
 				AA0000000000000000000137 /* OSXFillinsSwiftSupport */,
 				AA0000000000000000000143 /* OSXFillins */,
 				AA000000000000000000014C /* osxfillins-run */,
+				AA0000000000000000000311 /* OSXFillinsPatcher */,
 				AA0000000000000000000155 /* OSXFillinsTests */,
 			);
 		};
@@ -1283,6 +1596,7 @@
 				AA00000000000000000000D1 /* ATNSStoryboard.m in Sources */,
 				AA00000000000000000000D2 /* ATNSViewControllerCompatibility.m in Sources */,
 				AA00000000000000000000D3 /* ATNSVisualEffectView.m in Sources */,
+				AA0000000000000000000332 /* ATNSWindowFullSizeAndShadowCompatibility.m in Sources */,
 				AA00000000000000000000D4 /* ATRuntimeSupport.c in Sources */,
 				AA00000000000000000000D5 /* ATRuntimeObjCSupport.m in Sources */,
 			);
@@ -1402,7 +1716,75 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AA000000000000000000030B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000305 /* ATAppPatcher.m in Sources */,
+				AA0000000000000000000306 /* main.m in Sources */,
+				AA0000000000000000000307 /* osxfillins_macho.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000328 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000324 /* ATCoreMediaCompatibility.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000348 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000344 /* ATPlugInKitCompatibility.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000358 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000354 /* ATCoreVideoCompatibility.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000368 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000364 /* ATAccelerateVImageCompatibility.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000378 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000374 /* ATAudioToolboxCompatibility.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0000000000000000000388 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000384 /* ATMediaLibraryCompatibility.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA000000000000000000030D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
 		AA000000000000000000017D /* PBXTargetDependency */ = {
@@ -2448,6 +2830,10 @@
 					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsSwiftSupport.dylib",
 					"-framework",
 					"CoreFoundation",
+					"-framework",
+					"CoreGraphics",
+					"-framework",
+					"CoreText",
 				);
 				CLANG_ENABLE_OBJC_ARC = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -2495,6 +2881,10 @@
 					"-Wl,-reexport_library,$(BUILT_PRODUCTS_DIR)/libOSXFillinsSwiftSupport.dylib",
 					"-framework",
 					"CoreFoundation",
+					"-framework",
+					"CoreGraphics",
+					"-framework",
+					"CoreText",
 				);
 				CLANG_ENABLE_OBJC_ARC = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -2582,6 +2972,41 @@
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_NAME = "osxfillins-run";
 				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA000000000000000000030E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Tools/OSXFillinsPatcher",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
+				INFOPLIST_FILE = "Tools/OSXFillinsPatcher/Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx10.9;
+				WRAPPER_EXTENSION = app;
+			};
+			name = Debug;
+		};
+		AA000000000000000000030F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Tools/OSXFillinsPatcher",
+					"$(SRCROOT)/Tools/osxfillins-run",
+				);
+				INFOPLIST_FILE = "Tools/OSXFillinsPatcher/Info.plist";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx10.9;
+				WRAPPER_EXTENSION = app;
 			};
 			name = Release;
 		};
@@ -2731,6 +3156,270 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.9;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA000000000000000000032A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsCoreMedia",
+				);
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreMedia";
+				PRODUCT_NAME = OSXFillinsCoreMedia;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA000000000000000000032B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsCoreMedia",
+				);
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreMedia";
+				PRODUCT_NAME = OSXFillinsCoreMedia;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA000000000000000000034A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsPlugInKit",
+				);
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsPlugInKit";
+				PRODUCT_NAME = OSXFillinsPlugInKit;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA000000000000000000034B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsPlugInKit",
+				);
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsPlugInKit";
+				PRODUCT_NAME = OSXFillinsPlugInKit;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA000000000000000000035A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsCoreVideo",
+				);
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreVideo";
+				PRODUCT_NAME = OSXFillinsCoreVideo;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA000000000000000000035B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsCoreVideo",
+				);
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsCoreVideo";
+				PRODUCT_NAME = OSXFillinsCoreVideo;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA000000000000000000036A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsAccelerate",
+				);
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsAccelerate";
+				PRODUCT_NAME = OSXFillinsAccelerate;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA000000000000000000036B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsAccelerate",
+				);
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsAccelerate";
+				PRODUCT_NAME = OSXFillinsAccelerate;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA000000000000000000037A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsAudioToolbox",
+				);
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsAudioToolbox";
+				PRODUCT_NAME = OSXFillinsAudioToolbox;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA000000000000000000037B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsAudioToolbox",
+				);
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsAudioToolbox";
+				PRODUCT_NAME = OSXFillinsAudioToolbox;
+				SDKROOT = macosx10.9;
+			};
+			name = Release;
+		};
+		AA000000000000000000038A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsMediaLibrary",
+				);
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsMediaLibrary";
+				PRODUCT_NAME = OSXFillinsMediaLibrary;
+				SDKROOT = macosx10.9;
+			};
+			name = Debug;
+		};
+		AA000000000000000000038B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				EXECUTABLE_PREFIX = lib;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Sources/OSXFillinsCommon",
+					"$(SRCROOT)/Sources/OSXFillinsMediaLibrary",
+				);
+				INSTALL_PATH = "@rpath";
+				MACH_O_TYPE = "mh_dylib";
+				MACOSX_DEPLOYMENT_TARGET = 10.9;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.atomtables.OSXFillinsMediaLibrary";
+				PRODUCT_NAME = OSXFillinsMediaLibrary;
 				SDKROOT = macosx10.9;
 			};
 			name = Release;
@@ -2887,6 +3576,69 @@
 			buildConfigurations = (
 				AA000000000000000000017E /* Debug */,
 				AA000000000000000000017F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000310 /* Build configuration list for PBXNativeTarget "OSXFillinsPatcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000000000000000000030E /* Debug */,
+				AA000000000000000000030F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000032C /* Build configuration list for PBXNativeTarget "OSXFillinsCoreMedia" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000000000000000000032A /* Debug */,
+				AA000000000000000000032B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000034C /* Build configuration list for PBXNativeTarget "OSXFillinsPlugInKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000000000000000000034A /* Debug */,
+				AA000000000000000000034B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000035C /* Build configuration list for PBXNativeTarget "OSXFillinsCoreVideo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000000000000000000035A /* Debug */,
+				AA000000000000000000035B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000036C /* Build configuration list for PBXNativeTarget "OSXFillinsAccelerate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000000000000000000036A /* Debug */,
+				AA000000000000000000036B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000037C /* Build configuration list for PBXNativeTarget "OSXFillinsAudioToolbox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000000000000000000037A /* Debug */,
+				AA000000000000000000037B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000038C /* Build configuration list for PBXNativeTarget "OSXFillinsMediaLibrary" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000000000000000000038A /* Debug */,
+				AA000000000000000000038B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -8,6 +8,7 @@
 #import "ATNSStoryboard.h"
 #import "ATNSViewControllerCompatibility.h"
 #import "ATNSVisualEffectView.h"
+#import "ATNSWindowFullSizeAndShadowCompatibility.h"
 
 @interface ATNSAppKitCompatibilityTests : XCTestCase
 @end
@@ -21,6 +22,46 @@
     XCTAssertNotNil([NSColor tertiaryLabelColor]);
     XCTAssertNotNil([NSColor quaternaryLabelColor]);
     XCTAssertEqualWithAccuracy(NSFontWeightRegular, 0.0, 0.001);
+    XCTAssertNotNil([NSFont systemFontOfSize:13.0 weight:NSFontWeightRegular]);
+    XCTAssertNotNil([NSFont systemFontOfSize:13.0 weight:NSFontWeightBold]);
+    XCTAssertNotNil([NSFont monospacedDigitSystemFontOfSize:12.0 weight:NSFontWeightMedium]);
+    XCTAssertNotNil([NSFont monospacedSystemFontOfSize:12.0 weight:NSFontWeightRegular]);
+}
+
+- (void)testFullSizeContentViewAndLayerBackedShadow
+{
+    (void)[NSApplication sharedApplication];
+    NSRect frameRect = NSMakeRect(0, 0, 400, 300);
+    NSUInteger fullMask = NSTitledWindowMask | NSClosableWindowMask | NSFullSizeContentViewWindowMask;
+    NSRect fullContent = [NSWindow contentRectForFrameRect:frameRect styleMask:fullMask];
+    XCTAssertEqualWithAccuracy(NSHeight(fullContent), 300.0, 0.01);
+    XCTAssertEqualWithAccuracy(NSWidth(fullContent), 400.0, 0.01);
+
+    NSRect normalContent = [NSWindow contentRectForFrameRect:frameRect styleMask:NSTitledWindowMask];
+    XCTAssertLessThan(NSHeight(normalContent), 300.0);
+
+    NSWindow *win = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 400, 300)
+                                                styleMask:fullMask
+                                                  backing:NSBackingStoreBuffered
+                                                    defer:YES];
+    win.titlebarAppearsTransparent = YES;
+    win.titleVisibility = NSWindowTitleHidden;
+    XCTAssertTrue(win.titlebarAppearsTransparent);
+    XCTAssertEqual(win.titleVisibility, NSWindowTitleHidden);
+    XCTAssertEqualWithAccuracy(NSHeight([[win contentView] frame]), 300.0, 0.5);
+    XCTAssertLessThan(NSHeight([win contentLayoutRect]), 300.0);
+
+    NSWindow *bubble = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 200, 120)
+                                                   styleMask:NSBorderlessWindowMask
+                                                     backing:NSBackingStoreBuffered
+                                                       defer:YES];
+    [bubble setOpaque:NO];
+    [bubble setBackgroundColor:[NSColor clearColor]];
+    [bubble setHasShadow:YES];
+    [[bubble contentView] setWantsLayer:YES];
+    [bubble ATUpdateLayerBackedWindowShadow];
+    NSView *frameView = [[bubble contentView] superview];
+    XCTAssertGreaterThanOrEqual([[frameView subviews] count], (NSUInteger)2);
 }
 
 - (void)testConstraintActivationUsesCommonAncestor

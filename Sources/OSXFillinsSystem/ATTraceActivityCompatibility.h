@@ -33,6 +33,9 @@ void _os_activity_initiate_f(void *dso,
 void _os_activity_set_breadcrumb(void *dso, const char *name);
 bool os_trace_debug_enabled(void);
 
+/* OS X 10.11+ Libc helper referenced by modern compilers/apps (e.g. Chrome) */
+void abort_report_np(const char *fmt, ...) __attribute__((noreturn, format(printf, 1, 2)));
+
 #if defined(__BLOCKS__)
 void _os_activity_initiate(void *dso,
                            const char *description,

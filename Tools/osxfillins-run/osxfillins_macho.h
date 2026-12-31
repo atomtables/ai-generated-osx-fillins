@@ -33,6 +33,7 @@ typedef struct ATXMachOInfo {
 
     bool isSwiftBinary;
     bool linksLibCpp;
+    bool needsLibCppShim;
     bool hasSwiftRpath;
     bool hasRestrictSection;
     bool hasCodeSignature;
@@ -64,6 +65,11 @@ int ATXPatchMinOSVersion(const char *path,
                          bool *outInvalidatedSignature,
                          char *errBuf,
                          size_t errSize);
+
+/* Strips the embedded LC_CODE_SIGNATURE load command (and trims trailing
+ * signature bytes on thin Mach-O binaries) from a 64-bit Mach-O or Fat
+ * binary's x86_64 slice. Returns 1 if stripped, 0 if unsigned, -1 on error. */
+int ATXStripCodeSignature(const char *path, char *errBuf, size_t errSize);
 
 /* Copies a file from srcPath to dstPath preserving executable mode bits. */
 int ATXCopyFile(const char *srcPath, const char *dstPath, char *errBuf, size_t errSize);

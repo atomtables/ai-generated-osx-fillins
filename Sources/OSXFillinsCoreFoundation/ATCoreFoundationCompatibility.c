@@ -4,6 +4,8 @@ const CFStringRef kCFCalendarIdentifierIslamicTabular   = CFSTR("islamic-tbla");
 const CFStringRef kCFCalendarIdentifierIslamicUmmAlQura = CFSTR("islamic-umalqura");
 const CFStringRef kCFIslamicTabularCalendar             = CFSTR("islamic-tbla");
 const CFStringRef kCFIslamicUmmAlQuraCalendar           = CFSTR("islamic-umalqura");
+const CFStringRef NSCalendarIdentifierIslamicTabular    = CFSTR("islamic-tbla");
+const CFStringRef NSCalendarIdentifierIslamicUmmAlQura  = CFSTR("islamic-umalqura");
 
 const CFStringRef kCFURLAddedToDirectoryDateKey               = CFSTR("NSURLAddedToDirectoryDateKey");
 const CFStringRef kCFURLBookmarkFileProviderStringKey         = CFSTR("NSURLBookmarkFileProviderStringKey");
@@ -23,6 +25,25 @@ const CFStringRef kCFURLUbiquitousSharedItemReadWritePermissions = CFSTR("NSURLU
 const CFStringRef kCFURLUbiquitousSharedItemRoleKey              = CFSTR("NSURLUbiquitousSharedItemRoleKey");
 const CFStringRef kCFURLUbiquitousSharedItemRoleOwner            = CFSTR("NSURLUbiquitousSharedItemRoleOwner");
 const CFStringRef kCFURLUbiquitousSharedItemRoleParticipant      = CFSTR("NSURLUbiquitousSharedItemRoleParticipant");
+
+/* Toll-free bridged NSURL/NSThumbnail keys exported by CoreFoundation on OS X 10.10+ */
+const CFStringRef NSURLAddedToDirectoryDateKey               = CFSTR("NSURLAddedToDirectoryDateKey");
+const CFStringRef NSURLDocumentIdentifierKey                 = CFSTR("NSURLDocumentIdentifierKey");
+const CFStringRef NSURLGenerationIdentifierKey               = CFSTR("NSURLGenerationIdentifierKey");
+const CFStringRef NSURLQuarantinePropertiesKey               = CFSTR("NSURLQuarantinePropertiesKey");
+const CFStringRef NSURLThumbnailDictionaryKey                = CFSTR("NSURLThumbnailDictionaryKey");
+const CFStringRef NSURLThumbnailKey                          = CFSTR("NSURLThumbnailKey");
+const CFStringRef NSThumbnail1024x1024SizeKey                = CFSTR("NSThumbnail1024x1024SizeKey");
+const CFStringRef NSURLUbiquitousItemContainerDisplayNameKey = CFSTR("NSURLUbiquitousItemContainerDisplayNameKey");
+const CFStringRef NSURLUbiquitousItemDownloadRequestedKey    = CFSTR("NSURLUbiquitousItemDownloadRequestedKey");
+const CFStringRef NSURLUbiquitousItemIsSharedKey             = CFSTR("NSURLUbiquitousItemIsSharedKey");
+const CFStringRef NSURLUbiquitousSharedItemOwnerNameKey      = CFSTR("NSURLUbiquitousSharedItemOwnerNameKey");
+const CFStringRef NSURLUbiquitousSharedItemPermissionsKey    = CFSTR("NSURLUbiquitousSharedItemPermissionsKey");
+const CFStringRef NSURLUbiquitousSharedItemReadOnlyPermissions  = CFSTR("NSURLUbiquitousSharedItemReadOnlyPermissions");
+const CFStringRef NSURLUbiquitousSharedItemReadWritePermissions = CFSTR("NSURLUbiquitousSharedItemReadWritePermissions");
+const CFStringRef NSURLUbiquitousSharedItemRoleKey              = CFSTR("NSURLUbiquitousSharedItemRoleKey");
+const CFStringRef NSURLUbiquitousSharedItemRoleOwner            = CFSTR("NSURLUbiquitousSharedItemRoleOwner");
+const CFStringRef NSURLUbiquitousSharedItemRoleParticipant      = CFSTR("NSURLUbiquitousSharedItemRoleParticipant");
 
 CFStringRef CFBundleCopyLocalizedStringForLocalization(CFBundleRef bundle,
                                                        CFStringRef key,
@@ -96,4 +117,10 @@ CFStringRef CFStringTokenizerCopyBestStringLanguageWithHints(CFStringRef string,
         return NULL;
     }
     return CFStringTokenizerCopyBestStringLanguage(string, range);
+}
+
+void _CFURLRequestSetAllowedProtocolTypes(const void *request, uint64_t allowedProtocolTypes)
+{
+    (void)request;
+    (void)allowedProtocolTypes;
 }

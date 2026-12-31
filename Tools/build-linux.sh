@@ -79,12 +79,41 @@ build_fw() {
 }
 build_fw CoreData Sources/OSXFillinsCoreData -framework CoreData
 build_fw AVFoundation Sources/OSXFillinsAVFoundation -framework AVFoundation
+mkdir -p build/obj/CoreMedia
+clang $COMMON_C -ISources/OSXFillinsCoreMedia -c Sources/OSXFillinsCoreMedia/ATCoreMediaCompatibility.c -o build/obj/CoreMedia/ATCoreMediaCompatibility.o
+"$LD64" -dylib -arch x86_64 -platform_version macos 10.9 10.9 -syslibroot "$SDK109" \
+    -install_name @rpath/libOSXFillinsCoreMedia.dylib -compatibility_version 1.0.0 -current_version 1.0.0 \
+    build/obj/CoreMedia/*.o -lSystem -framework CoreFoundation -framework CoreMedia \
+    -o build/lib/libOSXFillinsCoreMedia.dylib
 build_fw CoreLocation Sources/OSXFillinsCoreLocation -framework CoreLocation
 build_fw CoreWLAN Sources/OSXFillinsCoreWLAN -framework CoreWLAN
 build_fw SpriteKit Sources/OSXFillinsSpriteKit -framework SpriteKit -framework CoreGraphics
 build_fw SceneKit Sources/OSXFillinsSceneKit -framework SceneKit -framework QuartzCore
 build_fw LocalAuth Sources/OSXFillinsLocalAuth
 build_fw NotificationCenter Sources/OSXFillinsNotificationCenter -framework AppKit
+build_fw PlugInKit Sources/OSXFillinsPlugInKit
+build_fw MediaLibrary Sources/OSXFillinsMediaLibrary
+
+mkdir -p build/obj/CoreVideo
+clang $COMMON_C -ISources/OSXFillinsCoreVideo -c Sources/OSXFillinsCoreVideo/ATCoreVideoCompatibility.c -o build/obj/CoreVideo/ATCoreVideoCompatibility.o
+"$LD64" -dylib -arch x86_64 -platform_version macos 10.9 10.9 -syslibroot "$SDK109" \
+    -install_name @rpath/libOSXFillinsCoreVideo.dylib -compatibility_version 1.0.0 -current_version 1.0.0 \
+    build/obj/CoreVideo/*.o -lSystem -framework CoreFoundation -framework CoreVideo \
+    -o build/lib/libOSXFillinsCoreVideo.dylib
+
+mkdir -p build/obj/Accelerate
+clang $COMMON_C -ISources/OSXFillinsAccelerate -c Sources/OSXFillinsAccelerate/ATAccelerateVImageCompatibility.c -o build/obj/Accelerate/ATAccelerateVImageCompatibility.o
+"$LD64" -dylib -arch x86_64 -platform_version macos 10.9 10.9 -syslibroot "$SDK109" \
+    -install_name @rpath/libOSXFillinsAccelerate.dylib -compatibility_version 1.0.0 -current_version 1.0.0 \
+    build/obj/Accelerate/*.o -lSystem -framework Accelerate \
+    -o build/lib/libOSXFillinsAccelerate.dylib
+
+mkdir -p build/obj/AudioToolbox
+clang $COMMON_C -ISources/OSXFillinsAudioToolbox -c Sources/OSXFillinsAudioToolbox/ATAudioToolboxCompatibility.c -o build/obj/AudioToolbox/ATAudioToolboxCompatibility.o
+"$LD64" -dylib -arch x86_64 -platform_version macos 10.9 10.9 -syslibroot "$SDK109" \
+    -install_name @rpath/libOSXFillinsAudioToolbox.dylib -compatibility_version 1.0.0 -current_version 1.0.0 \
+    build/obj/AudioToolbox/*.o -lSystem -framework AudioToolbox \
+    -o build/lib/libOSXFillinsAudioToolbox.dylib
 
 clang $COMMON_C -ISources/OSXFillinsSwiftSupport -c Sources/OSXFillinsSwiftSupport/ATSwiftCompilerRT.c -o build/obj/SwiftSupport/ATSwiftCompilerRT.o
 clang $COMMON_C -ISources/OSXFillinsSwiftSupport -c Sources/OSXFillinsSwiftSupport/ATLibCppTimeGetStorage.c -o build/obj/SwiftSupport/ATLibCppTimeGetStorage.o
@@ -104,7 +133,7 @@ clang $COMMON_M -c Sources/OSXFillins/ATOSXFillinsUmbrella.m -o build/obj/Umbrel
     -reexport_library build/lib/libOSXFillinsFoundation.dylib \
     -reexport_library build/lib/libOSXFillinsAppKit.dylib \
     -reexport_library build/lib/libOSXFillinsSwiftSupport.dylib \
-    -lSystem -lobjc -framework Foundation \
+    -lSystem -lobjc -framework Foundation -framework CoreFoundation -framework CoreGraphics -framework CoreText \
     -o build/lib/libOSXFillins.dylib
 
 # Build two-level namespace proxy shims

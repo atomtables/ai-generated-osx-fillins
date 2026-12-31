@@ -226,6 +226,16 @@ int main(int argc, char *argv[])
     /* Re-patching should return 0 (already <= 10.9.0) */
     assert(ATXPatchMinOSVersion(copyPath, 10, 9, 0, &sigInvalid, err, sizeof(err)) == 0);
 
+    /* 4a. Strip embedded LC_CODE_SIGNATURE */
+    assert(info.hasCodeSignature == true);
+    assert(ATXStripCodeSignature(copyPath, err, sizeof(err)) == 1);
+    assert(ATXInspectMachO(copyPath, &info, err, sizeof(err)) == 0);
+    assert(info.hasCodeSignature == false);
+    assert(info.missingSymbolCount == 2);
+    assert(info.minOS.major == 10 && info.minOS.minor == 9 && info.minOS.patch == 0);
+    /* Re-stripping should return 0 (already unsigned) */
+    assert(ATXStripCodeSignature(copyPath, err, sizeof(err)) == 0);
+
     /* 4b. Shadow patched .app bundle lowers Info.plist LSMinimumSystemVersion */
     char patchedApp[1024], patchedExe[1024];
     assert(ATXPreparePatchedAppBundle(appPath, patchedApp, sizeof(patchedApp),

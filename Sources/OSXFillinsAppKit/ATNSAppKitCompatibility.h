@@ -37,6 +37,12 @@ APPKIT_EXTERN NSString * const NSUserActivityDocumentURLKey;
 + (NSColor *)quaternaryLabelColor;
 @end
 
+@interface NSFont (ATOSXFillins)
++ (NSFont *)systemFontOfSize:(CGFloat)fontSize weight:(CGFloat)weight;
++ (NSFont *)monospacedDigitSystemFontOfSize:(CGFloat)fontSize weight:(CGFloat)weight;
++ (NSFont *)monospacedSystemFontOfSize:(CGFloat)fontSize weight:(CGFloat)weight;
+@end
+
 @interface NSAppearance (ATOSXFillins)
 @property (readonly) BOOL allowsVibrancy;
 @end

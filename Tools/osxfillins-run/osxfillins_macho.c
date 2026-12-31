@@ -85,6 +85,13 @@ typedef struct {
 typedef struct {
     uint32_t cmd;
     uint32_t cmdsize;
+    uint32_t dataoff;
+    uint32_t datasize;
+} ATXLinkeditDataCommand;
+
+typedef struct {
+    uint32_t cmd;
+    uint32_t cmdsize;
     char segname[16];
     uint64_t vmaddr;
     uint64_t vmsize;
@@ -211,7 +218,12 @@ static const char * const kATKnown1010Symbols[] = {
     "_os_activity_get_active",
     "__os_activity_initiate",
     "__os_activity_start",
-    /* CoreFoundation / LaunchServices / CoreText / Security */
+    "_abort_report_np",
+    /* CoreFoundation / CoreMedia / LaunchServices / CoreText / Security */
+    "_NSURLQuarantinePropertiesKey",
+    "_CMSampleBufferCreateReady",
+    "_CMSampleBufferCreateReadyWithImageBuffer",
+    "_CMAudioSampleBufferCreateReadyWithPacketDescriptions",
     "_CFBundleCopyLocalizedStringForLocalization",
     "_LSCopyDefaultApplicationURLForURL",
     "_LSCopyDefaultApplicationURLForContentType",
@@ -494,6 +506,7 @@ int ATXInspectMachO(const char *path, ATXMachOInfo *outInfo, char *errBuf, size_
                     outInfo->dylibs[outInfo->dylibCount][nlen] = '\0';
                     if (strstr(outInfo->dylibs[outInfo->dylibCount], "libswift") != NULL) {
                         outInfo->isSwiftBinary = true;
+                        outInfo->needsLibCppShim = true;
                     }
                     if (strstr(outInfo->dylibs[outInfo->dylibCount], "libc++.1.dylib") != NULL) {
                         outInfo->linksLibCpp = true;
@@ -522,6 +535,7 @@ int ATXInspectMachO(const char *path, ATXMachOInfo *outInfo, char *errBuf, size_
                 ATXSection64 *sect = (ATXSection64 *)(cmds + sOff);
                 if (strncmp(sect->sectname, "__swift", 7) == 0) {
                     outInfo->isSwiftBinary = true;
+                    outInfo->needsLibCppShim = true;
                 }
                 if (strncmp(sect->segname, "__RESTRICT", 10) == 0 &&
                     strncmp(sect->sectname, "__restrict", 10) == 0) {
@@ -547,6 +561,9 @@ int ATXInspectMachO(const char *path, ATXMachOInfo *outInfo, char *errBuf, size_
                             ((syms[k].n_type & ATX_N_TYPE) == ATX_N_UNDF) &&
                             syms[k].n_strx < stCmd->strsize) {
                             const char *sname = strs + syms[k].n_strx;
+                            if (strstr(sname, "__time_get_c_storage") != NULL) {
+                                outInfo->needsLibCppShim = true;
+                            }
                             if (ATXIsKnown1010OnlySymbol(sname) &&
                                 outInfo->missingSymbolCount < ATX_MAX_ITEMS) {
                                 bool dup = false;
@@ -626,6 +643,150 @@ int ATXPatchMinOSVersion(const char *path,
     if (outInvalidatedSignature != NULL) {
         *outInvalidatedSignature = info.hasCodeSignature;
     }
+    return 1;
+}
+
+int ATXStripCodeSignature(const char *path, char *errBuf, size_t errSize)
+{
+    ATXMachOInfo info;
+    if (ATXInspectMachO(path, &info, errBuf, errSize) != 0) {
+        return -1;
+    }
+    if (!info.isValidMachO) {
+        ATXSetError(errBuf, errSize, "Invalid Mach-O binary.");
+        return -1;
+    }
+    if (!info.hasCodeSignature) {
+        return 0;
+    }
+
+    int fd = open(path, O_RDWR);
+    if (fd < 0) {
+        ATXSetError(errBuf, errSize, strerror(errno));
+        return -1;
+    }
+
+    struct stat st;
+    if (fstat(fd, &st) != 0) {
+        ATXSetError(errBuf, errSize, strerror(errno));
+        close(fd);
+        return -1;
+    }
+    uint64_t fileSize = (uint64_t)st.st_size;
+
+    ATXMachHeader64 mh;
+    if (pread(fd, &mh, sizeof(mh), (off_t)info.sliceOffset) != sizeof(mh)) {
+        ATXSetError(errBuf, errSize, "Failed to read Mach-O 64-bit header.");
+        close(fd);
+        return -1;
+    }
+
+    uint32_t origSizeOfCmds = mh.sizeofcmds;
+    uint64_t cmdsStart = info.sliceOffset + sizeof(ATXMachHeader64);
+    if (origSizeOfCmds == 0 || cmdsStart + origSizeOfCmds > fileSize) {
+        ATXSetError(errBuf, errSize, "Invalid Mach-O load commands size.");
+        close(fd);
+        return -1;
+    }
+
+    uint8_t *cmds = (uint8_t *)malloc(origSizeOfCmds);
+    if (cmds == NULL) {
+        ATXSetError(errBuf, errSize, "Out of memory reading load commands.");
+        close(fd);
+        return -1;
+    }
+    if (pread(fd, cmds, origSizeOfCmds, (off_t)cmdsStart) != (ssize_t)origSizeOfCmds) {
+        ATXSetError(errBuf, errSize, "Failed to read load commands.");
+        free(cmds);
+        close(fd);
+        return -1;
+    }
+
+    bool hasLinkedit = false;
+    uint32_t linkeditOff = 0;
+    bool hasCodeSig = false;
+    uint32_t csOff = 0;
+    uint32_t csCmdSize = 0;
+    uint32_t dataoff = 0;
+    uint32_t datasize = 0;
+
+    uint32_t offset = 0;
+    for (uint32_t i = 0; i < mh.ncmds && offset + sizeof(ATXLoadCommand) <= origSizeOfCmds; i++) {
+        ATXLoadCommand *lc = (ATXLoadCommand *)(cmds + offset);
+        if (lc->cmdsize < sizeof(ATXLoadCommand) || offset + lc->cmdsize > origSizeOfCmds) {
+            break;
+        }
+        if (lc->cmd == ATX_LC_SEGMENT_64 && lc->cmdsize >= sizeof(ATXSegmentCommand64)) {
+            ATXSegmentCommand64 *seg = (ATXSegmentCommand64 *)lc;
+            if (strcmp(seg->segname, "__LINKEDIT") == 0) {
+                hasLinkedit = true;
+                linkeditOff = offset;
+            }
+        } else if (lc->cmd == ATX_LC_CODE_SIGNATURE && lc->cmdsize >= sizeof(ATXLinkeditDataCommand)) {
+            ATXLinkeditDataCommand *cs = (ATXLinkeditDataCommand *)lc;
+            hasCodeSig = true;
+            csOff = offset;
+            csCmdSize = lc->cmdsize;
+            dataoff = cs->dataoff;
+            datasize = cs->datasize;
+        }
+        offset += lc->cmdsize;
+    }
+
+    if (!hasCodeSig) {
+        free(cmds);
+        close(fd);
+        return 0;
+    }
+
+    if (csOff + csCmdSize < origSizeOfCmds) {
+        memmove(cmds + csOff, cmds + csOff + csCmdSize, origSizeOfCmds - (csOff + csCmdSize));
+    }
+    memset(cmds + origSizeOfCmds - csCmdSize, 0, csCmdSize);
+
+    if (hasLinkedit && linkeditOff > csOff) {
+        linkeditOff -= csCmdSize;
+    }
+    mh.ncmds -= 1;
+    mh.sizeofcmds -= csCmdSize;
+
+    bool shouldTruncate = false;
+    uint64_t newFileSize = fileSize;
+
+    if (hasLinkedit) {
+        ATXSegmentCommand64 *le = (ATXSegmentCommand64 *)(cmds + linkeditOff);
+        if (datasize > 0 &&
+            (uint64_t)dataoff + (uint64_t)datasize == le->fileoff + le->filesize &&
+            le->filesize >= datasize) {
+            le->filesize -= datasize;
+            uint64_t roundedVM = (le->filesize > 0) ? ((le->filesize + 4095ULL) & ~4095ULL) : 0;
+            if (roundedVM < le->vmsize) {
+                le->vmsize = roundedVM;
+            }
+            if (!info.isFat && (uint64_t)dataoff + (uint64_t)datasize == fileSize) {
+                shouldTruncate = true;
+                newFileSize = (uint64_t)dataoff;
+            }
+        }
+    }
+
+    if (pwrite(fd, &mh, sizeof(mh), (off_t)info.sliceOffset) != sizeof(mh) ||
+        pwrite(fd, cmds, origSizeOfCmds, (off_t)cmdsStart) != (ssize_t)origSizeOfCmds) {
+        ATXSetError(errBuf, errSize, "Failed to write stripped Mach-O header.");
+        free(cmds);
+        close(fd);
+        return -1;
+    }
+
+    if (shouldTruncate && ftruncate(fd, (off_t)newFileSize) != 0) {
+        ATXSetError(errBuf, errSize, strerror(errno));
+        free(cmds);
+        close(fd);
+        return -1;
+    }
+
+    free(cmds);
+    close(fd);
     return 1;
 }
 

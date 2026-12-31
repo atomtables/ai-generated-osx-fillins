@@ -1,5 +1,6 @@
 #import "ATNSViewControllerCompatibility.h"
 
+#import "ATNSWindowFullSizeAndShadowCompatibility.h"
 #import "ATRuntimeSupport.h"
 #import <objc/runtime.h>
 
@@ -464,6 +465,7 @@ static char ATWindowControllerVCKey;
 - (void)setTitleVisibility:(NSWindowTitleVisibility)titleVisibility
 {
     objc_setAssociatedObject(self, &ATWindowTitleVisibilityKey, @(titleVisibility), OBJC_ASSOCIATION_RETAIN);
+    [self ATUpdateFullSizeContentAndTitlebarChrome];
 }
 
 - (BOOL)titlebarAppearsTransparent
@@ -475,12 +477,35 @@ static char ATWindowControllerVCKey;
 - (void)setTitlebarAppearsTransparent:(BOOL)titlebarAppearsTransparent
 {
     objc_setAssociatedObject(self, &ATWindowTitlebarTransparentKey, @(titlebarAppearsTransparent), OBJC_ASSOCIATION_RETAIN);
+    [self ATUpdateFullSizeContentAndTitlebarChrome];
 }
 
 - (NSRect)contentLayoutRect
 {
     NSView *content = [self contentView];
-    return content != nil ? [content bounds] : NSZeroRect;
+    if (content == nil) {
+        return NSZeroRect;
+    }
+    NSRect bounds = [content bounds];
+    if (([self styleMask] & NSFullSizeContentViewWindowMask) != 0) {
+        NSView *tf = [content superview];
+        CGFloat titlebarH = 22.0;
+        if (tf != nil && [tf respondsToSelector:NSSelectorFromString(@"_titlebarHeight")]) {
+            typedef CGFloat (*ATTitlebarHeightIMP)(id, SEL);
+            SEL sel = NSSelectorFromString(@"_titlebarHeight");
+            ATTitlebarHeightIMP imp = (ATTitlebarHeightIMP)[tf methodForSelector:sel];
+            if (imp != NULL) {
+                CGFloat h = imp(tf, sel);
+                if (h >= 0.0) {
+                    titlebarH = h;
+                }
+            }
+        }
+        if (titlebarH > 0.0 && bounds.size.height > titlebarH) {
+            bounds.size.height -= titlebarH;
+        }
+    }
+    return bounds;
 }
 
 - (void)trackEventsMatchingMask:(NSEventMask)mask

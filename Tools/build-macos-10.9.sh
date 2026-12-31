@@ -78,12 +78,41 @@ build_fw() {
 }
 build_fw CoreData Sources/OSXFillinsCoreData -framework CoreData
 build_fw AVFoundation Sources/OSXFillinsAVFoundation -framework AVFoundation
+mkdir -p build/obj/CoreMedia
+clang $COMMON_C -ISources/OSXFillinsCoreMedia -c Sources/OSXFillinsCoreMedia/ATCoreMediaCompatibility.c -o build/obj/CoreMedia/ATCoreMediaCompatibility.o
+clang -arch x86_64 -isysroot "$SDK109" -mmacosx-version-min=10.9 -dynamiclib \
+    -install_name @rpath/libOSXFillinsCoreMedia.dylib -compatibility_version 1.0.0 -current_version 1.0.0 \
+    build/obj/CoreMedia/*.o -framework CoreFoundation -framework CoreMedia \
+    -o build/lib/libOSXFillinsCoreMedia.dylib
 build_fw CoreLocation Sources/OSXFillinsCoreLocation -framework CoreLocation
 build_fw CoreWLAN Sources/OSXFillinsCoreWLAN -framework CoreWLAN
 build_fw SpriteKit Sources/OSXFillinsSpriteKit -framework SpriteKit -framework CoreGraphics
 build_fw SceneKit Sources/OSXFillinsSceneKit -framework SceneKit -framework QuartzCore
 build_fw LocalAuth Sources/OSXFillinsLocalAuth
 build_fw NotificationCenter Sources/OSXFillinsNotificationCenter -framework AppKit
+build_fw PlugInKit Sources/OSXFillinsPlugInKit
+build_fw MediaLibrary Sources/OSXFillinsMediaLibrary
+
+mkdir -p build/obj/CoreVideo
+clang $COMMON_C -ISources/OSXFillinsCoreVideo -c Sources/OSXFillinsCoreVideo/ATCoreVideoCompatibility.c -o build/obj/CoreVideo/ATCoreVideoCompatibility.o
+clang -arch x86_64 -isysroot "$SDK109" -mmacosx-version-min=10.9 -dynamiclib \
+    -install_name @rpath/libOSXFillinsCoreVideo.dylib -compatibility_version 1.0.0 -current_version 1.0.0 \
+    build/obj/CoreVideo/*.o -framework CoreFoundation -framework CoreVideo \
+    -o build/lib/libOSXFillinsCoreVideo.dylib
+
+mkdir -p build/obj/Accelerate
+clang $COMMON_C -ISources/OSXFillinsAccelerate -c Sources/OSXFillinsAccelerate/ATAccelerateVImageCompatibility.c -o build/obj/Accelerate/ATAccelerateVImageCompatibility.o
+clang -arch x86_64 -isysroot "$SDK109" -mmacosx-version-min=10.9 -dynamiclib \
+    -install_name @rpath/libOSXFillinsAccelerate.dylib -compatibility_version 1.0.0 -current_version 1.0.0 \
+    build/obj/Accelerate/*.o -framework Accelerate -lm \
+    -o build/lib/libOSXFillinsAccelerate.dylib
+
+mkdir -p build/obj/AudioToolbox
+clang $COMMON_C -ISources/OSXFillinsAudioToolbox -c Sources/OSXFillinsAudioToolbox/ATAudioToolboxCompatibility.c -o build/obj/AudioToolbox/ATAudioToolboxCompatibility.o
+clang -arch x86_64 -isysroot "$SDK109" -mmacosx-version-min=10.9 -dynamiclib \
+    -install_name @rpath/libOSXFillinsAudioToolbox.dylib -compatibility_version 1.0.0 -current_version 1.0.0 \
+    build/obj/AudioToolbox/*.o -framework AudioToolbox \
+    -o build/lib/libOSXFillinsAudioToolbox.dylib
 
 clang $COMMON_C -ISources/OSXFillinsSwiftSupport -c Sources/OSXFillinsSwiftSupport/ATSwiftCompilerRT.c -o build/obj/SwiftSupport/ATSwiftCompilerRT.o
 clang $COMMON_C -ISources/OSXFillinsSwiftSupport -c Sources/OSXFillinsSwiftSupport/ATLibCppTimeGetStorage.c -o build/obj/SwiftSupport/ATLibCppTimeGetStorage.o
@@ -104,7 +133,7 @@ clang -arch x86_64 -isysroot "$SDK109" -mmacosx-version-min=10.9 -dynamiclib \
     -Wl,-reexport_library,build/lib/libOSXFillinsFoundation.dylib \
     -Wl,-reexport_library,build/lib/libOSXFillinsAppKit.dylib \
     -Wl,-reexport_library,build/lib/libOSXFillinsSwiftSupport.dylib \
-    -lobjc -framework Foundation -framework CoreFoundation \
+    -lobjc -framework Foundation -framework CoreFoundation -framework CoreGraphics -framework CoreText \
     -o build/lib/libOSXFillins.dylib
 
 clang $COMMON_C Tools/osxfillins-run/osxfillins_macho.c Tools/osxfillins-run/main.c \
@@ -126,6 +155,13 @@ clang $COMMON_C -ITools/osxfillins-run \
     Tools/osxfillins-run/osxfillins_macho.c \
     -o build/native/test_osxfillins_run
 (unset DYLD_INSERT_LIBRARIES DYLD_FORCE_FLAT_NAMESPACE; ./build/native/test_osxfillins_run ./build/lib/osxfillins-run)
+
+clang $COMMON_C -ISources/OSXFillinsAccelerate \
+    Tests/NativeTests/test_vimage_ypcbcr.c \
+    build/lib/libOSXFillinsAccelerate.dylib \
+    -Wl,-rpath,"$ROOT_DIR/build/lib" \
+    -framework Accelerate -lm -o build/native/test_vimage_ypcbcr
+(unset DYLD_INSERT_LIBRARIES DYLD_FORCE_FLAT_NAMESPACE; ./build/native/test_vimage_ypcbcr)
 
 echo ""
 echo "OS X 10.9 BUILD & NATIVE TESTS COMPLETE!"

@@ -277,3 +277,5 @@ CFIndex CGCFDictionaryGetIntegerWithDefault(CFDictionaryRef dict, CFStringRef ke
     }
     return defaultValue;
 }
+
+const CFStringRef kCGSSessionOnConsoleKey = CFSTR("kCGSSessionOnConsoleKey");

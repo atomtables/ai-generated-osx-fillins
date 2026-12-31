@@ -1,6 +1,7 @@
 #include "ATTraceActivityCompatibility.h"
 
 #include <pthread.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -110,6 +111,20 @@ void _os_activity_set_breadcrumb(void *dso, const char *name)
 bool os_trace_debug_enabled(void)
 {
     return false;
+}
+
+void abort_report_np(const char *fmt, ...)
+{
+    char buf[1024];
+    if (fmt != NULL) {
+        va_list ap;
+        va_start(ap, fmt);
+        vsnprintf(buf, sizeof(buf), fmt, ap);
+        va_end(ap);
+        fprintf(stderr, "abort_report_np: %s\n", buf);
+        fflush(stderr);
+    }
+    abort();
 }
 
 #if defined(__BLOCKS__)

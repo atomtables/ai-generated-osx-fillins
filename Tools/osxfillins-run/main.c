@@ -141,7 +141,7 @@ int main(int argc, char *argv[])
     char dyldLibPath[ATX_MAX_PATH_LEN];
     char dyldInsert[ATX_MAX_PATH_LEN];
     snprintf(dyldFwPath, sizeof(dyldFwPath), "%s/Frameworks", effShimsDir);
-    if (!(info.linksLibCpp || info.isSwiftBinary)) {
+    if (!(info.needsLibCppShim || info.isSwiftBinary)) {
         char noCxxDir[ATX_MAX_PATH_LEN];
         snprintf(noCxxDir, sizeof(noCxxDir), "%s/lib-no-cxx", effShimsDir);
         if (access(noCxxDir, R_OK | X_OK) == 0) {

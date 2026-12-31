@@ -79,6 +79,7 @@ CTFontDescriptorRef CTFontDescriptorCreateWithTextStyle(CFStringRef style,
                                                         CFStringRef language);
 
 /* CoreGraphics 10.10 utility SPIs */
+extern const CFStringRef kCGSSessionOnConsoleKey;
 bool CGAffineTransformIsSingular(CGAffineTransform t);
 void CGCFArrayApplyBlock(CFArrayRef array, void (^block)(const void *value, CFIndex index, bool *stop));
 void CGCFDictionaryApplyBlock(CFDictionaryRef dict, void (^block)(const void *key, const void *value, bool *stop));

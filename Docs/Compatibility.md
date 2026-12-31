@@ -9,6 +9,12 @@ shims.
 
 - **[SDK Diff Inventory](SDKDiff.md)** — Exact deduplicated header & Mach-O
   symbol diff between `MacOSX10.9.sdk` and `MacOSX10.10.sdk`.
+- **[PrivateFrameworks Diff & Handoff Guide](PrivateFrameworksDiff.md)** — Complete
+  OS X 10.9 → 10.10 `PrivateFrameworks` Mach-O stub diff (288 → 360 frameworks,
+  332 → 447 stubs), [`AddedFrameworks.md`](PrivateFrameworks/AddedFrameworks.md),
+  [`ModifiedFrameworks.md`](PrivateFrameworks/ModifiedFrameworks.md),
+  [`PlugInKit.md`](PrivateFrameworks/PlugInKit.md), and Final Cut Pro Trial 10.2.3
+  blocker analysis + AI handoff playbook.
 - **[Architecture & Tools](Architecture.md)** — Modular dylib layout,
   `Tools/build-shims.sh` two-level namespace proxy shims, `osxfillins-run`
   launcher, and Xcode 5 / Linux cross-compilation workflows.
@@ -33,6 +39,15 @@ shims.
   `NotificationCenter`, and `CoreImage`.
 - **[Unsupported Frameworks](Frameworks/UnsupportedFrameworks.md)** — Honest
   inventory of kernel/daemon/hardware-only 10.10 subsystems.
+- **[Google Chrome 87 on Mavericks Case Study](ChromeOnMavericks.md)** — Root
+  causes and fixes for all linker, CoreText, AppKit, and Seatbelt bugs hit by
+  Chrome 87 on OS X 10.9.5, plus a technical breakdown of remaining UI/window
+  graphical glitches.
+- **[Final Cut Pro Trial 10.2.3 on Mavericks](FinalCutProOnMavericks.md)** —
+  Living case study and AI handoff log covering LaunchServices cache refresh,
+  `PlugInKit`, bundled `CoreMedia` collision exclusion, and the 7-framework /
+  27-symbol shim batch (`CoreVideo`, `Accelerate`/`vImage`, `AudioToolbox`,
+  `CFNetwork`, `CoreGraphics`, `iLifeMediaBrowser`, `MediaLibrary`).
 
 ## Verification Status
 

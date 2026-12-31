@@ -1,7 +1,7 @@
 #import "ATNSFoundationConstants.h"
 
-NSString * const NSCalendarIdentifierIslamicTabular = @"islamic-tbla";
-NSString * const NSCalendarIdentifierIslamicUmmAlQura = @"islamic-umalqura";
+/* Calendar identifiers and NSURL file-resource keys live in CoreFoundation
+ * (libOSXFillinsCoreFoundation.dylib) to match macOS two-level namespaces. */
 
 const float NSURLSessionTaskPriorityDefault = 0.5f;
 const float NSURLSessionTaskPriorityLow = 0.25f;
@@ -46,23 +46,7 @@ NSString * const NSStringEncodingDetectionFromWindowsKey = @"NSStringEncodingDet
 NSString * const NSStringEncodingDetectionLossySubstitutionKey = @"NSStringEncodingDetectionLossySubstitutionKey";
 NSString * const NSStringEncodingDetectionLikelyLanguageKey = @"NSStringEncodingDetectionLikelyLanguageKey";
 
-NSString * const NSURLGenerationIdentifierKey = @"NSURLGenerationIdentifierKey";
-NSString * const NSURLDocumentIdentifierKey = @"NSURLDocumentIdentifierKey";
-NSString * const NSURLAddedToDirectoryDateKey = @"NSURLAddedToDirectoryDateKey";
-NSString * const NSURLQuarantinePropertiesKey = @"NSURLQuarantinePropertiesKey";
-NSString * const NSURLThumbnailDictionaryKey = @"NSURLThumbnailDictionaryKey";
-NSString * const NSURLThumbnailKey = @"NSURLThumbnailKey";
-NSString * const NSThumbnail1024x1024SizeKey = @"NSThumbnail1024x1024SizeKey";
-NSString * const NSURLUbiquitousItemDownloadRequestedKey = @"NSURLUbiquitousItemDownloadRequestedKey";
-NSString * const NSURLUbiquitousItemContainerDisplayNameKey = @"NSURLUbiquitousItemContainerDisplayNameKey";
-NSString * const NSURLUbiquitousItemIsSharedKey = @"NSURLUbiquitousItemIsSharedKey";
-NSString * const NSURLUbiquitousSharedItemOwnerNameKey = @"NSURLUbiquitousSharedItemOwnerNameKey";
-NSString * const NSURLUbiquitousSharedItemPermissionsKey = @"NSURLUbiquitousSharedItemPermissionsKey";
-NSString * const NSURLUbiquitousSharedItemReadOnlyPermissions = @"NSURLUbiquitousSharedItemReadOnlyPermissions";
-NSString * const NSURLUbiquitousSharedItemReadWritePermissions = @"NSURLUbiquitousSharedItemReadWritePermissions";
-NSString * const NSURLUbiquitousSharedItemRoleKey = @"NSURLUbiquitousSharedItemRoleKey";
-NSString * const NSURLUbiquitousSharedItemRoleOwner = @"NSURLUbiquitousSharedItemRoleOwner";
-NSString * const NSURLUbiquitousSharedItemRoleParticipant = @"NSURLUbiquitousSharedItemRoleParticipant";
+/* NSURL*Key file-resource constants are defined in ATCoreFoundationCompatibility.c */
 
 NSString * const NSUserActivityTypeBrowsingWeb = @"NSUserActivityTypeBrowsingWeb";
 NSString * const NSURLErrorBackgroundTaskCancelledReasonKey = @"NSURLErrorBackgroundTaskCancelledReasonKey";

@@ -142,6 +142,55 @@ static char ATNSScrollViewScrollerInsetsKey;
 
 @end
 
+@implementation NSFont (ATOSXFillins)
+
++ (NSFont *)systemFontOfSize:(CGFloat)fontSize weight:(CGFloat)weight
+{
+    CGFloat size = (fontSize > 0.0) ? fontSize : [NSFont systemFontSize];
+    if (weight >= NSFontWeightSemibold - 0.01) {
+        return [NSFont boldSystemFontOfSize:size];
+    }
+    NSFont *base = [NSFont systemFontOfSize:size];
+    if (base == nil) {
+        return nil;
+    }
+    if (weight < -0.2) {
+        NSFont *lighter = [[NSFontManager sharedFontManager] convertWeight:NO ofFont:base];
+        if (lighter != nil) {
+            return lighter;
+        }
+    } else if (weight > 0.15) {
+        NSFont *heavier = [[NSFontManager sharedFontManager] convertWeight:YES ofFont:base];
+        if (heavier != nil) {
+            return heavier;
+        }
+    }
+    return base;
+}
+
++ (NSFont *)monospacedDigitSystemFontOfSize:(CGFloat)fontSize weight:(CGFloat)weight
+{
+    return [self systemFontOfSize:fontSize weight:weight];
+}
+
++ (NSFont *)monospacedSystemFontOfSize:(CGFloat)fontSize weight:(CGFloat)weight
+{
+    CGFloat size = (fontSize > 0.0) ? fontSize : [NSFont systemFontSize];
+    NSFont *fixed = [NSFont userFixedPitchFontOfSize:size];
+    if (fixed == nil) {
+        return [self systemFontOfSize:size weight:weight];
+    }
+    if (weight >= NSFontWeightSemibold - 0.01) {
+        NSFont *boldFixed = [[NSFontManager sharedFontManager] convertFont:fixed toHaveTrait:NSBoldFontMask];
+        if (boldFixed != nil) {
+            return boldFixed;
+        }
+    }
+    return fixed;
+}
+
+@end
+
 @implementation NSAppearance (ATOSXFillins)
 
 - (BOOL)allowsVibrancy
